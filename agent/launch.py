@@ -100,12 +100,14 @@ def session_payload(issue: dict) -> dict:
     }
 
 
-def stream_turn(stream, t0: float):
+def stream_turn(stream, t0: float, on_created=None):
     with stream.with_result_collection():
         for ev in stream:
             t = getattr(ev, "type", "")
             if t == "agent.session.created":
                 print(f"session: {ev.session.id}", flush=True)
+                if on_created:
+                    on_created(ev.session.id)
             if "delta" not in t:
                 print(f"[{time.time() - t0:6.1f}s] {t}", flush=True)
         result = stream.get_final_result()
@@ -146,7 +148,9 @@ def download_outputs(client, result, req_id: str) -> None:
 
 def verify_and_publish(req_id: str, session_id: str, dry_run: bool) -> int:
     report_path = ROOT / "requests" / req_id / "report.json"
-    status = json.loads(report_path.read_text(encoding="utf-8"))["status"] if report_path.exists() else "missing"
+    # classify writes status needs_human on policy violations; no status means run never completed.
+    report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.exists() else {}
+    status = report.get("status", "missing")
     if status != "ok":
         # Nothing verifiable to publish; hand the request back to a human on the Issue.
         body = (f"{req_id}: ファクトリーの結果が `{status}` のため PR は作成しません。人間の判断が必要です"
@@ -173,9 +177,13 @@ def cmd_start(args) -> int:
         return 0
     issue = gh("GET", f"/repos/{REPO}/issues/{args.issue}")
     client = openai_client()
-    result = stream_turn(client.beta.agents.sessions.create(**session_payload(issue), stream=True), time.time())
-    gh("POST", f"/repos/{REPO}/issues/{args.issue}/comments",
-       {"body": f"Agent が受け付けました / session `{result.session_id}`"})
+
+    def acknowledge(session_id: str) -> None:
+        gh("POST", f"/repos/{REPO}/issues/{args.issue}/comments",
+           {"body": f"Agent が受け付けました / session `{session_id}`"})
+
+    result = stream_turn(client.beta.agents.sessions.create(**session_payload(issue), stream=True), time.time(),
+                         acknowledge)
     req_id = f"REQ-{args.issue}"
     download_outputs(client, result, req_id)
     return verify_and_publish(req_id, result.session_id, False)

@@ -1,7 +1,13 @@
-"""Cover cells from the DSL cover() directives and hit counts of approved (gate-valid) concretes."""
+"""Cover cells from the DSL cover() directives and hit counts of approved (gate-valid) concretes.
+
+The primary coverage metric belongs to the safety team: it is the one cross cover with a
+`target:` (e.g. cover(gap_x_ego, items: [initial_gap, ego_speed], target: 3)). Every other
+cover() is secondary (reported in coverage.json, never a target). cover_policy() enforces that a
+request may only add bucket edges to existing covers and add new target-less covers.
+"""
 from pathlib import Path
 
-from .profile_parser import UNITS, ProfileError, derive, parse_file
+from .profile_parser import EPS, UNITS, ProfileError, derive, parse_file
 
 
 def _bucket_cover(sc, b):
@@ -17,39 +23,85 @@ def _bucket_cover(sc, b):
     return {"name": name, "unit": unit, "edges": edges}
 
 
-def grid(sc):
-    """Primary cells from the cross cover (`cover(x, items: [a, b], target: n)`); other bucket covers are secondary."""
-    crosses = [c for c in sc["cover"] if "items" in c]
-    if len(crosses) != 1:
-        raise ProfileError("profile v0 needs exactly one cross cover(name, items: [...], target: n)")
-    cross = crosses[0]
-    buckets = {c["name"]: _bucket_cover(sc, c) for c in sc["cover"] if "buckets" in c}
-    items = [i["name"] for i in cross["items"]["items"]]
-    missing = [n for n in items if n not in buckets]
-    if missing:
-        raise ProfileError(f"cover items {missing} need cover(<item>, unit: .., buckets: [..])")
-    dims = [buckets[n] for n in items]
+def _cells(dims):
     cells = [{}]
     for d in dims:
         cells = [{**c, d["name"]: [lo, hi]} for c in cells for lo, hi in zip(d["edges"], d["edges"][1:])]
-    return {"name": cross["name"], "dims": dims, "target": int(cross["target"]["value"]), "cells": cells,
-            "secondary": [b for n, b in buckets.items() if n not in items]}
+    return cells
+
+
+def grid(sc):
+    """Primary cells (the cross cover with target) plus secondary bucket and cross covers."""
+    buckets = {c["name"]: _bucket_cover(sc, c) for c in sc["cover"] if "buckets" in c}
+    crosses = [c for c in sc["cover"] if "items" in c]
+    for c in crosses:
+        missing = [i["name"] for i in c["items"]["items"] if i["name"] not in buckets]
+        if missing:
+            raise ProfileError(f"cover({c['name']}) items {missing} need cover(<item>, unit: .., buckets: [..])")
+    primary = [c for c in crosses if "target" in c]
+    if len(primary) != 1:
+        raise ProfileError("profile v0 needs exactly one cross cover with target: (the primary coverage metric)")
+    dims = [buckets[i["name"]] for i in primary[0]["items"]["items"]]
+    return {"name": primary[0]["name"], "dims": dims, "target": int(primary[0]["target"]["value"]),
+            "cells": _cells(dims),
+            "secondary": [b for n, b in buckets.items() if n not in {d["name"] for d in dims}],
+            "secondary_cross": [{"name": c["name"], "dims": [buckets[i["name"]] for i in c["items"]["items"]]}
+                                for c in crosses if "target" not in c]}
+
+
+def cover_policy(base, head):
+    """Violations (Japanese) of the coverage-metric policy, comparing head covers with the approved base."""
+    bcov, hcov = ({c["name"]: c for c in s["cover"]} for s in (base, head))
+    bad = []
+    for name, b in bcov.items():
+        h = hcov.get(name)
+        if h is None:
+            bad.append(f"cover({name}) が削除されています（既存のカバレッジ指標は安全チームの管理対象で、削除・置換できません）")
+            continue
+        for key in sorted((set(b) | set(h)) - {"buckets", "text"}):
+            if b.get(key) != h.get(key):
+                bad.append(f"cover({name}) の {key} は変更できません（既存のカバレッジ指標は安全チームの管理対象）")
+        if "buckets" in b:
+            old = [x["value"] for x in b["buckets"]["items"]]
+            new = [x["value"] for x in h.get("buckets", {"items": []})["items"]]
+            removed = ", ".join(f"{x:g}" for x in old if x not in new)
+            if removed:
+                bad.append(f"cover({name}) の bucket 境界 {removed} が削除されています（既存の軸に境界を追加することのみ可能）")
+    for name, h in hcov.items():
+        if name not in bcov and "target" in h:
+            bad.append(f"新しい cover({name}) に target は指定できません（主カバレッジ指標は安全チームの既存指標のみ。"
+                       "新しい cover() は副次指標として target なしで追加してください）")
+    return bad
 
 
 def cell_label(g, cell):
     return " × ".join(f"{d['name']} {cell[d['name']][0]:g}–{cell[d['name']][1]:g} {d['unit']}" for d in g["dims"])
 
 
+def _bucket(edges, v):
+    return next((i for i in range(len(edges) - 1) if edges[i] <= v < edges[i + 1] or
+                 (i == len(edges) - 2 and v == edges[-1])), None)
+
+
 def cell_of(g, values):
     """Cell containing an SI assignment (buckets are [lo, hi), the last one is closed)."""
     cell = {}
     for d in g["dims"]:
-        v = round(values[d["name"]] / UNITS[d["unit"]][1], 6)
-        idx = _bucket(d["edges"], v)
+        idx = _bucket(d["edges"], round(values[d["name"]] / UNITS[d["unit"]][1], 6))
         if idx is None:
             return None
         cell[d["name"]] = [d["edges"][idx], d["edges"][idx + 1]]
     return cell
+
+
+def in_space(sc, g, cell):
+    """Whether the cell lies inside the parameter ranges of logical space sc (on every cover axis)."""
+    for d in g["dims"]:
+        p, f = sc["parameters"][d["name"]], UNITS[d["unit"]][1]
+        lo, hi = cell[d["name"]]
+        if lo < p["min_si"] / f - EPS or hi > p["max_si"] / f + EPS:
+            return False
+    return True
 
 
 def approved_concretes(family, exclude_req, sc):
@@ -67,33 +119,38 @@ def approved_concretes(family, exclude_req, sc):
     return out
 
 
-def _bucket(edges, v):
-    return next((i for i in range(len(edges) - 1) if edges[i] <= v < edges[i + 1] or
-                 (i == len(edges) - 2 and v == edges[-1])), None)
-
-
-def table(g, concretes):
-    """coverage.json body: hits per primary cell and per secondary bucket (callers pass gate-valid concretes only)."""
+def _hits(dims, concretes):
+    g = {"dims": dims}
     hits = {}
     for c in concretes:
         cell = cell_of(g, c["values"])
         if cell is not None:
-            key = cell_label(g, cell)
-            hits[key] = hits.get(key, 0) + 1
+            hits[cell_label(g, cell)] = hits.get(cell_label(g, cell), 0) + 1
+    return hits
+
+
+def table(g, concretes, space):
+    """coverage.json body: hits per primary cell (in_space = inside logical space `space`) and secondary covers.
+
+    Callers pass gate-valid concretes only; concretes are re-binned into g's cells, so a "before" table of the
+    base concretes uses the head cells and marks cells outside the base ranges with in_space = false.
+    """
+    hits = _hits(g["dims"], concretes)
     secondary = []
     for d in g["secondary"]:
-        counts = [0] * (len(d["edges"]) - 1)
-        for c in concretes:
-            i = _bucket(d["edges"], round(c["values"][d["name"]] / UNITS[d["unit"]][1], 6))
-            if i is not None:
-                counts[i] += 1
+        h = _hits([d], concretes)
         secondary.append({"name": d["name"], "unit": d["unit"], "buckets": [
-            {"range": [lo, hi], "hits": n} for (lo, hi), n in zip(zip(d["edges"], d["edges"][1:]), counts)]})
+            {"range": [lo, hi], "hits": h.get(cell_label({"dims": [d]}, {d["name"]: [lo, hi]}), 0)}
+            for lo, hi in zip(d["edges"], d["edges"][1:])]})
+    for x in g["secondary_cross"]:
+        h = _hits(x["dims"], concretes)
+        secondary.append({"name": x["name"], "items": [d["name"] for d in x["dims"]], "cells": [
+            {"label": cell_label(x, c), "hits": h.get(cell_label(x, c), 0)} for c in _cells(x["dims"])]})
     return {
         "cover": g["name"],
         "items": [{"name": d["name"], "unit": d["unit"], "buckets": d["edges"]} for d in g["dims"]],
         "target": g["target"],
         "cells": [{"cell": c, "label": cell_label(g, c), "hits": hits.get(cell_label(g, c), 0),
-                   "target": g["target"]} for c in g["cells"]],
+                   "target": g["target"], "in_space": in_space(space, g, c)} for c in g["cells"]],
         "secondary": secondary,
     }

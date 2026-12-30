@@ -16,11 +16,11 @@ from pathlib import Path
 from . import miniyaml
 from .compile import geometry
 from .concretize import concretize, reachable_span, seed_of
-from .coverage import approved_concretes, cell_label, grid, table
+from .coverage import approved_concretes, cell_label, cover_policy, grid, table
 from .esmini import esmini_version, simulate
 from .evidence import coverage_svg, manifest, regression_svg, rejected_svg, sha256_bytes, sha256_json
 from .gate import gate, quantised
-from .profile_parser import UNITS, ProfileError, holds, parse_file, violations
+from .profile_parser import UNITS, ProfileError, holds, independent, parse_file, violations
 from .regress import regress
 from .report import markdown, write_json
 from .sut import measure
@@ -138,13 +138,28 @@ def classify_models(base, sc):
 
 
 def requested_cells(req, sc, g):
-    """Map request.yaml requested_cells onto cover cells; returns (cells [(cell, label)], violations)."""
+    """Map request.yaml requested_cells onto the primary cover cells.
+
+    Axes that are not primary cover axes (e.g. rel_speed) are FILTERS: generation samples only inside
+    the requested range, while targets, coverage and the report stay per primary cell (projection).
+    Returns (cells [(cell, label)], violations, filters {name: (lo_si, hi_si)}, filter labels).
+    """
     dims = {d["name"]: d for d in g["dims"]}
-    out, bad = [], []
+    units = {d["name"]: d["unit"] for d in g["secondary"]}
+    out, bad, filters, labels = [], [], {}, {}
     for entry in req["requested_cells"]:
-        unknown = sorted(set(entry) - set(dims))
-        if unknown:
-            raise InputError(f"requested_cells の軸 {unknown} は cover 軸 {sorted(dims)} ではありません")
+        for name in sorted(set(entry) - set(dims)):
+            if name not in independent(sc):
+                raise InputError(f"requested_cells の軸 {name} は cover 軸 {sorted(dims)} でも独立パラメータでもありません")
+            p = sc["parameters"][name]
+            unit = units.get(name, p["unit"])
+            f = UNITS[unit][1]
+            lo, hi = entry[name]
+            if lo < p["min_si"] / f - EPS or hi > p["max_si"] / f + EPS:
+                bad.append(f"要求範囲 {name} {lo:g}–{hi:g} {unit} が論理空間 {name} {p['src']} に含まれません（範囲の縮小）")
+            if name in filters and filters[name] != (lo * f, hi * f):
+                raise InputError(f"requested_cells の副次軸 {name} は全エントリで同じ範囲にしてください（フィルタとして扱います）")
+            filters[name], labels[name] = (lo * f, hi * f), f"{lo:g}–{hi:g} {unit}"
         box = {}
         for name, d in dims.items():
             lo, hi = entry.get(name, [d["edges"][0], d["edges"][-1]])
@@ -160,9 +175,9 @@ def requested_cells(req, sc, g):
                 if item not in out:
                     out.append(item)
     for c in sc["constraints"]:
-        if len(c["names"]) == 1 and c["names"][0] in dims:
+        if len(c["names"]) == 1 and (c["names"][0] in dims or c["names"][0] in filters):
             bad.append(f"keep({c['src']}) は要求セルの軸 {c['names'][0]} を直接制限します（範囲の縮小）")
-    return out, bad
+    return out, bad, filters, labels
 
 
 # --- pipeline -------------------------------------------------------------------------------
@@ -183,9 +198,13 @@ def execute(req_id, base_text, out_dir: Path, attempt, history):
     template = Path("families", family, "template.xosc")
     name, sc = scenario_of(logical)
     base = parse_base(base_text)
-    g, base_g = grid(sc), grid(base)
+    bad = cover_policy(base, sc)
+    base_g = grid(base)
+    g = base_g if bad else grid(sc)
     cls, diff = classify_models(base, sc)
-    cells, bad = requested_cells(req, sc, g)
+    cells, filters, filter_labels = [], {}, {}
+    if not bad:
+        cells, bad, filters, filter_labels = requested_cells(req, sc, g)
     first = history[0] if history else None
     if first and first["requested_cells_sha256"] != sha256_json(req["requested_cells"]):
         bad.append("requested_cells が初回試行から変更されています")
@@ -193,10 +212,10 @@ def execute(req_id, base_text, out_dir: Path, attempt, history):
         bad.append("kind: fill_coverage では論理空間 (logical.osc) を変更できません")
 
     approved = approved_concretes(family, req_id, sc)
-    before_cur = {c["label"]: c["hits"] for c in table(g, approved)["cells"]}
+    before_cur = {c["label"]: c["hits"] for c in table(g, approved, sc)["cells"]}
     wanted = [(cell, g["target"] - before_cur[label]) for cell, label in cells if before_cur[label] < g["target"]]
     concretes, stats = ([], []) if bad else concretize(
-        sc, g, wanted, req_id, req_id, name, f"../../../families/{family}/logical.osc")
+        sc, g, wanted, req_id, req_id, name, f"../../../families/{family}/logical.osc", filters)
     bad += [f"要求セル {s['label']} は DSL 制約の下で到達不能（必要 {s['wanted']} 件中 {s['generated']} 件のみ生成）"
             for s in stats if not s["reachable"]]
     timing["concretize"] = time.monotonic() - t0
@@ -216,8 +235,8 @@ def execute(req_id, base_text, out_dir: Path, attempt, history):
         reg = regress(cells, valid, by_id, sut_results, rc["baseline"], rc["candidate"])
     timing["sut"] = time.monotonic() - t0 - sum(timing.values())
 
-    cov_before = table(base_g, approved)
-    cov_after = table(g, approved + valid)
+    cov_before = table(g, approved, base)   # base concretes re-binned into the head cells
+    cov_after = table(g, approved + valid, sc)
     approved_space = None
     added = [c for c in sc["constraints"] if c["src"] not in {b["src"] for b in base["constraints"]}]
     if not bad:
@@ -269,7 +288,7 @@ def execute(req_id, base_text, out_dir: Path, attempt, history):
     per_cell = []
     for s in stats:
         ids = [c["id"] for c in concretes if c["cell"] == s["cell"]]
-        span = reachable_span(sc, g, s["cell"], req_id)
+        span = reachable_span(sc, g, s["cell"], req_id, filters)
         per_cell.append({**{k: s[k] for k in ("label", "wanted", "generated", "excluded_by_constraint")},
                          "rejected": sum(1 for i in ids if not by_id.get(i, {"valid": True})["valid"]),
                          "valid": sum(1 for i in ids if by_id.get(i, {}).get("valid")),
@@ -279,7 +298,7 @@ def execute(req_id, base_text, out_dir: Path, attempt, history):
         "id": req_id, "issue": req["issue"], "family": family, "kind": req["kind"], "summary": req["summary"],
         "class": cls, "diff": diff, "exit_code": exit_code, "status": status,
         "attempt": attempt, "max_attempts": MAX_ATTEMPTS, "attempts": attempts,
-        "policy_violations": bad,
+        "policy_violations": bad, "filters": filter_labels,
         "counts": {"generated": len(concretes), "excluded_by_constraint": sum(s["excluded_by_constraint"] for s in stats),
                    "discarded_pre_sim": len(results) - len(trajs), "simulated": len(trajs),
                    "rejected": len(rejected), "valid": len(valid)},
@@ -312,7 +331,7 @@ def cleanup(base, base_g, added, cells, template, req_id):
     """How many approved-space cells the added constraints clean up (they pre-exclude gate discards)."""
     labels = {label for _, label in cells}
     todo = [(c, CLEANUP_SAMPLES_PER_CELL) for c in base_g["cells"] if cell_label(base_g, c) not in labels]
-    sample, _ = concretize(base, base_g, todo, f"{req_id}/approved-space", "probe", "probe", "-")
+    sample, _ = concretize(base, base_g, todo, f"{req_id}/approved-space", "probe", "probe", "-", {})
     results, _, _ = gate(template, base, sample, [], classify=False)
     cleaned, tally = set(), {"invalid": 0, "invalid_excluded": 0, "valid": 0, "valid_excluded": 0}
     for c, r in zip(sample, results):
@@ -329,14 +348,20 @@ def cleanup(base, base_g, added, cells, template, req_id):
 def cmd_classify(req_id, base_file):
     req = load_request(req_id)
     family = req["family"]
-    cls, diff = classify_models(parse_base(base_logical(family, base_file)),
-                                scenario_of(Path("families", family, "logical.osc"))[1])
+    base, sc = parse_base(base_logical(family, base_file)), scenario_of(Path("families", family, "logical.osc"))[1]
+    cls, diff = classify_models(base, sc)
+    bad = cover_policy(base, sc)
     path = Path("requests", req_id, "report.json")
     report = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"id": req_id, "family": family}
-    report.update({"class": cls, "diff": diff})
+    report.update({"class": cls, "diff": diff, "policy_violations": bad})
+    if bad:
+        report.update({"status": "needs_human", "exit_code": 2})
+    elif "attempt" not in report:  # no run yet: drop a status left by an earlier failing classify
+        report.pop("status", None)
+        report.pop("exit_code", None)
     write_json(path, report)
-    print(json.dumps({"class": cls, "diff": diff}, ensure_ascii=False))
-    return 0
+    print(json.dumps({"class": cls, "diff": diff, "policy_violations": bad}, ensure_ascii=False))
+    return 2 if bad else 0
 
 
 def cmd_run(req_id, base_file):

@@ -47,8 +47,9 @@ def text_of(sc, family, import_path, origin, label, display, values):
             f'import "{import_path}"\n\nnamespace oem_a use std, stdtypes\n\nextend {family}:\n{pins}\n')
 
 
-def cell_grids(sc, g, cell):
-    """Sampling grid of every independent parameter, restricted to the cell on the cover axes."""
+def cell_grids(sc, g, cell, filters):
+    """Sampling grid of every independent parameter, restricted to the cell on the cover axes and to
+    `filters` ({name: (lo_si, hi_si)}, extra requested axes) elsewhere."""
     dims = {d["name"]: d for d in g["dims"]}
     grids = {}
     for name in independent(sc):
@@ -58,6 +59,8 @@ def cell_grids(sc, g, cell):
             d, f = dims[name], UNITS[dims[name]["unit"]][1]
             lo, hi = max(lo, cell[name][0] * f), min(hi, cell[name][1] * f)
             hi_open = cell[name][1] != d["edges"][-1]
+        if name in filters:
+            lo, hi = max(lo, filters[name][0]), min(hi, filters[name][1])
         grids[name] = choices(p["unit"], lo, hi, hi_open)
     return grids
 
@@ -66,10 +69,10 @@ def _values(sc, pick):
     return derive(sc, {name: float(f"{v:g}") * UNITS[sc["parameters"][name]["unit"]][1] for name, v in pick.items()})
 
 
-def reachable_span(sc, g, cell, seed_key, parts=SPAN_PARTS, tries=SPAN_TRIES):
+def reachable_span(sc, g, cell, seed_key, filters, parts=SPAN_PARTS, tries=SPAN_TRIES):
     """Per cover axis: which of `parts` equal sub-intervals of the cell contain a DSL-feasible point (pre-sim)."""
     rng = random.Random(seed_of(f"{seed_key}/span"))
-    grids = cell_grids(sc, g, cell)
+    grids = cell_grids(sc, g, cell, filters)
     hit = {d["name"]: [False] * parts for d in g["dims"]}
     for _ in range(tries if all(grids.values()) else 0):
         pick = {name: rng.choice(pts) for name, pts in grids.items()}
@@ -83,12 +86,12 @@ def reachable_span(sc, g, cell, seed_key, parts=SPAN_PARTS, tries=SPAN_TRIES):
     return hit
 
 
-def concretize(sc, g, wanted, seed_key, id_prefix, family, import_path):
+def concretize(sc, g, wanted, seed_key, id_prefix, family, import_path, filters):
     """wanted: [(cell, n)] -> (concretes, per-cell stats). A cell with fewer than n samples is unreachable."""
     rng = random.Random(seed_of(seed_key))
     concretes, stats = [], []
     for cell, n in wanted:
-        grids = cell_grids(sc, g, cell)
+        grids = cell_grids(sc, g, cell, filters)
         found, tries, excluded, seen = [], 0, 0, set()
         while len(found) < n and tries < MAX_TRIES_PER_CELL and all(grids.values()):
             tries += 1

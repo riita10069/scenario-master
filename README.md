@@ -45,8 +45,8 @@ issue: 41
 family: cut_in_lht
 kind: extend_space        # または fill_coverage
 summary: "..."            # 日本語 1 行
-requested_cells:          # 縮小禁止チェックの基準
-  - {initial_gap: [10, 20], ego_speed: [80, 120]}
+requested_cells:          # 縮小禁止チェックの基準（目標・カバレッジは主指標 gap_x_ego のセルで数える）
+  - {initial_gap: [10, 20], ego_speed: [80, 120], rel_speed: [10, 30]}   # rel_speed は生成フィルタのみ（DSL 範囲内）
 logical_changes:
   - "initial_gap: [20m..80m] -> [10m..80m]"
 regression_check: {baseline: v3.3, candidate: v3.4}

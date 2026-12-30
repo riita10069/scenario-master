@@ -104,7 +104,7 @@ def coverage_svg(before, after, requested_labels):
     body = [_text(w / 2, 22, f"カバレッジ（有効な具体シナリオのみ, 目標 {after['target']} 件/セル）", 15, "middle", "bold")]
     for k, (title, tab) in enumerate((("変更前", before), ("変更後", after))):
         x0 = x_pad + k * (pw + 60)
-        hits = {c["label"]: c for c in tab["cells"]} if tab else {}
+        hits = {c["label"]: c for c in tab["cells"]}
         body.append(_text(x0 + pw / 2, y_pad - 26, title, 13, "middle", "bold"))
         for j, (ylo, yhi) in enumerate(reversed(rows)):
             y = y_pad + j * ch
@@ -113,8 +113,8 @@ def coverage_svg(before, after, requested_labels):
             for i, (xlo, xhi) in enumerate(cols):
                 x = x0 + i * cw
                 label = f"{gx['name']} {xlo:g}–{xhi:g} {gx['unit']} × {gy['name']} {ylo:g}–{yhi:g} {gy['unit']}"
-                c = hits.get(label)
-                if c is None:
+                c = hits[label]
+                if not c["in_space"]:
                     fill, txt = "#e6e6e6", "範囲外"
                 else:
                     r = min(c["hits"] / c["target"], 1.0)
@@ -126,7 +126,7 @@ def coverage_svg(before, after, requested_labels):
         for i, (xlo, xhi) in enumerate(cols):
             body.append(_text(x0 + i * cw + cw / 2, y_pad + ch * len(rows) + 16, f"{xlo:g}–{xhi:g}", 11, "middle"))
         body.append(_text(x0 + pw / 2, y_pad + ch * len(rows) + 34, f"{gx['name']} [{gx['unit']}]", 11, "middle"))
-    body.append(_text(x_pad, h - 12, f"縦軸: {gy['name']} [{gy['unit']}]　太枠: 要求セル　灰: 承認空間の範囲外", 11))
+    body.append(_text(x_pad, h - 12, f"縦軸: {gy['name']} [{gy['unit']}]　太枠: 要求セル　灰: その時点の論理空間の範囲外", 11))
     return _svg(w, h, body)
 
 

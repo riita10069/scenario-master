@@ -23,14 +23,41 @@ def write_json(path: Path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
+def summary(r):
+    """The 5-line summary block at the top of report.md."""
+    c = r["counts"]
+    reg = r.get("regression")
+    verdict = (f"**{r['verdict']}**（{VERDICT_JA[r['verdict']]}、{reg['baseline']} → {reg['candidate']}）" if r.get("verdict")
+               else f"—（{STATUS_JA[r['status']]}のため SUT 未評価）")
+    if reg and any("baseline" in x for x in reg["cells"]):
+        cells = [x for x in reg["cells"] if "baseline" in x]
+        fb, fc = sum(x["baseline"]["fail"] for x in cells), sum(x["candidate"]["fail"] for x in cells)
+        by = {k: (sum(x["baseline"]["fail_by_class"][k] for x in cells), sum(x["candidate"]["fail_by_class"][k] for x in cells))
+              for k in cells[0]["baseline"]["fail_by_class"]}
+        fail = f"{reg['baseline']} {fb} 件 → {reg['candidate']} {fc} 件（" + ", ".join(
+            f"{k} {b}→{n}" for k, (b, n) in by.items()) + "）"
+    else:
+        fail = "—"
+    cov = r.get("coverage") or {"before": [], "after": [], "requested": []}
+    before = {x["label"]: x for x in cov["before"]}
+    req = [x for x in cov["after"] if x["label"] in cov["requested"]]
+    hb = sum(before[x["label"]]["hits"] for x in req if before[x["label"]]["in_space"])
+    ha, tgt = sum(x["hits"] for x in req), sum(x["target"] for x in req)
+    return ["## サマリー",
+            f"1. 回帰判定: {verdict}",
+            f"2. 分類: **{r['class']}** / 結果: {STATUS_JA[r['status']]}（exit {r['exit_code']}、試行 {r['attempt']}/{r['max_attempts']}）",
+            f"3. 件数: 生成 {c['generated']} / 棄却 {c['rejected']}（うちシミュレーション前 {c['discarded_pre_sim']}）/ 有効 {c['valid']}",
+            f"4. 期待値違反 (FAIL): {fail}",
+            f"5. カバレッジ（要求 {len(req)} セル）: 有効 {hb} → {ha} 件 / 目標 {tgt} 件" if req else
+            "5. カバレッジ: —（ポリシー違反のため要求セルを評価していません）"]
+
+
 def markdown(r):
-    out = [f"# シナリオ生成レポート {r['id']}", "",
-           f"- 依頼: Issue #{r['issue']} / 種別: `{r['kind']}` / 分類: **{r['class']}**",
-           f"- 結果: **{STATUS_JA[r['status']]}（exit {r['exit_code']}）** / 試行 {r['attempt']}/{r['max_attempts']}",
-           f"- 要約: {r['summary']}"]
-    if r.get("verdict"):
-        out.append(f"- 回帰判定 ({r['regression']['baseline']} → {r['regression']['candidate']}): "
-                   f"**{r['verdict']}**（{VERDICT_JA[r['verdict']]}）")
+    out = [f"# シナリオ生成レポート {r['id']}", "", *summary(r), "",
+           f"- 依頼: Issue #{r['issue']} / 種別: `{r['kind']}` / 要約: {r['summary']}"]
+    if r["filters"]:
+        out.append("- 要求の副次軸（生成時のフィルタ。目標とカバレッジは主指標セルに射影）: "
+                   + ", ".join(f"{k} {v}" for k, v in r["filters"].items()))
     out += ["", "## 論理空間の変更（承認済み base との差分）"]
     out += [f"- {d}" for d in r["diff"]] or ["- 変更なし（承認済み空間の範囲内）"]
     if r["policy_violations"]:
@@ -91,12 +118,14 @@ def markdown(r):
             out.append(f"注意: SUT 実行でシミュレータ異常 (F11) を {arts} 件検出（判定には使わずフラグのみ）。")
     cov = r.get("coverage")
     if cov:
-        before = {x["label"]: x["hits"] for x in cov["before"]}
-        out += ["", "## カバレッジ（有効な具体シナリオのみ計上）", "| セル | 変更前 | 変更後 | 目標 | 要求 |",
-                "|---|---|---|---|---|"]
+        before = {x["label"]: x for x in cov["before"]}
+        out += ["", "## カバレッジ（有効な具体シナリオのみ計上、主指標 1 行 = 1 セル）",
+                "| セル | 変更前 | 変更後 | 目標 | 要求 |", "|---|---|---|---|---|"]
         for x in cov["after"]:
             mark = "●" if x["label"] in cov["requested"] else ""
-            out.append(f"| {x['label']} | {before.get(x['label'], '範囲外')} | {x['hits']} | {x['target']} | {mark} |")
+            b = before[x["label"]]
+            out.append(f"| {x['label']} | {b['hits'] if b['in_space'] else '範囲外'} | {x['hits']} | {x['target']} | {mark} |")
+        out.append("変更前は承認済み base の具体シナリオを現在のセルに再分類した値。「範囲外」は base の論理空間の外のセル。")
     space = r.get("approved_space")
     if space:
         out += ["", "## 承認済み空間への影響"]

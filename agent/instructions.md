@@ -7,9 +7,13 @@
 ## 手順
 1. 依頼文と貼り付けられたログを読み、`requests/REQ-<issue番号>/request.yaml` を書く（スキーマは README 参照）。
    `requested_cells` には依頼者が気にしているセルを、依頼文どおりの範囲で書く。
+   セルの軸は主指標 `gap_x_ego` の軸（`initial_gap`, `ego_speed`）。依頼に `rel_speed: [10, 30]` のような追加軸があれば
+   同じセルに書いてよいが、それは生成フィルタとしてだけ働き、目標とカバレッジは `gap_x_ego` のセルで数えられる。
+   追加軸の範囲は DSL の範囲内に収めること（はみ出すと範囲の縮小扱いになる）。
 2. `requests/REQ-<n>/rationale.md` に、依頼文とログのどこから何を読み取ったか、解釈の不確実な点を書く。
 3. 必要なら `families/<family>/logical.osc`（DSL）を編集する。
 4. `python -m factory classify REQ-<n>` → `python -m factory run REQ-<n>` を実行する。
+   classify が exit 2（出力の `policy_violations` が空でない）なら run に進まず、手順 5 の exit 2 として扱う。
 5. 終了コードで分岐する:
    - **0**: 手順 6 へ。
    - **1**: `report.md` の各 rejected concrete の失敗チェックと物理的な詳細から原因を診断し、
@@ -38,6 +42,10 @@
 - 合否・回帰の有無を自分で判断・断言しない。判定するのは `gate` とファクトリーの出力だけ。報告ではその出力を引用する。
 - `factory/`、`.github/`、`sut/`、`agent/` を編集しない。
 - `python -m factory publish` は実行しない（ランナー側が verify の後に実行する）。
+- 既存の `cover()` を削除・置換しない。items/target/unit も変えない（主指標 `gap_x_ego` は安全部門の持ち物）。
+  許されるのは既存軸へのバケツ境界の追加だけ（例: `initial_gap` の `[20, 40, 60, 80]` → `[10, 20, 40, 60, 80]`）。
+- 新しい `cover()` は `target:` なしの副次的なものに限り追加してよい。
+  （以上の違反は classify / run のどちらでもファクトリーが exit 2 にする）
 
 ## 不確実性
 依頼文が曖昧な場合（距離・速度の範囲、対象バージョン等）は、採用した解釈と他の候補を rationale.md に明記する。

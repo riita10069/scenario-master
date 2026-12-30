@@ -12,6 +12,8 @@ import subprocess
 import urllib.request
 from pathlib import Path
 
+from .report import VERDICT_JA
+
 API = "https://api.github.com"
 BASE_BRANCH = "main"
 
@@ -67,25 +69,82 @@ class GitHub:
             return json.loads(r.read() or b"{}")
 
 
-def pr_body(req_id: str, report_md: str, rationale_md: str) -> str:
-    parts = [f"## 依頼 {req_id}", "## 判断根拠（rationale.md）", rationale_md.strip() or "（なし）",
-             "## ファクトリー報告（report.md）", report_md.strip() or "（なし）",
-             "## 承認について",
-             "合否は CI の `gate` が決定的に判定します。LLM は判定しません。"
-             "`logical.osc` の変更は CODEOWNERS（安全承認者）の承認が必須です。"]
+SAFETY_APPROVER = "@riita10069"
+PLAIN_VERDICT = {"REGRESSION_SUSPECTED": "悪化の疑いあり", "NO_REGRESSION": "悪化は見られず",
+                 "INSUFFICIENT": "データ不足で判断保留"}
+
+
+def _labels(cls: str) -> list[str]:
+    return ["in-range"] if cls == "in_range" else ["out-of-range", "needs-safety-approval"]
+
+
+def _fail_delta(reg: dict) -> str:
+    measured = [c for c in reg.get("cells", []) if "baseline" in c]
+    if not measured:
+        return "—"
+    return f"{sum(c['baseline']['fail'] for c in measured)} → {sum(c['candidate']['fail'] for c in measured)} 件"
+
+
+def _coverage_delta(cov: dict) -> str:
+    before = {c["label"]: c["hits"] for c in cov.get("before", [])}
+    after = {c["label"]: c for c in cov.get("after", [])}
+    req = [after[label] for label in cov.get("requested", []) if label in after]
+    if not req:
+        return "—"
+    hits_before = sum(before.get(c["label"], 0) for c in req)
+    reached = sum(c["hits"] >= c["target"] for c in req)
+    return f"要求 {len(req)} セル: 有効 {hits_before} → {sum(c['hits'] for c in req)} 件（目標到達 {reached}/{len(req)}）"
+
+
+def summary_block(report: dict) -> str:
+    reg, n = report.get("regression") or {}, report["counts"]
+    verdict = report.get("verdict")
+    label_note = (f"`out-of-range` `needs-safety-approval`: 承認済み論理空間の変更を含むため、"
+                  f"安全承認者 {SAFETY_APPROVER} の承認が必須" if report["class"] == "out_of_range"
+                  else "`in-range`: 承認済み論理空間の範囲内（concrete の追加のみ）。通常レビュー 1 名でマージ可")
+    rows = [
+        ("回帰判定", f"**{verdict}**（{VERDICT_JA.get(verdict, '回帰比較なし')}）"
+                    + (f" {reg['baseline']} → {reg['candidate']}" if reg else "")),
+        ("分類", f"`{report['class']}`"),
+        ("件数", f"生成 {n['generated']} / 制約で事前除外 {n['excluded_by_constraint']} / "
+                 f"シミュレーション {n['simulated']} / 棄却 {n['rejected']} / 有効 {n['valid']}"),
+        ("FAIL（期待値違反）", _fail_delta(reg)),
+        ("カバレッジ", _coverage_delta(report.get("coverage") or {})),
+        ("ラベル", label_note),
+    ]
+    return "| 項目 | 内容 |\n|---|---|\n" + "\n".join(f"| {k} | {v} |" for k, v in rows)
+
+
+def pr_body(req_id: str, report: dict, rationale_md: str, report_md: str, repo: str, commit_sha: str) -> str:
+    svgs = [e for e in report.get("evidence", []) if e.endswith(".svg")]
+    images = "\n\n".join(
+        f"![{e}](https://raw.githubusercontent.com/{repo}/{commit_sha}/requests/{req_id}/evidence/{e})" for e in svgs)
+    parts = [f"## 要約 {req_id}", summary_block(report),
+             "合否は CI の `gate` が決定的に判定します（LLM は判定しません）。",
+             "## エビデンス", images or "（なし）",
+             "## 判断根拠（rationale.md）", rationale_md.strip() or "（なし）",
+             "## ファクトリー報告（report.md）",
+             f"<details><summary>report.md を表示</summary>\n\n{report_md.strip()}\n\n</details>"]
     if os.environ.get("AGENTS_SESSION_ID"):
         parts.append(f"<!-- session: {os.environ['AGENTS_SESSION_ID']} -->")
     return "\n\n".join(parts) + "\n"
 
 
-def verdict_summary(report: dict) -> str:
+def issue_comment(report: dict, pr_url: str) -> str:
     reg = report.get("regression") or {}
-    lines = [f"- 総合: **{report.get('verdict')}**（{reg.get('baseline')} → {reg.get('candidate')}）"]
-    for c in reg.get("cells", []):
-        fails = f", FAIL {c['baseline']['fail']}→{c['candidate']['fail']}" if "baseline" in c else ""
-        why = f" — {'; '.join(c['reasons'])}" if c.get("reasons") else ""
-        lines.append(f"- {c['cell']}: **{c['verdict']}**（n={c['n']}{fails}）{why}")
-    return "\n".join(lines)
+    cells = reg.get("cells", [])
+    if cells:
+        worse = sum(c["verdict"] == "REGRESSION_SUSPECTED" for c in cells)
+        line1 = (f"{reg['candidate']} で悪化したか（{reg['baseline']} 比）: 依頼の {len(cells)} 条件中 {worse} 条件で悪化の疑いあり"
+                 "（※ SUT はデモ用のモックで、実車の結果ではありません）。")
+        # Drop parameter names ("initial_gap 10–20 m" -> "10–20 m") to keep the comment short.
+        line2 = "／".join(f"{re.sub(r'[a-z]+_[a-z_]+ ', '', c['cell'])}: {PLAIN_VERDICT[c['verdict']]}" for c in cells)
+    else:
+        line1, line2 = "今回の依頼では SUT バージョン間の比較は行っていません。", ""
+    line3 = f"詳細と根拠: {pr_url}"
+    line4 = ("論理空間の変更を含むため、安全担当の承認待ちです。" if report["class"] == "out_of_range"
+             else "承認済みの範囲内なので、gate 通過後に通常レビューで承認・マージされる見込みです。")
+    return "\n".join(line for line in (line1, line2, line3, line4) if line)
 
 
 def publish(req_id: str, dry_run: bool = False) -> int:
@@ -122,7 +181,7 @@ def publish(req_id: str, dry_run: bool = False) -> int:
         gh.call("POST", "/git/refs", {"ref": f"refs/heads/{branch}", "sha": commit_sha})
 
     title = f"[{req_id}] {summary}"
-    body = pr_body(req_id, _read(req_dir / "report.md"), _read(req_dir / "rationale.md"))
+    body = pr_body(req_id, report, _read(req_dir / "rationale.md"), _read(req_dir / "report.md"), repo, commit_sha)
     owner = repo.split("/")[0]
     prs = gh.call("GET", f"/pulls?head={owner}:{branch}&state=open", fake=[])
     if prs:
@@ -131,11 +190,7 @@ def publish(req_id: str, dry_run: bool = False) -> int:
         pr = gh.call("POST", "/pulls", {"title": title, "head": branch, "base": BASE_BRANCH, "body": body},
                      fake={"number": 0, "html_url": f"https://github.com/{repo}/pull/<new>"})
 
-    labels = ["in-range"] if cls == "in_range" else ["out-of-range", "needs-safety-approval"]
-    gh.call("PUT", f"/issues/{pr['number']}/labels", {"labels": labels})
-    gh.call("POST", f"/issues/{issue}/comments", {"body": (
-        f"{req_id} の PR を作成/更新しました: {pr['html_url']}\n\n"
-        f"分類: `{cls}`\n\n回帰判定:\n{verdict_summary(report)}\n\n"
-        "※ マージ可否は CI `gate` と安全承認者のレビューで決まります。")})
+    gh.call("PUT", f"/issues/{pr['number']}/labels", {"labels": _labels(cls)})
+    gh.call("POST", f"/issues/{issue}/comments", {"body": issue_comment(report, pr["html_url"])})
     print(pr["html_url"])
     return 0
