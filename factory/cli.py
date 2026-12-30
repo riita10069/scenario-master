@@ -18,7 +18,7 @@ from .compile import geometry
 from .concretize import concretize, reachable_span, seed_of
 from .coverage import approved_concretes, cell_label, cover_policy, grid, table
 from .esmini import esmini_version, simulate
-from .evidence import coverage_svg, manifest, regression_svg, rejected_svg, sha256_bytes, sha256_json
+from .evidence import coverage_svg, crossing, manifest, regression_svg, rejected_svg, sha256_bytes, sha256_json
 from .gate import gate, quantised
 from .profile_parser import UNITS, ProfileError, holds, independent, parse_file, violations
 from .regress import regress
@@ -28,6 +28,7 @@ from .sut import measure
 MAX_ATTEMPTS = 3
 KINDS = ("extend_space", "fill_coverage")
 CLEANUP_SAMPLES_PER_CELL = 6
+CLEAR_GAP_M = 2.0  # rejected_example.svg: valid counterpart must visibly be ahead at the lane crossing
 EPS = 1e-6
 
 
@@ -267,19 +268,38 @@ def execute(req_id, base_text, out_dir: Path, attempt, history):
     if rejected:
         bad_one = next((c for c in rejected if any(f.startswith("F1:") for f in by_id[c["id"]]["failed"])), rejected[0])
         bad_rows = trajs.get(bad_one["id"]) or simulate(template, sc, bad_one["values"], None)
-        good = valid[0] if valid else approved[0]
-        good_rows = trajs.get(good["id"]) or simulate(template, sc, good["values"], None)
+        geo = geometry(template)
+
+        def clear_gap(rows):
+            x = crossing(geo, rows)
+            return x[2] if x else float("-inf")
+
+        # clearest valid counterpart: this run's valid concrete with the largest bumper gap at the lane crossing;
+        # if none is visibly ahead, the approved concrete with the smallest initial gap that is
+        candidates = [(c["id"], trajs[c["id"]]) for c in valid]
+        good = max(candidates, key=lambda x: (clear_gap(x[1]), x[0]), default=None)
+        if good is None or clear_gap(good[1]) < CLEAR_GAP_M:
+            for a in sorted(approved, key=lambda a: (a["values"]["initial_gap"], a["id"])):
+                rows = simulate(template, sc, a["values"], None)
+                if clear_gap(rows) >= CLEAR_GAP_M:
+                    good = (a["id"], rows)
+                    break
         (ev_dir / "rejected_example.svg").write_text(
-            rejected_svg(geometry(template), (bad_one["id"], bad_rows), (good["id"], good_rows)), encoding="utf-8")
+            rejected_svg(geo, (bad_one["id"], bad_rows), good), encoding="utf-8")
     if reg and reg["cells"] and any(r["n"] for r in reg["cells"]):
         cand = reg["candidate"]
         req_ids = [i for r in reg["cells"] for i in r["concretes"]]
-        worst = min(req_ids, key=lambda i: (sut_results[cand][i]["min_gap_m"] if sut_results[cand][i]["min_gap_m"]
-                                            is not None else -1.0, i))
+
+        def badness(i):  # worst = candidate FAIL where the baseline passes, then smallest candidate gap
+            m, b = sut_results[cand][i], sut_results[reg["baseline"]][i]
+            new_fail = m["verdict"] == "FAIL" and b["verdict"] != "FAIL"
+            return (not new_fail, m["min_gap_m"] if m["min_gap_m"] is not None else -1.0, i)
+
+        worst = min(req_ids, key=badness)
         cs = next(c for c in valid if c["id"] == worst)["values"]["cut_in_start"]
         (ev_dir / "regression.svg").write_text(regression_svg(
-            geometry(template), worst, reg["baseline"], sut_rows[reg["baseline"]][worst], cand, sut_rows[cand][worst],
-            cs), encoding="utf-8")
+            geometry(template), worst, by_id[worst]["class"], by_id[worst]["reference"]["collision"],
+            reg["baseline"], sut_rows[reg["baseline"]][worst], cand, sut_rows[cand][worst], cs), encoding="utf-8")
 
     status = {0: "ok", 1: "gate_rejected", 2: "needs_human"}[exit_code]
     attempts = history + [{"attempt": attempt, "exit_code": exit_code, "status": status,
