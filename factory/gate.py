@@ -29,7 +29,7 @@ VY_MIN_MPS = 0.17             # F5: JAMA Ver4.0 Fig.103 (3 sigma lower bound)
 LAT_ACCEL_MAX_MPS2 = 8.0      # F5: ~ mu g on a dry road
 OBSERVE_AFTER_S = 3.0         # F6
 ROAD_MARGIN_M = 5.0           # F7
-LEGAL_SPEED_KPH = (50.0, 120.0)  # F8: 施行令 §27-3 minimum / §27 + designated sections maximum
+LEGAL_SPEED_KPH = (50.0, 120.0)  # F8: 施行令 §27-3 minimum 50; max 100 (施行令 §27) or 120 on sign-designated sections (道交法 §22-1)
 WANDER_M = 0.375              # F15 and R157 (b): R157 Annex 3 Table 1 risk perception point
 END_LAT_TOL_M = 0.2           # F9: R171 Annex 4 §4.2.5.2.6.1.3
 INTRUSION_BEYOND_MARK_M = 0.3  # R157 §5.2.5.2 TTC_LaneIntrusion reference line
@@ -203,8 +203,8 @@ def f11_post_artefact(r):
 # F-id, check name, stage, function, source. Verdict of every failed check: DISCARD.
 CHECKS = (
     ("F7", "road_and_lanes", "pre", f7_road, "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)"),
-    ("F8", "speed_odd_legal", "pre", f8_speed, "R157 §5.2.3.1; 施行令 §27, §27-3"),
-    ("F4", "overlap_at_t0", "pre", f4_overlap_t0, "R157 Annex 5 §3.4.8.2.1(b) sanity check"),
+    ("F8", "speed_odd_legal", "pre", f8_speed, "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)"),
+    ("F4", "overlap_at_t0", "pre", f4_overlap_t0, "R171 Annex 5 §3.4.8.2.1(b) sanity check"),
     ("F15", "initial_lateral_deviation", "pre", f15_initial_lateral, "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113"),
     ("F5", "lateral_dynamics", "pre", f5_lateral_dynamics, "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)"),
     ("F6", "observation_window", "pre", f6_window, "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)"),

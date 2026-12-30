@@ -15,7 +15,7 @@ scenario cut_in_lht:
         keep(it.min_lanes >= 2)
         keep(it.length >= 1000m)
 
-    # Ve0: expressway main lane ODD; 100 km/h statutory max, 120 km/h on designated sections (施行令 §27)
+    # Ve0: expressway main lane ODD; 100 km/h statutory max (施行令 §27), 120 km/h on sign-designated sections (道交法 §22-1)
     ego_speed: speed with:
         keep(it in [80kph..120kph])
     # v_rel = Ve0 - Vo0 > 0: R157 §5.2.5.2(a) slower target; R157 Annex 3 data sheets use 10-40 km/h
