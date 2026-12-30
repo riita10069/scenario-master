@@ -1,0 +1,11 @@
+id: REQ-1
+issue: 1
+family: cut_in_lht
+kind: extend_space
+summary: 高速道路で右隣から低速車が割り込む初期車間10〜20 mの条件でSUT-A v3.3とv3.4を比較する
+requested_cells:
+  - {initial_gap: [10, 20], ego_speed: [80, 120], rel_speed: [10, 30]}
+logical_changes:
+  - "initial_gap: [20m..80m] -> [10m..80m]"
+  - "車間の区間境界に10 mを追加し、車間と自車速度の交差カバレッジに相対速度を追加"
+regression_check: {baseline: v3.3, candidate: v3.4}
