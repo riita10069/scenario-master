@@ -1,0 +1,41 @@
+name: review
+on:
+  pull_request_review:
+    types: [submitted]
+
+# Writes (branch, PR, labels) go through the GitHub App token, not GITHUB_TOKEN.
+permissions:
+  contents: read
+
+jobs:
+  review:
+    if: github.event.review.state == 'changes_requested' && startsWith(github.event.pull_request.head.ref, 'factory/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      # Launcher, factory and publisher come from the base branch, never from the PR under review.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openai
+      - name: Download esmini (Linux)
+        run: |
+          curl -fsSL -o /tmp/esmini.zip https://github.com/esmini/esmini/releases/download/v3.13.0/esmini-bin_Linux.zip
+          unzip -q /tmp/esmini.zip -d /tmp/esmini
+          mkdir -p .esmini && mv /tmp/esmini/esmini/bin .esmini/bin
+      - uses: actions/create-github-app-token@v1
+        id: app-token
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+      - name: Review → same session → verify → publish
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ESMINI_BIN: ${{ github.workspace }}/.esmini/bin
+        run: python agent/launch.py review --pr ${{ github.event.pull_request.number }}

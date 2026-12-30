@@ -1,0 +1,11 @@
+# MOCK: これは実在の E2E モデル v3.3 ではありません。
+# esmini 組み込みの ALKS_R157SM_Controller (UN R157 ReferenceDriver) をパラメータ違いで
+# 「E2E v3.3」に見立てたモック SUT です。差分は lateralTrigDistance のみ: 割り込み車両が 0.3 m 横移動した時点で検知。
+name: v3.3
+controller: ALKS_R157SM_Controller
+properties:
+  mode: override
+  model: ReferenceDriver
+  cruise: "true"
+  logLevel: "0"
+  lateralTrigDistance: "0.3"

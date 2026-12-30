@@ -1,0 +1,11 @@
+# 基準ドライバー（SUT ではありません）: UN R157 Annex 3 performance model 1（competent and careful driver）を
+# esmini の ALKS_R157SM_Controller (model=ReferenceDriver) で実装したものを、既定パラメータのまま使います
+# （lateralTrigDistance 未指定 = R157 標準のカットイン検知条件）。ゲートが有効な具体シナリオを
+# cc_driver / unpreventable に分類する根拠、および衝突速度の比較基準 (R157 §5.2.5.4) です。
+name: reference
+controller: ALKS_R157SM_Controller
+properties:
+  mode: override
+  model: ReferenceDriver
+  cruise: "true"
+  logLevel: "0"

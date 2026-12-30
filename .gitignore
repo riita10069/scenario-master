@@ -1,0 +1,6 @@
+.esmini/
+__pycache__/
+*.pyc
+.venv/
+/scratch/
+/runs/

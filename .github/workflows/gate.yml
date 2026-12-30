@@ -1,0 +1,36 @@
+name: gate
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: gate
+    runs-on: ubuntu-latest
+    steps:
+      # Factory code comes from the BASE branch so a PR cannot change its own judge.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download esmini (Linux)
+        run: |
+          curl -fsSL -o /tmp/esmini.zip https://github.com/esmini/esmini/releases/download/v3.13.0/esmini-bin_Linux.zip
+          unzip -q /tmp/esmini.zip -d /tmp/esmini
+          mkdir -p .esmini && mv /tmp/esmini/esmini/bin .esmini/bin
+      - name: Verify changed requests with base factory
+        working-directory: head
+        env:
+          PYTHONPATH: ${{ github.workspace }}/base
+          ESMINI_BIN: ${{ github.workspace }}/.esmini/bin
+        run: python -m factory verify --all-changed

@@ -1,0 +1,17 @@
+name: シナリオ依頼
+description: 評価シナリオの追加・カバレッジ補充を依頼します（Agent が自動で受け付けます）
+labels: [scenario-request]
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: 依頼内容
+      description: 自由文で構いません（例：「v3.4 から隣車線 10〜20m の割り込みでブレーキが遅い気がする」）
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 根拠ログ（任意）
+      description: 評価ログの抜粋を貼り付けてください
+      render: text
