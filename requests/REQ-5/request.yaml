@@ -1,0 +1,9 @@
+id: REQ-5
+issue: 5
+family: cut_in_lht
+kind: fill_coverage
+summary: "割り込みの初期車間40〜60 m・自車速度100〜120 km/hのセルに不足分を追加し、v3.3とv3.4を比較する"
+requested_cells:
+  - {initial_gap: [40, 60], ego_speed: [100, 120]}
+logical_changes: []
+regression_check: {baseline: v3.3, candidate: v3.4}

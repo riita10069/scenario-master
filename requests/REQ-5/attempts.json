@@ -1,0 +1,9 @@
+[
+  {
+    "attempt": 1,
+    "exit_code": 0,
+    "logical_sha256": "466682f1a57807486c179a3deffd3b4b69c24769a2976f3ebffe1d79b5f2407e",
+    "requested_cells_sha256": "b97613a952cec18329ee440344c95eddb6e0d68a8a58eab4c95d99932ba755e9",
+    "status": "ok"
+  }
+]
