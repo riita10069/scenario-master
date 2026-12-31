@@ -30,7 +30,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "agent" / "agents.yaml"
 TOOLS = ROOT / "agent" / "tools.json"
 SECRET_FIELD = {"static_bearer": "token", "environment_variable": "secret_value"}
-VARIABLE = {"vault": "SF_VAULT_ID", "steward": "SF_STEWARD_AGENT_ID", "regwatch": "SF_REGWATCH_AGENT_ID"}
+VARIABLE = {"vault:steward": "SF_VAULT_ID", "vault:regwatch": "SF_REGWATCH_VAULT_ID",
+            "steward": "SF_STEWARD_AGENT_ID", "regwatch": "SF_REGWATCH_AGENT_ID"}
 
 
 def load_config() -> dict:
@@ -77,35 +78,35 @@ class Deployer:
         self.cfg, self.dry_run = cfg, dry_run
         self.client = None if dry_run else openai_client()
 
-    def vault(self) -> str:
-        spec = self.cfg["vault"]
+    def vault(self, key: str) -> str:
+        spec = self.cfg["vaults"][key]
         payload = {"name": spec["name"], "metadata": spec["metadata"]}
         if self.dry_run:
-            show("vault create-or-update", payload)
-            return "<vault_id>"
+            show(f"vault {key} create-or-update", payload)
+            return f"<{key}_vault_id>"
         api = self.client.beta.agents.vaults
         found = [v for v in api.list(metadata=spec["metadata"]) if v.name == spec["name"]]
         vault = api.update(found[0].id, **payload) if found else api.create(**payload)
         return vault.id
 
-    def credentials(self, vault_id: str, rotate_only: bool) -> None:
-        specs = [c for c in self.cfg["vault"]["credentials"] if c["rotate"] or not rotate_only]
+    def credentials(self, key: str, vault_id: str, rotate_only: bool) -> None:
+        specs = [c for c in self.cfg["vaults"][key]["credentials"] if c["rotate"] or not rotate_only]
         existing = {} if self.dry_run else {
             c.name: c.id for c in self.client.beta.agents.vaults.credentials.list(vault_id)}
         for cred in specs:
             cred_id = existing.get(cred["name"])
             if self.dry_run:
-                show(f"credential {cred['name']} {'update' if rotate_only else 'create-or-update'}",
+                show(f"credential {key}/{cred['name']} {'update' if rotate_only else 'create-or-update'}",
                      {"vault_id": vault_id, "name": cred["name"], "auth": credential_auth(cred, True, rotate_only)})
                 continue
             api = self.client.beta.agents.vaults.credentials
             if cred_id:
                 api.update(cred_id, vault_id=vault_id, auth=credential_auth(cred, False, rotate_only=True))
             elif rotate_only:
-                raise SystemExit(f"credential {cred['name']} missing; run `deploy.py apply` first")
+                raise SystemExit(f"credential {key}/{cred['name']} missing; run `deploy.py apply` first")
             else:
                 api.create(vault_id, name=cred["name"], auth=credential_auth(cred, False, rotate_only=False))
-            print(f"credential {cred['name']}: {'updated' if cred_id else 'created'}", file=sys.stderr)
+            print(f"credential {key}/{cred['name']}: {'updated' if cred_id else 'created'}", file=sys.stderr)
 
     def agent(self, key: str) -> str:
         payload = agent_payload(self.cfg, key)
@@ -119,13 +120,13 @@ class Deployer:
         agent = api.update(found[0].id, **payload) if found else api.create(**payload)
         return agent.id
 
-    def automations(self, agent_ids: dict[str, str], vault_id: str) -> None:
+    def automations(self, agent_ids: dict[str, str], vault_ids: dict[str, str]) -> None:
         existing = {} if self.dry_run else {a.name: a.id for a in self.client.beta.agents.automations.list()}
         for spec in self.cfg["automations"]:
             auto = spec["automation"]
             target = {**auto["target"], "agent_id": agent_ids[spec["agent"]]}
-            if spec["vault"]:
-                target["vault_ids"] = [vault_id]
+            if spec.get("vault"):
+                target["vault_ids"] = [vault_ids[spec["vault"]]]
             payload = {**auto, "name": spec["name"], "target": target}
             if self.dry_run:
                 show(f"automation {spec['name']} create-or-update", payload)
@@ -157,15 +158,14 @@ def main() -> int:
 
     cfg = load_config()
     d = Deployer(cfg, args.dry_run)
+    vault_ids = {key: d.vault(key) for key in sorted(cfg["vaults"])}
+    for key, vault_id in vault_ids.items():
+        d.credentials(key, vault_id, rotate_only=args.cmd == "rotate")
     if args.cmd == "rotate":
-        vault_id = os.environ.get(VARIABLE["vault"]) or d.vault()
-        d.credentials(vault_id, rotate_only=True)
         return 0
-    vault_id = d.vault()
-    d.credentials(vault_id, rotate_only=False)
     agent_ids = {key: d.agent(key) for key in sorted(cfg["agents"])}
-    d.automations(agent_ids, vault_id)
-    ids = {VARIABLE["vault"]: vault_id, **{VARIABLE[k]: v for k, v in agent_ids.items()}}
+    d.automations(agent_ids, vault_ids)
+    ids = {**{VARIABLE[f"vault:{k}"]: v for k, v in vault_ids.items()}, **{VARIABLE[k]: v for k, v in agent_ids.items()}}
     set_variables(ids, os.environ.get("GITHUB_REPOSITORY", cfg["repo"]), args.gh_variables and not args.dry_run)
     return 0
 
