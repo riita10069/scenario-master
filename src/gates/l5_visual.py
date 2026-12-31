@@ -33,6 +33,9 @@ SCHEMA: dict = {
 PROMPT = """You audit a bird's-eye plot of one simulated highway cut-in scenario (left-hand traffic, Japan).
 The plot shows the road from OpenDRIVE, the Ego vehicle (blue) and the Target vehicle (red) as footprints at
 t0, at lane-change start and end, and at minimum gap, with a time-coloured trace.
+The Ego is PASSIVE (constant speed, no controller) so that scenario validity does not depend on the system under
+test: footprints that overlap AFTER the Target has entered the Ego lane are the expected sign of a critical cut-in,
+not an anomaly. Overlap at t0, before the lane change, is an anomaly.
 Judge ONLY from the picture. Answer every field:
 - cut_in_visible: the Target visibly changes lane.
 - target_starts_adjacent_lane: at t0 the Target is in the lane next to the Ego's lane (same direction).

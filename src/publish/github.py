@@ -278,7 +278,8 @@ def publish(req_id: str, dry_run: bool = False) -> int:
 
     pr_labels = labels(report)
     gh.call("PUT", f"/issues/{pr['number']}/labels", {"labels": pr_labels})
-    gh.call("POST", f"/issues/{request['issue']}/comments", {"body": issue_comment(report, pr["html_url"])})
+    if request["issue"]:  # REQ-0 (library baseline) has no Issue; the PR itself carries the labels
+        gh.call("POST", f"/issues/{request['issue']}/comments", {"body": issue_comment(report, pr["html_url"])})
     print(json.dumps({"id": req_id, "status": "published", "exit_code": int(OK), "pr_url": pr["html_url"],
                       "labels": pr_labels, "files": len(paths)}, ensure_ascii=False))
     return OK

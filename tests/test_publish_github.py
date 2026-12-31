@@ -106,6 +106,16 @@ def test_dry_run_flow_and_body(repo: Path, capsys: pytest.CaptureFixture) -> Non
     body = github.pr_body(REQ, _report(), Path("evidence/requests") / REQ, "o/r", "abc")
     assert f"https://raw.githubusercontent.com/o/r/abc/evidence/requests/{REQ}/birdseye/REQ-41-c001.png" in body
     assert "<details>" in body
+    assert "POST /repos/riita10069/scenario-master/issues/41/comments" in out
+
+
+def test_baseline_request_without_issue_skips_issue_comment(repo: Path, capsys: pytest.CaptureFixture) -> None:
+    path = Path("evidence/requests") / REQ / "request.yaml"
+    path.write_text(path.read_text(encoding="utf-8").replace("issue: 41", "issue: 0"), encoding="utf-8")
+    assert github.publish(REQ, dry_run=True) == OK
+    out = capsys.readouterr().out
+    assert "/labels" in out
+    assert "/comments" not in out
 
 
 @pytest.mark.parametrize("status,cls,expected", [
