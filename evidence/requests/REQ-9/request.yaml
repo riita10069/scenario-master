@@ -1,0 +1,12 @@
+id: REQ-9
+issue: 9
+source_type: safety_analysis
+family: highway/cut_in_lht
+kind: fill_coverage
+summary: "本線割り込みの初期車間 40〜60 m × 自車速度 100〜120 km/h に不足する 2 件を追加し、v3.3 と v3.4 を比較する"
+requested_cells:
+  - {initial_gap: [40, 60], ego_speed: [100, 120]}
+logical_changes: []
+safety_case: [S-HW-03]
+regression_check: {baseline: v3.3, candidate: v3.4}
+duplicates_of: [REQ-5]
