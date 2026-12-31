@@ -1,0 +1,1937 @@
+{
+  "approved": [
+    "cut_in_lht-b002",
+    "cut_in_lht-b003",
+    "cut_in_lht-b004",
+    "cut_in_lht-b010",
+    "cut_in_lht-b011",
+    "cut_in_lht-b012",
+    "cut_in_lht-b019",
+    "cut_in_lht-b020",
+    "cut_in_lht-b021",
+    "cut_in_lht-b028",
+    "cut_in_lht-b031",
+    "cut_in_lht-b032",
+    "cut_in_lht-b033",
+    "cut_in_lht-b040",
+    "cut_in_lht-b041",
+    "cut_in_lht-b042"
+  ],
+  "attempt": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 1,
+      "logical_sha256": "b099808671dc8ebc2da57e265e05cd65c4e8062937e85906b50629d93d596f4f",
+      "requested_cells_sha256": "c798cb3d8268c7f8608838e9861046a3e3ad451400406787fe3d5b9484852c20",
+      "status": "gate_rejected"
+    },
+    {
+      "attempt": 2,
+      "exit_code": 0,
+      "logical_sha256": "4c99e4e0da89d2494016ba4db9403f682efd680b7a06520dc2ed08f4f2372a8f",
+      "requested_cells_sha256": "c798cb3d8268c7f8608838e9861046a3e3ad451400406787fe3d5b9484852c20",
+      "status": "ok"
+    },
+    {
+      "attempt": 3,
+      "exit_code": 0,
+      "logical_sha256": "01521f9401239d7d6126d599673d8e76eda7463c86f75ef1a46d3224f04d5e1b",
+      "requested_cells_sha256": "c798cb3d8268c7f8608838e9861046a3e3ad451400406787fe3d5b9484852c20",
+      "status": "ok"
+    }
+  ],
+  "cells": [
+    {
+      "excluded_by_constraint": 21,
+      "generated": 3,
+      "label": "initial_gap 10–20 m × ego_speed 80–100 kph",
+      "rejected": 0,
+      "valid": 3,
+      "wanted": 3
+    },
+    {
+      "excluded_by_constraint": 8,
+      "generated": 3,
+      "label": "initial_gap 10–20 m × ego_speed 100–120 kph",
+      "rejected": 0,
+      "valid": 3,
+      "wanted": 3
+    }
+  ],
+  "class": "out_of_range",
+  "concretes": [
+    {
+      "cell": "initial_gap 10–20 m × ego_speed 80–100 kph",
+      "class": "cc_driver",
+      "derived": {
+        "cut_in_speed": "77kph",
+        "f1_span": "1.25m",
+        "intrusion_delay": "1.241s",
+        "intrusion_depth": "0.3m",
+        "lane_change_time": "3.234s",
+        "lane_offset": "3.5m",
+        "mark_width": "0.15m",
+        "target_width": "2m"
+      },
+      "id": "cut_in_lht-REQ-7-c001",
+      "params": {
+        "cut_in_start": "2.1s",
+        "ego_speed": "88kph",
+        "initial_gap": "15.5m",
+        "lateral_speed": "1.7mps",
+        "rel_speed": "11kph"
+      },
+      "r157": {
+        "a": "一定速度で自車より 11 km/h 遅い ✓",
+        "b": "横移動の可視時間 0.55s（≥ 0.72s） ✗",
+        "c": "TTC_LaneIntrusion 1.73s（> 0.60s） ✓"
+      },
+      "reference": {
+        "aeb": false,
+        "artefact": null,
+        "collision": false,
+        "criteria": {
+          "critical_ttc": 4.0,
+          "danger_thw": 0.5,
+          "danger_ttc": 2.0,
+          "r157_decel": 6.0
+        },
+        "cut_in_time_s": 3.8,
+        "final_lane_error_m": 0.0,
+        "impact_speed_mps": null,
+        "max_decel_mps2": 4.0,
+        "min_gap_m": 5.93,
+        "min_thw_s": 0.29,
+        "min_ttc_s": null,
+        "recorded": [
+          {
+            "name": "min_ttc",
+            "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+            "unit": "s",
+            "value": null
+          },
+          {
+            "name": "min_gap",
+            "text": "最小車間（バンパー間）",
+            "unit": "m",
+            "value": 5.93
+          },
+          {
+            "name": "min_thw",
+            "text": "最小車間時間（車間 / 自車速度）",
+            "unit": "s",
+            "value": 0.29
+          },
+          {
+            "name": "max_decel",
+            "text": "自車の最大減速度",
+            "unit": "mpsps",
+            "value": 4.0
+          },
+          {
+            "name": "collision",
+            "text": "衝突の有無（バウンディングボックスの重なり）",
+            "unit": null,
+            "value": false
+          }
+        ],
+        "road_end_reached": false,
+        "speed_jump": false
+      }
+    },
+    {
+      "cell": "initial_gap 10–20 m × ego_speed 80–100 kph",
+      "class": "preventable_r157",
+      "derived": {
+        "cut_in_speed": "84kph",
+        "f1_span": "1.25m",
+        "intrusion_delay": "2.637s",
+        "intrusion_depth": "0.3m",
+        "lane_change_time": "6.872s",
+        "lane_offset": "3.5m",
+        "mark_width": "0.15m",
+        "target_width": "2m"
+      },
+      "id": "cut_in_lht-REQ-7-c002",
+      "params": {
+        "cut_in_start": "1.7s",
+        "ego_speed": "95kph",
+        "initial_gap": "17m",
+        "lateral_speed": "0.8mps",
+        "rel_speed": "11kph"
+      },
+      "r157": {
+        "a": "一定速度で自車より 11 km/h 遅い ✓",
+        "b": "横移動の可視時間 1.18s（≥ 0.72s） ✓",
+        "c": "TTC_LaneIntrusion 1.23s（> 0.60s） ✓"
+      },
+      "reference": {
+        "aeb": false,
+        "artefact": null,
+        "collision": false,
+        "criteria": {
+          "critical_ttc": 4.0,
+          "danger_thw": 0.5,
+          "danger_ttc": 2.0,
+          "r157_decel": 6.0
+        },
+        "cut_in_time_s": 5.2,
+        "final_lane_error_m": 0.0,
+        "impact_speed_mps": null,
+        "max_decel_mps2": 4.0,
+        "min_gap_m": 9.29,
+        "min_thw_s": 0.51,
+        "min_ttc_s": null,
+        "recorded": [
+          {
+            "name": "min_ttc",
+            "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+            "unit": "s",
+            "value": null
+          },
+          {
+            "name": "min_gap",
+            "text": "最小車間（バンパー間）",
+            "unit": "m",
+            "value": 9.29
+          },
+          {
+            "name": "min_thw",
+            "text": "最小車間時間（車間 / 自車速度）",
+            "unit": "s",
+            "value": 0.51
+          },
+          {
+            "name": "max_decel",
+            "text": "自車の最大減速度",
+            "unit": "mpsps",
+            "value": 4.0
+          },
+          {
+            "name": "collision",
+            "text": "衝突の有無（バウンディングボックスの重なり）",
+            "unit": null,
+            "value": false
+          }
+        ],
+        "road_end_reached": false,
+        "speed_jump": false
+      }
+    },
+    {
+      "cell": "initial_gap 10–20 m × ego_speed 80–100 kph",
+      "class": "cc_driver",
+      "derived": {
+        "cut_in_speed": "82kph",
+        "f1_span": "1.25m",
+        "intrusion_delay": "1.172s",
+        "intrusion_depth": "0.3m",
+        "lane_change_time": "3.054s",
+        "lane_offset": "3.5m",
+        "mark_width": "0.15m",
+        "target_width": "2m"
+      },
+      "id": "cut_in_lht-REQ-7-c003",
+      "params": {
+        "cut_in_start": "1.1s",
+        "ego_speed": "99kph",
+        "initial_gap": "12m",
+        "lateral_speed": "1.8mps",
+        "rel_speed": "17kph"
+      },
+      "r157": {
+        "a": "一定速度で自車より 17 km/h 遅い ✓",
+        "b": "横移動の可視時間 0.52s（≥ 0.72s） ✗",
+        "c": "TTC_LaneIntrusion 0.27s（> 0.74s） ✗"
+      },
+      "reference": {
+        "aeb": false,
+        "artefact": null,
+        "collision": false,
+        "criteria": {
+          "critical_ttc": 4.0,
+          "danger_thw": 0.5,
+          "danger_ttc": 2.0,
+          "r157_decel": 6.0
+        },
+        "cut_in_time_s": 2.7,
+        "final_lane_error_m": 0.0,
+        "impact_speed_mps": null,
+        "max_decel_mps2": 4.0,
+        "min_gap_m": 1.0,
+        "min_thw_s": 0.04,
+        "min_ttc_s": 1.19,
+        "recorded": [
+          {
+            "name": "min_ttc",
+            "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+            "unit": "s",
+            "value": 1.19
+          },
+          {
+            "name": "min_gap",
+            "text": "最小車間（バンパー間）",
+            "unit": "m",
+            "value": 1.0
+          },
+          {
+            "name": "min_thw",
+            "text": "最小車間時間（車間 / 自車速度）",
+            "unit": "s",
+            "value": 0.04
+          },
+          {
+            "name": "max_decel",
+            "text": "自車の最大減速度",
+            "unit": "mpsps",
+            "value": 4.0
+          },
+          {
+            "name": "collision",
+            "text": "衝突の有無（バウンディングボックスの重なり）",
+            "unit": null,
+            "value": false
+          }
+        ],
+        "road_end_reached": false,
+        "speed_jump": false
+      }
+    },
+    {
+      "cell": "initial_gap 10–20 m × ego_speed 100–120 kph",
+      "class": "cc_driver",
+      "derived": {
+        "cut_in_speed": "100kph",
+        "f1_span": "1.25m",
+        "intrusion_delay": "1.206s",
+        "intrusion_depth": "0.3m",
+        "lane_change_time": "3.142s",
+        "lane_offset": "3.5m",
+        "mark_width": "0.15m",
+        "target_width": "2m"
+      },
+      "id": "cut_in_lht-REQ-7-c004",
+      "params": {
+        "cut_in_start": "2.5s",
+        "ego_speed": "110kph",
+        "initial_gap": "15.5m",
+        "lateral_speed": "1.75mps",
+        "rel_speed": "10kph"
+      },
+      "r157": {
+        "a": "一定速度で自車より 10 km/h 遅い ✓",
+        "b": "横移動の可視時間 0.54s（≥ 0.72s） ✗",
+        "c": "TTC_LaneIntrusion 1.87s（> 0.58s） ✓"
+      },
+      "reference": {
+        "aeb": false,
+        "artefact": null,
+        "collision": false,
+        "criteria": {
+          "critical_ttc": 4.0,
+          "danger_thw": 0.5,
+          "danger_ttc": 2.0,
+          "r157_decel": 6.0
+        },
+        "cut_in_time_s": 4.15,
+        "final_lane_error_m": 0.0,
+        "impact_speed_mps": null,
+        "max_decel_mps2": 4.0,
+        "min_gap_m": 5.83,
+        "min_thw_s": 0.22,
+        "min_ttc_s": null,
+        "recorded": [
+          {
+            "name": "min_ttc",
+            "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+            "unit": "s",
+            "value": null
+          },
+          {
+            "name": "min_gap",
+            "text": "最小車間（バンパー間）",
+            "unit": "m",
+            "value": 5.83
+          },
+          {
+            "name": "min_thw",
+            "text": "最小車間時間（車間 / 自車速度）",
+            "unit": "s",
+            "value": 0.22
+          },
+          {
+            "name": "max_decel",
+            "text": "自車の最大減速度",
+            "unit": "mpsps",
+            "value": 4.0
+          },
+          {
+            "name": "collision",
+            "text": "衝突の有無（バウンディングボックスの重なり）",
+            "unit": null,
+            "value": false
+          }
+        ],
+        "road_end_reached": false,
+        "speed_jump": false
+      }
+    },
+    {
+      "cell": "initial_gap 10–20 m × ego_speed 100–120 kph",
+      "class": "cc_driver",
+      "derived": {
+        "cut_in_speed": "91kph",
+        "f1_span": "1.25m",
+        "intrusion_delay": "1.206s",
+        "intrusion_depth": "0.3m",
+        "lane_change_time": "3.142s",
+        "lane_offset": "3.5m",
+        "mark_width": "0.15m",
+        "target_width": "2m"
+      },
+      "id": "cut_in_lht-REQ-7-c005",
+      "params": {
+        "cut_in_start": "1.5s",
+        "ego_speed": "102kph",
+        "initial_gap": "12.5m",
+        "lateral_speed": "1.75mps",
+        "rel_speed": "11kph"
+      },
+      "r157": {
+        "a": "一定速度で自車より 11 km/h 遅い ✓",
+        "b": "横移動の可視時間 0.54s（≥ 0.72s） ✗",
+        "c": "TTC_LaneIntrusion 1.39s（> 0.60s） ✓"
+      },
+      "reference": {
+        "aeb": false,
+        "artefact": null,
+        "collision": false,
+        "criteria": {
+          "critical_ttc": 4.0,
+          "danger_thw": 0.5,
+          "danger_ttc": 2.0,
+          "r157_decel": 6.0
+        },
+        "cut_in_time_s": 3.15,
+        "final_lane_error_m": 0.0,
+        "impact_speed_mps": null,
+        "max_decel_mps2": 4.0,
+        "min_gap_m": 4.73,
+        "min_thw_s": 0.19,
+        "min_ttc_s": null,
+        "recorded": [
+          {
+            "name": "min_ttc",
+            "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+            "unit": "s",
+            "value": null
+          },
+          {
+            "name": "min_gap",
+            "text": "最小車間（バンパー間）",
+            "unit": "m",
+            "value": 4.73
+          },
+          {
+            "name": "min_thw",
+            "text": "最小車間時間（車間 / 自車速度）",
+            "unit": "s",
+            "value": 0.19
+          },
+          {
+            "name": "max_decel",
+            "text": "自車の最大減速度",
+            "unit": "mpsps",
+            "value": 4.0
+          },
+          {
+            "name": "collision",
+            "text": "衝突の有無（バウンディングボックスの重なり）",
+            "unit": null,
+            "value": false
+          }
+        ],
+        "road_end_reached": false,
+        "speed_jump": false
+      }
+    },
+    {
+      "cell": "initial_gap 10–20 m × ego_speed 100–120 kph",
+      "class": "cc_driver",
+      "derived": {
+        "cut_in_speed": "92kph",
+        "f1_span": "1.25m",
+        "intrusion_delay": "1.279s",
+        "intrusion_depth": "0.3m",
+        "lane_change_time": "3.332s",
+        "lane_offset": "3.5m",
+        "mark_width": "0.15m",
+        "target_width": "2m"
+      },
+      "id": "cut_in_lht-REQ-7-c006",
+      "params": {
+        "cut_in_start": "2s",
+        "ego_speed": "103kph",
+        "initial_gap": "10.5m",
+        "lateral_speed": "1.65mps",
+        "rel_speed": "11kph"
+      },
+      "r157": {
+        "a": "一定速度で自車より 11 km/h 遅い ✓",
+        "b": "横移動の可視時間 0.57s（≥ 0.72s） ✗",
+        "c": "TTC_LaneIntrusion 0.16s（> 0.60s） ✗"
+      },
+      "reference": {
+        "aeb": false,
+        "artefact": null,
+        "collision": false,
+        "criteria": {
+          "critical_ttc": 4.0,
+          "danger_thw": 0.5,
+          "danger_ttc": 2.0,
+          "r157_decel": 6.0
+        },
+        "cut_in_time_s": 3.75,
+        "final_lane_error_m": 0.0,
+        "impact_speed_mps": null,
+        "max_decel_mps2": 4.0,
+        "min_gap_m": 1.1,
+        "min_thw_s": 0.04,
+        "min_ttc_s": null,
+        "recorded": [
+          {
+            "name": "min_ttc",
+            "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+            "unit": "s",
+            "value": null
+          },
+          {
+            "name": "min_gap",
+            "text": "最小車間（バンパー間）",
+            "unit": "m",
+            "value": 1.1
+          },
+          {
+            "name": "min_thw",
+            "text": "最小車間時間（車間 / 自車速度）",
+            "unit": "s",
+            "value": 0.04
+          },
+          {
+            "name": "max_decel",
+            "text": "自車の最大減速度",
+            "unit": "mpsps",
+            "value": 4.0
+          },
+          {
+            "name": "collision",
+            "text": "衝突の有無（バウンディングボックスの重なり）",
+            "unit": null,
+            "value": false
+          }
+        ],
+        "road_end_reached": false,
+        "speed_jump": false
+      }
+    }
+  ],
+  "counts": {
+    "discarded_pre_sim": 0,
+    "excluded_by_constraint": 29,
+    "generated": 6,
+    "rejected": 0,
+    "simulated": 6,
+    "surplus_dropped": 0,
+    "valid": 6
+  },
+  "coverage": {
+    "after": [
+      {
+        "cell": {
+          "ego_speed": [
+            80.0,
+            100.0
+          ],
+          "initial_gap": [
+            10.0,
+            20.0
+          ]
+        },
+        "concretes": [
+          "cut_in_lht-REQ-7-c001",
+          "cut_in_lht-REQ-7-c002",
+          "cut_in_lht-REQ-7-c003"
+        ],
+        "criticality_weight": 1.666667,
+        "exposure_weight": 0.05,
+        "hits": 3,
+        "in_space": true,
+        "label": "initial_gap 10–20 m × ego_speed 80–100 kph",
+        "target": 3,
+        "weight": 0.083333
+      },
+      {
+        "cell": {
+          "ego_speed": [
+            100.0,
+            120.0
+          ],
+          "initial_gap": [
+            10.0,
+            20.0
+          ]
+        },
+        "concretes": [
+          "cut_in_lht-REQ-7-c004",
+          "cut_in_lht-REQ-7-c005",
+          "cut_in_lht-REQ-7-c006"
+        ],
+        "criticality_weight": 2.0,
+        "exposure_weight": 0.05,
+        "hits": 3,
+        "in_space": true,
+        "label": "initial_gap 10–20 m × ego_speed 100–120 kph",
+        "target": 3,
+        "weight": 0.1
+      },
+      {
+        "cell": {
+          "ego_speed": [
+            80.0,
+            100.0
+          ],
+          "initial_gap": [
+            20.0,
+            40.0
+          ]
+        },
+        "concretes": [
+          "cut_in_lht-b002",
+          "cut_in_lht-b003",
+          "cut_in_lht-b004"
+        ],
+        "criticality_weight": 2.0,
+        "exposure_weight": 0.22,
+        "hits": 3,
+        "in_space": true,
+        "label": "initial_gap 20–40 m × ego_speed 80–100 kph",
+        "target": 3,
+        "weight": 0.44
+      },
+      {
+        "cell": {
+          "ego_speed": [
+            100.0,
+            120.0
+          ],
+          "initial_gap": [
+            20.0,
+            40.0
+          ]
+        },
+        "concretes": [
+          "cut_in_lht-b010",
+          "cut_in_lht-b011",
+          "cut_in_lht-b012"
+        ],
+        "criticality_weight": 1.666667,
+        "exposure_weight": 0.12,
+        "hits": 3,
+        "in_space": true,
+        "label": "initial_gap 20–40 m × ego_speed 100–120 kph",
+        "target": 3,
+        "weight": 0.2
+      },
+      {
+        "cell": {
+          "ego_speed": [
+            80.0,
+            100.0
+          ],
+          "initial_gap": [
+            40.0,
+            60.0
+          ]
+        },
+        "concretes": [
+          "cut_in_lht-b019",
+          "cut_in_lht-b020",
+          "cut_in_lht-b021"
+        ],
+        "criticality_weight": 1.333333,
+        "exposure_weight": 0.24,
+        "hits": 3,
+        "in_space": true,
+        "label": "initial_gap 40–60 m × ego_speed 80–100 kph",
+        "target": 3,
+        "weight": 0.32
+      },
+      {
+        "cell": {
+          "ego_speed": [
+            100.0,
+            120.0
+          ],
+          "initial_gap": [
+            40.0,
+            60.0
+          ]
+        },
+        "concretes": [
+          "cut_in_lht-b028"
+        ],
+        "criticality_weight": 1.0,
+        "exposure_weight": 0.14,
+        "hits": 1,
+        "in_space": true,
+        "label": "initial_gap 40–60 m × ego_speed 100–120 kph",
+        "target": 3,
+        "weight": 0.14
+      },
+      {
+        "cell": {
+          "ego_speed": [
+            80.0,
+            100.0
+          ],
+          "initial_gap": [
+            60.0,
+            80.0
+          ]
+        },
+        "concretes": [
+          "cut_in_lht-b031",
+          "cut_in_lht-b032",
+          "cut_in_lht-b033"
+        ],
+        "criticality_weight": 1.666667,
+        "exposure_weight": 0.18,
+        "hits": 3,
+        "in_space": true,
+        "label": "initial_gap 60–80 m × ego_speed 80–100 kph",
+        "target": 3,
+        "weight": 0.3
+      },
+      {
+        "cell": {
+          "ego_speed": [
+            100.0,
+            120.0
+          ],
+          "initial_gap": [
+            60.0,
+            80.0
+          ]
+        },
+        "concretes": [
+          "cut_in_lht-b040",
+          "cut_in_lht-b041",
+          "cut_in_lht-b042"
+        ],
+        "criticality_weight": 2.0,
+        "exposure_weight": 0.1,
+        "hits": 3,
+        "in_space": true,
+        "label": "initial_gap 60–80 m × ego_speed 100–120 kph",
+        "target": 3,
+        "weight": 0.2
+      }
+    ],
+    "before": [
+      {
+        "cell": {
+          "ego_speed": [
+            80.0,
+            100.0
+          ],
+          "initial_gap": [
+            10.0,
+            20.0
+          ]
+        },
+        "concretes": [],
+        "criticality_weight": 3.0,
+        "exposure_weight": 0.05,
+        "hits": 0,
+        "in_space": false,
+        "label": "initial_gap 10–20 m × ego_speed 80–100 kph",
+        "target": 3,
+        "weight": 0.15
+      },
+      {
+        "cell": {
+          "ego_speed": [
+            100.0,
+            120.0
+          ],
+          "initial_gap": [
+            10.0,
+            20.0
+          ]
+        },
+        "concretes": [],
+        "criticality_weight": 3.0,
+        "exposure_weight": 0.05,
+        "hits": 0,
+        "in_space": false,
+        "label": "initial_gap 10–20 m × ego_speed 100–120 kph",
+        "target": 3,
+        "weight": 0.15
+      },
+      {
+        "cell": {
+          "ego_speed": [
+            80.0,
+            100.0
+          ],
+          "initial_gap": [
+            20.0,
+            40.0
+          ]
+        },
+        "concretes": [
+          "cut_in_lht-b002",
+          "cut_in_lht-b003",
+          "cut_in_lht-b004"
+        ],
+        "criticality_weight": 2.0,
+        "exposure_weight": 0.22,
+        "hits": 3,
+        "in_space": true,
+        "label": "initial_gap 20–40 m × ego_speed 80–100 kph",
+        "target": 3,
+        "weight": 0.44
+      },
+      {
+        "cell": {
+          "ego_speed": [
+            100.0,
+            120.0
+          ],
+          "initial_gap": [
+            20.0,
+            40.0
+          ]
+        },
+        "concretes": [
+          "cut_in_lht-b010",
+          "cut_in_lht-b011",
+          "cut_in_lht-b012"
+        ],
+        "criticality_weight": 1.666667,
+        "exposure_weight": 0.12,
+        "hits": 3,
+        "in_space": true,
+        "label": "initial_gap 20–40 m × ego_speed 100–120 kph",
+        "target": 3,
+        "weight": 0.2
+      },
+      {
+        "cell": {
+          "ego_speed": [
+            80.0,
+            100.0
+          ],
+          "initial_gap": [
+            40.0,
+            60.0
+          ]
+        },
+        "concretes": [
+          "cut_in_lht-b019",
+          "cut_in_lht-b020",
+          "cut_in_lht-b021"
+        ],
+        "criticality_weight": 1.333333,
+        "exposure_weight": 0.24,
+        "hits": 3,
+        "in_space": true,
+        "label": "initial_gap 40–60 m × ego_speed 80–100 kph",
+        "target": 3,
+        "weight": 0.32
+      },
+      {
+        "cell": {
+          "ego_speed": [
+            100.0,
+            120.0
+          ],
+          "initial_gap": [
+            40.0,
+            60.0
+          ]
+        },
+        "concretes": [
+          "cut_in_lht-b028"
+        ],
+        "criticality_weight": 1.0,
+        "exposure_weight": 0.14,
+        "hits": 1,
+        "in_space": true,
+        "label": "initial_gap 40–60 m × ego_speed 100–120 kph",
+        "target": 3,
+        "weight": 0.14
+      },
+      {
+        "cell": {
+          "ego_speed": [
+            80.0,
+            100.0
+          ],
+          "initial_gap": [
+            60.0,
+            80.0
+          ]
+        },
+        "concretes": [
+          "cut_in_lht-b031",
+          "cut_in_lht-b032",
+          "cut_in_lht-b033"
+        ],
+        "criticality_weight": 1.666667,
+        "exposure_weight": 0.18,
+        "hits": 3,
+        "in_space": true,
+        "label": "initial_gap 60–80 m × ego_speed 80–100 kph",
+        "target": 3,
+        "weight": 0.3
+      },
+      {
+        "cell": {
+          "ego_speed": [
+            100.0,
+            120.0
+          ],
+          "initial_gap": [
+            60.0,
+            80.0
+          ]
+        },
+        "concretes": [
+          "cut_in_lht-b040",
+          "cut_in_lht-b041",
+          "cut_in_lht-b042"
+        ],
+        "criticality_weight": 2.0,
+        "exposure_weight": 0.1,
+        "hits": 3,
+        "in_space": true,
+        "label": "initial_gap 60–80 m × ego_speed 100–120 kph",
+        "target": 3,
+        "weight": 0.2
+      }
+    ],
+    "requested": [
+      "initial_gap 10–20 m × ego_speed 80–100 kph",
+      "initial_gap 10–20 m × ego_speed 100–120 kph"
+    ],
+    "summary_after": {
+      "cells": 8,
+      "cells_full": 7,
+      "unweighted": 0.9167,
+      "weighted": 0.9477
+    },
+    "weighted_after": 0.9477,
+    "weighted_before": 0.9417
+  },
+  "diff": [
+    "パラメータ f1_span を追加",
+    "initial_gap: [20m..80m] -> [10m..80m]",
+    "パラメータ intrusion_delay を追加",
+    "パラメータ intrusion_depth を追加",
+    "パラメータ mark_width を追加",
+    "パラメータ target_width を追加",
+    "導出式 f1_span: keep(（なし）) -> keep(f1_span == target_width - mark_width - 2 * intrusion_depth)",
+    "導出式 intrusion_delay: keep(（なし）) -> keep(intrusion_delay == lane_change_time * (0.5 - (f1_span / lane_offset) / 3.14159265359 * (1 + (f1_span / lane_offset) * (f1_span / lane_offset) * (1.0 / 6 + (f1_span / lane_offset) * (f1_span / lane_offset) * (3.0 / 40 + (f1_span / lane_offset) * (f1_span / lane_offset) * (5.0 / 112 + (f1_span / lane_offset) * (f1_span / lane_offset) * 35.0 / 1152))))))",
+    "導出式 intrusion_depth: keep(（なし）) -> keep(intrusion_depth == 0.3m)",
+    "導出式 mark_width: keep(（なし）) -> keep(mark_width == 0.15m)",
+    "導出式 target_width: keep(（なし）) -> keep(target_width == 2.0m)",
+    "制約を追加: keep(initial_gap > rel_speed * (cut_in_start + intrusion_delay))",
+    "cover(initial_gap): unit: m, buckets: [20, 40, 60, 80] -> unit: m, buckets: [10, 20, 40, 60, 80]"
+  ],
+  "evidence": [
+    "evidence/requests/REQ-7/attempts.json",
+    "evidence/requests/REQ-7/base_logical.osc",
+    "evidence/requests/REQ-7/birdseye/cut_in_lht-REQ-7-c001.png",
+    "evidence/requests/REQ-7/birdseye/cut_in_lht-REQ-7-c004.png",
+    "evidence/requests/REQ-7/gates/L0.json",
+    "evidence/requests/REQ-7/gates/L1.json",
+    "evidence/requests/REQ-7/gates/L2.json",
+    "evidence/requests/REQ-7/gates/L3.json",
+    "evidence/requests/REQ-7/gates/L4.json",
+    "evidence/requests/REQ-7/gates/L5.json",
+    "evidence/requests/REQ-7/gates/L6.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c001.counterfactual.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c001.passive.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c001.reference.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c001.v3.3.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c001.v3.4.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c002.counterfactual.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c002.passive.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c002.reference.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c002.v3.3.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c002.v3.4.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c003.counterfactual.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c003.passive.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c003.reference.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c003.v3.3.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c003.v3.4.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c004.counterfactual.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c004.passive.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c004.reference.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c004.v3.3.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c004.v3.4.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c005.counterfactual.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c005.passive.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c005.reference.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c005.v3.3.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c005.v3.4.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c006.counterfactual.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c006.passive.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c006.reference.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c006.v3.3.json",
+    "evidence/requests/REQ-7/kpis/cut_in_lht-REQ-7-c006.v3.4.json",
+    "evidence/requests/REQ-7/l5/cut_in_lht-REQ-7-c001.json",
+    "evidence/requests/REQ-7/l5/cut_in_lht-REQ-7-c004.json",
+    "evidence/requests/REQ-7/manifest.json",
+    "evidence/requests/REQ-7/report.json",
+    "evidence/requests/REQ-7/report.md",
+    "library/highway/cut_in_lht/concrete/cut_in_lht-REQ-7-c001.osc",
+    "library/highway/cut_in_lht/concrete/cut_in_lht-REQ-7-c002.osc",
+    "library/highway/cut_in_lht/concrete/cut_in_lht-REQ-7-c003.osc",
+    "library/highway/cut_in_lht/concrete/cut_in_lht-REQ-7-c004.osc",
+    "library/highway/cut_in_lht/concrete/cut_in_lht-REQ-7-c005.osc",
+    "library/highway/cut_in_lht/concrete/cut_in_lht-REQ-7-c006.osc"
+  ],
+  "exit_code": 0,
+  "family": "highway/cut_in_lht",
+  "filters": {
+    "rel_speed": "10–30 kph"
+  },
+  "gate_failures": [
+    {
+      "check": "antlr:carla",
+      "concrete_id": "acc_safety",
+      "detail": "library/highway/cut_in_lht/tests/acc_safety.osc:5: carla grammar (DSL 2.0 era) has no 'namespace' statement (added in DSL 2.1); error recovery skips only that line (PROFILE.md §9)",
+      "level": "L0",
+      "passed": true,
+      "source": "CARLA scenario_runner OpenSCENARIO2.g4 (MIT; DSL 2.0), ANTLR 4.13.2",
+      "verdict": "limitation"
+    },
+    {
+      "check": "antlr:carla",
+      "concrete_id": "cut_in_lht",
+      "detail": "library/highway/cut_in_lht/cut_in_lht.osc:8: carla grammar (DSL 2.0 era) has no 'namespace' statement (added in DSL 2.1); error recovery skips only that line (PROFILE.md §9)",
+      "level": "L0",
+      "passed": true,
+      "source": "CARLA scenario_runner OpenSCENARIO2.g4 (MIT; DSL 2.0), ANTLR 4.13.2",
+      "verdict": "limitation"
+    },
+    {
+      "check": "antlr:carla",
+      "concrete_id": "cut_in_lht-REQ-7-c001",
+      "detail": ".cache/staging/REQ-7/cut_in_lht/concrete/cut_in_lht-REQ-7-c001.osc:7: carla grammar (DSL 2.0 era) has no 'namespace' statement (added in DSL 2.1); error recovery skips only that line (PROFILE.md §9)",
+      "level": "L0",
+      "passed": true,
+      "source": "CARLA scenario_runner OpenSCENARIO2.g4 (MIT; DSL 2.0), ANTLR 4.13.2",
+      "verdict": "limitation"
+    },
+    {
+      "check": "antlr:carla",
+      "concrete_id": "cut_in_lht-REQ-7-c002",
+      "detail": ".cache/staging/REQ-7/cut_in_lht/concrete/cut_in_lht-REQ-7-c002.osc:7: carla grammar (DSL 2.0 era) has no 'namespace' statement (added in DSL 2.1); error recovery skips only that line (PROFILE.md §9)",
+      "level": "L0",
+      "passed": true,
+      "source": "CARLA scenario_runner OpenSCENARIO2.g4 (MIT; DSL 2.0), ANTLR 4.13.2",
+      "verdict": "limitation"
+    },
+    {
+      "check": "antlr:carla",
+      "concrete_id": "cut_in_lht-REQ-7-c003",
+      "detail": ".cache/staging/REQ-7/cut_in_lht/concrete/cut_in_lht-REQ-7-c003.osc:7: carla grammar (DSL 2.0 era) has no 'namespace' statement (added in DSL 2.1); error recovery skips only that line (PROFILE.md §9)",
+      "level": "L0",
+      "passed": true,
+      "source": "CARLA scenario_runner OpenSCENARIO2.g4 (MIT; DSL 2.0), ANTLR 4.13.2",
+      "verdict": "limitation"
+    },
+    {
+      "check": "antlr:carla",
+      "concrete_id": "cut_in_lht-REQ-7-c004",
+      "detail": ".cache/staging/REQ-7/cut_in_lht/concrete/cut_in_lht-REQ-7-c004.osc:7: carla grammar (DSL 2.0 era) has no 'namespace' statement (added in DSL 2.1); error recovery skips only that line (PROFILE.md §9)",
+      "level": "L0",
+      "passed": true,
+      "source": "CARLA scenario_runner OpenSCENARIO2.g4 (MIT; DSL 2.0), ANTLR 4.13.2",
+      "verdict": "limitation"
+    },
+    {
+      "check": "antlr:carla",
+      "concrete_id": "cut_in_lht-REQ-7-c005",
+      "detail": ".cache/staging/REQ-7/cut_in_lht/concrete/cut_in_lht-REQ-7-c005.osc:7: carla grammar (DSL 2.0 era) has no 'namespace' statement (added in DSL 2.1); error recovery skips only that line (PROFILE.md §9)",
+      "level": "L0",
+      "passed": true,
+      "source": "CARLA scenario_runner OpenSCENARIO2.g4 (MIT; DSL 2.0), ANTLR 4.13.2",
+      "verdict": "limitation"
+    },
+    {
+      "check": "antlr:carla",
+      "concrete_id": "cut_in_lht-REQ-7-c006",
+      "detail": ".cache/staging/REQ-7/cut_in_lht/concrete/cut_in_lht-REQ-7-c006.osc:7: carla grammar (DSL 2.0 era) has no 'namespace' statement (added in DSL 2.1); error recovery skips only that line (PROFILE.md §9)",
+      "level": "L0",
+      "passed": true,
+      "source": "CARLA scenario_runner OpenSCENARIO2.g4 (MIT; DSL 2.0), ANTLR 4.13.2",
+      "verdict": "limitation"
+    }
+  ],
+  "generated_ids": [
+    "cut_in_lht-REQ-7-c001",
+    "cut_in_lht-REQ-7-c002",
+    "cut_in_lht-REQ-7-c003",
+    "cut_in_lht-REQ-7-c004",
+    "cut_in_lht-REQ-7-c005",
+    "cut_in_lht-REQ-7-c006"
+  ],
+  "id": "REQ-7",
+  "issue": 7,
+  "kind": "extend_space",
+  "l5": {
+    "booleans": {
+      "cut_in_lht-REQ-7-c001": {
+        "actors_on_drivable_road": true,
+        "cut_in_visible": true,
+        "overlap_at_start": false,
+        "target_ahead_of_ego_at_lane_entry": true,
+        "target_ends_in_ego_lane": true,
+        "target_starts_adjacent_lane": true
+      },
+      "cut_in_lht-REQ-7-c004": {
+        "actors_on_drivable_road": true,
+        "cut_in_visible": true,
+        "overlap_at_start": false,
+        "target_ahead_of_ego_at_lane_entry": true,
+        "target_ends_in_ego_lane": true,
+        "target_starts_adjacent_lane": true
+      }
+    },
+    "disagreements": [],
+    "selected": [
+      "cut_in_lht-REQ-7-c001",
+      "cut_in_lht-REQ-7-c004"
+    ],
+    "status": "done"
+  },
+  "levels": [
+    {
+      "checked": 24,
+      "failed": 0,
+      "level": "L0",
+      "note": "",
+      "status": "合格",
+      "warnings": 8
+    },
+    {
+      "checked": 60,
+      "failed": 0,
+      "level": "L1",
+      "note": "",
+      "status": "合格",
+      "warnings": 3
+    },
+    {
+      "checked": 6,
+      "failed": 0,
+      "level": "L2",
+      "note": "",
+      "status": "合格",
+      "warnings": 0
+    },
+    {
+      "checked": 36,
+      "failed": 0,
+      "level": "L3",
+      "note": "",
+      "status": "合格",
+      "warnings": 0
+    },
+    {
+      "checked": 6,
+      "failed": 0,
+      "level": "L4",
+      "note": "",
+      "status": "合格",
+      "warnings": 0
+    },
+    {
+      "checked": 2,
+      "failed": 0,
+      "level": "L5",
+      "note": "",
+      "status": "合格",
+      "warnings": 0
+    },
+    {
+      "checked": 9,
+      "failed": 0,
+      "level": "L6",
+      "note": "",
+      "status": "合格",
+      "warnings": 0
+    }
+  ],
+  "max_attempts": 3,
+  "policy_violations": [],
+  "regression": {
+    "baseline": "v3.3",
+    "candidate": "v3.4",
+    "cells": [
+      {
+        "baseline": {
+          "aeb": 0,
+          "artefacts": 0,
+          "collision": 0,
+          "fail": 0,
+          "fail_by_class": {
+            "cc_driver": 0,
+            "preventable_r157": 0,
+            "unpreventable": 0
+          },
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 1.24,
+          "min_thw_s": 0.05,
+          "min_ttc_s": 1.8
+        },
+        "candidate": {
+          "aeb": 0,
+          "artefacts": 0,
+          "collision": 1,
+          "fail": 1,
+          "fail_by_class": {
+            "cc_driver": 1,
+            "preventable_r157": 0,
+            "unpreventable": 0
+          },
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 0.14,
+          "min_thw_s": 0.01,
+          "min_ttc_s": 0.24
+        },
+        "cell": "initial_gap 10–20 m × ego_speed 80–100 kph",
+        "classes": {
+          "cc_driver": 2,
+          "preventable_r157": 1,
+          "unpreventable": 0
+        },
+        "concretes": [
+          "cut_in_lht-REQ-7-c001",
+          "cut_in_lht-REQ-7-c002",
+          "cut_in_lht-REQ-7-c003"
+        ],
+        "n": 3,
+        "reasons": [
+          "期待値違反 (FAIL) 0 → 1 件"
+        ],
+        "verdict": "REGRESSION_SUSPECTED"
+      },
+      {
+        "baseline": {
+          "aeb": 0,
+          "artefacts": 0,
+          "collision": 0,
+          "fail": 0,
+          "fail_by_class": {
+            "cc_driver": 0,
+            "preventable_r157": 0,
+            "unpreventable": 0
+          },
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 1.53,
+          "min_thw_s": 0.06,
+          "min_ttc_s": null
+        },
+        "candidate": {
+          "aeb": 0,
+          "artefacts": 0,
+          "collision": 1,
+          "fail": 1,
+          "fail_by_class": {
+            "cc_driver": 1,
+            "preventable_r157": 0,
+            "unpreventable": 0
+          },
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 1.85,
+          "min_thw_s": 0.07,
+          "min_ttc_s": 0.99
+        },
+        "cell": "initial_gap 10–20 m × ego_speed 100–120 kph",
+        "classes": {
+          "cc_driver": 3,
+          "preventable_r157": 0,
+          "unpreventable": 0
+        },
+        "concretes": [
+          "cut_in_lht-REQ-7-c004",
+          "cut_in_lht-REQ-7-c005",
+          "cut_in_lht-REQ-7-c006"
+        ],
+        "n": 3,
+        "reasons": [
+          "期待値違反 (FAIL) 0 → 1 件"
+        ],
+        "verdict": "REGRESSION_SUSPECTED"
+      }
+    ],
+    "verdict": "REGRESSION_SUSPECTED"
+  },
+  "rejected": [],
+  "safety_case": [
+    "S-HW-03"
+  ],
+  "shortfall": [],
+  "source_type": "ai_engineer",
+  "status": "ok",
+  "summary": "高速本線で右隣から割り込む車との初期車間を10〜20 mに拡張し、自車80〜120 km/h・速度差10〜30 km/hでSUT-A v3.3とv3.4を比較する",
+  "sut": {
+    "v3.3": {
+      "cut_in_lht-REQ-7-c001": {
+        "aeb": false,
+        "artefact": null,
+        "collision": false,
+        "criteria": {
+          "critical_ttc": 4.0,
+          "danger_thw": 0.5,
+          "danger_ttc": 2.0,
+          "r157_decel": 6.0
+        },
+        "cut_in_time_s": 3.8,
+        "final_lane_error_m": 0.0,
+        "impact_speed_mps": null,
+        "max_decel_mps2": 4.0,
+        "min_gap_m": 6.14,
+        "min_thw_s": 0.3,
+        "min_ttc_s": null,
+        "recorded": [
+          {
+            "name": "min_ttc",
+            "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+            "unit": "s",
+            "value": null
+          },
+          {
+            "name": "min_gap",
+            "text": "最小車間（バンパー間）",
+            "unit": "m",
+            "value": 6.14
+          },
+          {
+            "name": "min_thw",
+            "text": "最小車間時間（車間 / 自車速度）",
+            "unit": "s",
+            "value": 0.3
+          },
+          {
+            "name": "max_decel",
+            "text": "自車の最大減速度",
+            "unit": "mpsps",
+            "value": 4.0
+          },
+          {
+            "name": "collision",
+            "text": "衝突の有無（バウンディングボックスの重なり）",
+            "unit": null,
+            "value": false
+          }
+        ],
+        "road_end_reached": false,
+        "speed_jump": false,
+        "verdict": "PASS"
+      },
+      "cut_in_lht-REQ-7-c002": {
+        "aeb": false,
+        "artefact": null,
+        "collision": false,
+        "criteria": {
+          "critical_ttc": 4.0,
+          "danger_thw": 0.5,
+          "danger_ttc": 2.0,
+          "r157_decel": 6.0
+        },
+        "cut_in_time_s": 5.2,
+        "final_lane_error_m": 0.0,
+        "impact_speed_mps": null,
+        "max_decel_mps2": 4.0,
+        "min_gap_m": 10.55,
+        "min_thw_s": 0.59,
+        "min_ttc_s": null,
+        "recorded": [
+          {
+            "name": "min_ttc",
+            "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+            "unit": "s",
+            "value": null
+          },
+          {
+            "name": "min_gap",
+            "text": "最小車間（バンパー間）",
+            "unit": "m",
+            "value": 10.55
+          },
+          {
+            "name": "min_thw",
+            "text": "最小車間時間（車間 / 自車速度）",
+            "unit": "s",
+            "value": 0.59
+          },
+          {
+            "name": "max_decel",
+            "text": "自車の最大減速度",
+            "unit": "mpsps",
+            "value": 4.0
+          },
+          {
+            "name": "collision",
+            "text": "衝突の有無（バウンディングボックスの重なり）",
+            "unit": null,
+            "value": false
+          }
+        ],
+        "road_end_reached": false,
+        "speed_jump": false,
+        "verdict": "PASS"
+      },
+      "cut_in_lht-REQ-7-c003": {
+        "aeb": false,
+        "artefact": null,
+        "collision": false,
+        "criteria": {
+          "critical_ttc": 4.0,
+          "danger_thw": 0.5,
+          "danger_ttc": 2.0,
+          "r157_decel": 6.0
+        },
+        "cut_in_time_s": 2.7,
+        "final_lane_error_m": 0.0,
+        "impact_speed_mps": null,
+        "max_decel_mps2": 4.0,
+        "min_gap_m": 1.24,
+        "min_thw_s": 0.05,
+        "min_ttc_s": 1.8,
+        "recorded": [
+          {
+            "name": "min_ttc",
+            "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+            "unit": "s",
+            "value": 1.8
+          },
+          {
+            "name": "min_gap",
+            "text": "最小車間（バンパー間）",
+            "unit": "m",
+            "value": 1.24
+          },
+          {
+            "name": "min_thw",
+            "text": "最小車間時間（車間 / 自車速度）",
+            "unit": "s",
+            "value": 0.05
+          },
+          {
+            "name": "max_decel",
+            "text": "自車の最大減速度",
+            "unit": "mpsps",
+            "value": 4.0
+          },
+          {
+            "name": "collision",
+            "text": "衝突の有無（バウンディングボックスの重なり）",
+            "unit": null,
+            "value": false
+          }
+        ],
+        "road_end_reached": false,
+        "speed_jump": false,
+        "verdict": "PASS"
+      },
+      "cut_in_lht-REQ-7-c004": {
+        "aeb": false,
+        "artefact": null,
+        "collision": false,
+        "criteria": {
+          "critical_ttc": 4.0,
+          "danger_thw": 0.5,
+          "danger_ttc": 2.0,
+          "r157_decel": 6.0
+        },
+        "cut_in_time_s": 4.15,
+        "final_lane_error_m": 0.0,
+        "impact_speed_mps": null,
+        "max_decel_mps2": 4.0,
+        "min_gap_m": 6.03,
+        "min_thw_s": 0.23,
+        "min_ttc_s": null,
+        "recorded": [
+          {
+            "name": "min_ttc",
+            "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+            "unit": "s",
+            "value": null
+          },
+          {
+            "name": "min_gap",
+            "text": "最小車間（バンパー間）",
+            "unit": "m",
+            "value": 6.03
+          },
+          {
+            "name": "min_thw",
+            "text": "最小車間時間（車間 / 自車速度）",
+            "unit": "s",
+            "value": 0.23
+          },
+          {
+            "name": "max_decel",
+            "text": "自車の最大減速度",
+            "unit": "mpsps",
+            "value": 4.0
+          },
+          {
+            "name": "collision",
+            "text": "衝突の有無（バウンディングボックスの重なり）",
+            "unit": null,
+            "value": false
+          }
+        ],
+        "road_end_reached": false,
+        "speed_jump": false,
+        "verdict": "PASS"
+      },
+      "cut_in_lht-REQ-7-c005": {
+        "aeb": false,
+        "artefact": null,
+        "collision": false,
+        "criteria": {
+          "critical_ttc": 4.0,
+          "danger_thw": 0.5,
+          "danger_ttc": 2.0,
+          "r157_decel": 6.0
+        },
+        "cut_in_time_s": 3.15,
+        "final_lane_error_m": 0.0,
+        "impact_speed_mps": null,
+        "max_decel_mps2": 4.0,
+        "min_gap_m": 4.93,
+        "min_thw_s": 0.2,
+        "min_ttc_s": null,
+        "recorded": [
+          {
+            "name": "min_ttc",
+            "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+            "unit": "s",
+            "value": null
+          },
+          {
+            "name": "min_gap",
+            "text": "最小車間（バンパー間）",
+            "unit": "m",
+            "value": 4.93
+          },
+          {
+            "name": "min_thw",
+            "text": "最小車間時間（車間 / 自車速度）",
+            "unit": "s",
+            "value": 0.2
+          },
+          {
+            "name": "max_decel",
+            "text": "自車の最大減速度",
+            "unit": "mpsps",
+            "value": 4.0
+          },
+          {
+            "name": "collision",
+            "text": "衝突の有無（バウンディングボックスの重なり）",
+            "unit": null,
+            "value": false
+          }
+        ],
+        "road_end_reached": false,
+        "speed_jump": false,
+        "verdict": "PASS"
+      },
+      "cut_in_lht-REQ-7-c006": {
+        "aeb": false,
+        "artefact": null,
+        "collision": false,
+        "criteria": {
+          "critical_ttc": 4.0,
+          "danger_thw": 0.5,
+          "danger_ttc": 2.0,
+          "r157_decel": 6.0
+        },
+        "cut_in_time_s": 3.75,
+        "final_lane_error_m": 0.0,
+        "impact_speed_mps": null,
+        "max_decel_mps2": 4.0,
+        "min_gap_m": 1.53,
+        "min_thw_s": 0.06,
+        "min_ttc_s": null,
+        "recorded": [
+          {
+            "name": "min_ttc",
+            "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+            "unit": "s",
+            "value": null
+          },
+          {
+            "name": "min_gap",
+            "text": "最小車間（バンパー間）",
+            "unit": "m",
+            "value": 1.53
+          },
+          {
+            "name": "min_thw",
+            "text": "最小車間時間（車間 / 自車速度）",
+            "unit": "s",
+            "value": 0.06
+          },
+          {
+            "name": "max_decel",
+            "text": "自車の最大減速度",
+            "unit": "mpsps",
+            "value": 4.0
+          },
+          {
+            "name": "collision",
+            "text": "衝突の有無（バウンディングボックスの重なり）",
+            "unit": null,
+            "value": false
+          }
+        ],
+        "road_end_reached": false,
+        "speed_jump": false,
+        "verdict": "PASS"
+      }
+    },
+    "v3.4": {
+      "cut_in_lht-REQ-7-c001": {
+        "aeb": false,
+        "artefact": null,
+        "collision": false,
+        "criteria": {
+          "critical_ttc": 4.0,
+          "danger_thw": 0.5,
+          "danger_ttc": 2.0,
+          "r157_decel": 6.0
+        },
+        "cut_in_time_s": 3.8,
+        "final_lane_error_m": 0.0,
+        "impact_speed_mps": null,
+        "max_decel_mps2": 4.0,
+        "min_gap_m": 2.85,
+        "min_thw_s": 0.13,
+        "min_ttc_s": 1.35,
+        "recorded": [
+          {
+            "name": "min_ttc",
+            "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+            "unit": "s",
+            "value": 1.35
+          },
+          {
+            "name": "min_gap",
+            "text": "最小車間（バンパー間）",
+            "unit": "m",
+            "value": 2.85
+          },
+          {
+            "name": "min_thw",
+            "text": "最小車間時間（車間 / 自車速度）",
+            "unit": "s",
+            "value": 0.13
+          },
+          {
+            "name": "max_decel",
+            "text": "自車の最大減速度",
+            "unit": "mpsps",
+            "value": 4.0
+          },
+          {
+            "name": "collision",
+            "text": "衝突の有無（バウンディングボックスの重なり）",
+            "unit": null,
+            "value": false
+          }
+        ],
+        "road_end_reached": false,
+        "speed_jump": false,
+        "verdict": "PASS"
+      },
+      "cut_in_lht-REQ-7-c002": {
+        "aeb": false,
+        "artefact": null,
+        "collision": false,
+        "criteria": {
+          "critical_ttc": 4.0,
+          "danger_thw": 0.5,
+          "danger_ttc": 2.0,
+          "r157_decel": 6.0
+        },
+        "cut_in_time_s": 5.2,
+        "final_lane_error_m": 0.0,
+        "impact_speed_mps": null,
+        "max_decel_mps2": 4.0,
+        "min_gap_m": 0.14,
+        "min_thw_s": 0.01,
+        "min_ttc_s": 0.24,
+        "recorded": [
+          {
+            "name": "min_ttc",
+            "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+            "unit": "s",
+            "value": 0.24
+          },
+          {
+            "name": "min_gap",
+            "text": "最小車間（バンパー間）",
+            "unit": "m",
+            "value": 0.14
+          },
+          {
+            "name": "min_thw",
+            "text": "最小車間時間（車間 / 自車速度）",
+            "unit": "s",
+            "value": 0.01
+          },
+          {
+            "name": "max_decel",
+            "text": "自車の最大減速度",
+            "unit": "mpsps",
+            "value": 4.0
+          },
+          {
+            "name": "collision",
+            "text": "衝突の有無（バウンディングボックスの重なり）",
+            "unit": null,
+            "value": false
+          }
+        ],
+        "road_end_reached": false,
+        "speed_jump": false,
+        "verdict": "PASS"
+      },
+      "cut_in_lht-REQ-7-c003": {
+        "aeb": false,
+        "artefact": null,
+        "collision": true,
+        "criteria": {
+          "critical_ttc": 4.0,
+          "danger_thw": 0.5,
+          "danger_ttc": 2.0,
+          "r157_decel": 6.0
+        },
+        "cut_in_time_s": null,
+        "final_lane_error_m": 1.889,
+        "impact_speed_mps": 4.72,
+        "max_decel_mps2": 0.0,
+        "min_gap_m": null,
+        "min_thw_s": null,
+        "min_ttc_s": null,
+        "recorded": [
+          {
+            "name": "min_ttc",
+            "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+            "unit": "s",
+            "value": null
+          },
+          {
+            "name": "min_gap",
+            "text": "最小車間（バンパー間）",
+            "unit": "m",
+            "value": null
+          },
+          {
+            "name": "min_thw",
+            "text": "最小車間時間（車間 / 自車速度）",
+            "unit": "s",
+            "value": null
+          },
+          {
+            "name": "max_decel",
+            "text": "自車の最大減速度",
+            "unit": "mpsps",
+            "value": 0.0
+          },
+          {
+            "name": "collision",
+            "text": "衝突の有無（バウンディングボックスの重なり）",
+            "unit": null,
+            "value": true
+          }
+        ],
+        "road_end_reached": false,
+        "speed_jump": false,
+        "verdict": "FAIL"
+      },
+      "cut_in_lht-REQ-7-c004": {
+        "aeb": false,
+        "artefact": null,
+        "collision": false,
+        "criteria": {
+          "critical_ttc": 4.0,
+          "danger_thw": 0.5,
+          "danger_ttc": 2.0,
+          "r157_decel": 6.0
+        },
+        "cut_in_time_s": 4.15,
+        "final_lane_error_m": 0.0,
+        "impact_speed_mps": null,
+        "max_decel_mps2": 4.0,
+        "min_gap_m": 3.14,
+        "min_thw_s": 0.11,
+        "min_ttc_s": 1.53,
+        "recorded": [
+          {
+            "name": "min_ttc",
+            "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+            "unit": "s",
+            "value": 1.53
+          },
+          {
+            "name": "min_gap",
+            "text": "最小車間（バンパー間）",
+            "unit": "m",
+            "value": 3.14
+          },
+          {
+            "name": "min_thw",
+            "text": "最小車間時間（車間 / 自車速度）",
+            "unit": "s",
+            "value": 0.11
+          },
+          {
+            "name": "max_decel",
+            "text": "自車の最大減速度",
+            "unit": "mpsps",
+            "value": 4.0
+          },
+          {
+            "name": "collision",
+            "text": "衝突の有無（バウンディングボックスの重なり）",
+            "unit": null,
+            "value": false
+          }
+        ],
+        "road_end_reached": false,
+        "speed_jump": false,
+        "verdict": "PASS"
+      },
+      "cut_in_lht-REQ-7-c005": {
+        "aeb": false,
+        "artefact": null,
+        "collision": false,
+        "criteria": {
+          "critical_ttc": 4.0,
+          "danger_thw": 0.5,
+          "danger_ttc": 2.0,
+          "r157_decel": 6.0
+        },
+        "cut_in_time_s": 3.15,
+        "final_lane_error_m": 0.0,
+        "impact_speed_mps": null,
+        "max_decel_mps2": 4.0,
+        "min_gap_m": 1.85,
+        "min_thw_s": 0.07,
+        "min_ttc_s": 0.99,
+        "recorded": [
+          {
+            "name": "min_ttc",
+            "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+            "unit": "s",
+            "value": 0.99
+          },
+          {
+            "name": "min_gap",
+            "text": "最小車間（バンパー間）",
+            "unit": "m",
+            "value": 1.85
+          },
+          {
+            "name": "min_thw",
+            "text": "最小車間時間（車間 / 自車速度）",
+            "unit": "s",
+            "value": 0.07
+          },
+          {
+            "name": "max_decel",
+            "text": "自車の最大減速度",
+            "unit": "mpsps",
+            "value": 4.0
+          },
+          {
+            "name": "collision",
+            "text": "衝突の有無（バウンディングボックスの重なり）",
+            "unit": null,
+            "value": false
+          }
+        ],
+        "road_end_reached": false,
+        "speed_jump": false,
+        "verdict": "PASS"
+      },
+      "cut_in_lht-REQ-7-c006": {
+        "aeb": false,
+        "artefact": null,
+        "collision": true,
+        "criteria": {
+          "critical_ttc": 4.0,
+          "danger_thw": 0.5,
+          "danger_ttc": 2.0,
+          "r157_decel": 6.0
+        },
+        "cut_in_time_s": null,
+        "final_lane_error_m": 1.941,
+        "impact_speed_mps": 3.05,
+        "max_decel_mps2": 0.0,
+        "min_gap_m": null,
+        "min_thw_s": null,
+        "min_ttc_s": null,
+        "recorded": [
+          {
+            "name": "min_ttc",
+            "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+            "unit": "s",
+            "value": null
+          },
+          {
+            "name": "min_gap",
+            "text": "最小車間（バンパー間）",
+            "unit": "m",
+            "value": null
+          },
+          {
+            "name": "min_thw",
+            "text": "最小車間時間（車間 / 自車速度）",
+            "unit": "s",
+            "value": null
+          },
+          {
+            "name": "max_decel",
+            "text": "自車の最大減速度",
+            "unit": "mpsps",
+            "value": 0.0
+          },
+          {
+            "name": "collision",
+            "text": "衝突の有無（バウンディングボックスの重なり）",
+            "unit": null,
+            "value": true
+          }
+        ],
+        "road_end_reached": false,
+        "speed_jump": false,
+        "verdict": "FAIL"
+      }
+    }
+  },
+  "verdict": "REGRESSION_SUSPECTED"
+}

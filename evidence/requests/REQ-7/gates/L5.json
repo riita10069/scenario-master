@@ -1,0 +1,20 @@
+[
+  {
+    "check": "visual_audit",
+    "concrete_id": "cut_in_lht-REQ-7-c001",
+    "detail": "L3 と一致（consistent, 確信度 0.99）",
+    "level": "L5",
+    "passed": true,
+    "source": "Day-0 検証済み Responses API モデル（contract: Agent layer）",
+    "verdict": "pass"
+  },
+  {
+    "check": "visual_audit",
+    "concrete_id": "cut_in_lht-REQ-7-c004",
+    "detail": "L3 と一致（consistent, 確信度 0.99）",
+    "level": "L5",
+    "passed": true,
+    "source": "Day-0 検証済み Responses API モデル（contract: Agent layer）",
+    "verdict": "pass"
+  }
+]
