@@ -1,0 +1,23 @@
+[
+  {
+    "attempt": 1,
+    "exit_code": 1,
+    "logical_sha256": "b099808671dc8ebc2da57e265e05cd65c4e8062937e85906b50629d93d596f4f",
+    "requested_cells_sha256": "c798cb3d8268c7f8608838e9861046a3e3ad451400406787fe3d5b9484852c20",
+    "status": "gate_rejected"
+  },
+  {
+    "attempt": 2,
+    "exit_code": 0,
+    "logical_sha256": "4c99e4e0da89d2494016ba4db9403f682efd680b7a06520dc2ed08f4f2372a8f",
+    "requested_cells_sha256": "c798cb3d8268c7f8608838e9861046a3e3ad451400406787fe3d5b9484852c20",
+    "status": "ok"
+  },
+  {
+    "attempt": 3,
+    "exit_code": 0,
+    "logical_sha256": "01521f9401239d7d6126d599673d8e76eda7463c86f75ef1a46d3224f04d5e1b",
+    "requested_cells_sha256": "c798cb3d8268c7f8608838e9861046a3e3ad451400406787fe3d5b9484852c20",
+    "status": "ok"
+  }
+]

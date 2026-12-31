@@ -1,0 +1,218 @@
+[
+  {
+    "check": "antlr:carla",
+    "concrete_id": "acc_safety",
+    "detail": "library/highway/cut_in_lht/tests/acc_safety.osc:5: carla grammar (DSL 2.0 era) has no 'namespace' statement (added in DSL 2.1); error recovery skips only that line (PROFILE.md §9)",
+    "level": "L0",
+    "passed": true,
+    "source": "CARLA scenario_runner OpenSCENARIO2.g4 (MIT; DSL 2.0), ANTLR 4.13.2",
+    "verdict": "limitation"
+  },
+  {
+    "check": "antlr:py-osc2",
+    "concrete_id": "acc_safety",
+    "detail": "OK",
+    "level": "L0",
+    "passed": true,
+    "source": "py-osc2 openscenario2.g4 (PMSF, MPL-2.0; DSL 2.1 draft), ANTLR 4.13.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "profile",
+    "concrete_id": "acc_safety",
+    "detail": "testcase OK",
+    "level": "L0",
+    "passed": true,
+    "source": "profile/PROFILE.md (A社 DSL profile v0, ASAM OpenSCENARIO DSL 2.2 subset)",
+    "verdict": "pass"
+  },
+  {
+    "check": "antlr:carla",
+    "concrete_id": "cut_in_lht",
+    "detail": "library/highway/cut_in_lht/cut_in_lht.osc:8: carla grammar (DSL 2.0 era) has no 'namespace' statement (added in DSL 2.1); error recovery skips only that line (PROFILE.md §9)",
+    "level": "L0",
+    "passed": true,
+    "source": "CARLA scenario_runner OpenSCENARIO2.g4 (MIT; DSL 2.0), ANTLR 4.13.2",
+    "verdict": "limitation"
+  },
+  {
+    "check": "antlr:py-osc2",
+    "concrete_id": "cut_in_lht",
+    "detail": "OK",
+    "level": "L0",
+    "passed": true,
+    "source": "py-osc2 openscenario2.g4 (PMSF, MPL-2.0; DSL 2.1 draft), ANTLR 4.13.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "profile",
+    "concrete_id": "cut_in_lht",
+    "detail": "logical OK",
+    "level": "L0",
+    "passed": true,
+    "source": "profile/PROFILE.md (A社 DSL profile v0, ASAM OpenSCENARIO DSL 2.2 subset)",
+    "verdict": "pass"
+  },
+  {
+    "check": "antlr:carla",
+    "concrete_id": "cut_in_lht-REQ-7-c001",
+    "detail": ".cache/staging/REQ-7/cut_in_lht/concrete/cut_in_lht-REQ-7-c001.osc:7: carla grammar (DSL 2.0 era) has no 'namespace' statement (added in DSL 2.1); error recovery skips only that line (PROFILE.md §9)",
+    "level": "L0",
+    "passed": true,
+    "source": "CARLA scenario_runner OpenSCENARIO2.g4 (MIT; DSL 2.0), ANTLR 4.13.2",
+    "verdict": "limitation"
+  },
+  {
+    "check": "antlr:py-osc2",
+    "concrete_id": "cut_in_lht-REQ-7-c001",
+    "detail": "OK",
+    "level": "L0",
+    "passed": true,
+    "source": "py-osc2 openscenario2.g4 (PMSF, MPL-2.0; DSL 2.1 draft), ANTLR 4.13.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "profile",
+    "concrete_id": "cut_in_lht-REQ-7-c001",
+    "detail": "concrete OK",
+    "level": "L0",
+    "passed": true,
+    "source": "profile/PROFILE.md (A社 DSL profile v0, ASAM OpenSCENARIO DSL 2.2 subset)",
+    "verdict": "pass"
+  },
+  {
+    "check": "antlr:carla",
+    "concrete_id": "cut_in_lht-REQ-7-c002",
+    "detail": ".cache/staging/REQ-7/cut_in_lht/concrete/cut_in_lht-REQ-7-c002.osc:7: carla grammar (DSL 2.0 era) has no 'namespace' statement (added in DSL 2.1); error recovery skips only that line (PROFILE.md §9)",
+    "level": "L0",
+    "passed": true,
+    "source": "CARLA scenario_runner OpenSCENARIO2.g4 (MIT; DSL 2.0), ANTLR 4.13.2",
+    "verdict": "limitation"
+  },
+  {
+    "check": "antlr:py-osc2",
+    "concrete_id": "cut_in_lht-REQ-7-c002",
+    "detail": "OK",
+    "level": "L0",
+    "passed": true,
+    "source": "py-osc2 openscenario2.g4 (PMSF, MPL-2.0; DSL 2.1 draft), ANTLR 4.13.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "profile",
+    "concrete_id": "cut_in_lht-REQ-7-c002",
+    "detail": "concrete OK",
+    "level": "L0",
+    "passed": true,
+    "source": "profile/PROFILE.md (A社 DSL profile v0, ASAM OpenSCENARIO DSL 2.2 subset)",
+    "verdict": "pass"
+  },
+  {
+    "check": "antlr:carla",
+    "concrete_id": "cut_in_lht-REQ-7-c003",
+    "detail": ".cache/staging/REQ-7/cut_in_lht/concrete/cut_in_lht-REQ-7-c003.osc:7: carla grammar (DSL 2.0 era) has no 'namespace' statement (added in DSL 2.1); error recovery skips only that line (PROFILE.md §9)",
+    "level": "L0",
+    "passed": true,
+    "source": "CARLA scenario_runner OpenSCENARIO2.g4 (MIT; DSL 2.0), ANTLR 4.13.2",
+    "verdict": "limitation"
+  },
+  {
+    "check": "antlr:py-osc2",
+    "concrete_id": "cut_in_lht-REQ-7-c003",
+    "detail": "OK",
+    "level": "L0",
+    "passed": true,
+    "source": "py-osc2 openscenario2.g4 (PMSF, MPL-2.0; DSL 2.1 draft), ANTLR 4.13.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "profile",
+    "concrete_id": "cut_in_lht-REQ-7-c003",
+    "detail": "concrete OK",
+    "level": "L0",
+    "passed": true,
+    "source": "profile/PROFILE.md (A社 DSL profile v0, ASAM OpenSCENARIO DSL 2.2 subset)",
+    "verdict": "pass"
+  },
+  {
+    "check": "antlr:carla",
+    "concrete_id": "cut_in_lht-REQ-7-c004",
+    "detail": ".cache/staging/REQ-7/cut_in_lht/concrete/cut_in_lht-REQ-7-c004.osc:7: carla grammar (DSL 2.0 era) has no 'namespace' statement (added in DSL 2.1); error recovery skips only that line (PROFILE.md §9)",
+    "level": "L0",
+    "passed": true,
+    "source": "CARLA scenario_runner OpenSCENARIO2.g4 (MIT; DSL 2.0), ANTLR 4.13.2",
+    "verdict": "limitation"
+  },
+  {
+    "check": "antlr:py-osc2",
+    "concrete_id": "cut_in_lht-REQ-7-c004",
+    "detail": "OK",
+    "level": "L0",
+    "passed": true,
+    "source": "py-osc2 openscenario2.g4 (PMSF, MPL-2.0; DSL 2.1 draft), ANTLR 4.13.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "profile",
+    "concrete_id": "cut_in_lht-REQ-7-c004",
+    "detail": "concrete OK",
+    "level": "L0",
+    "passed": true,
+    "source": "profile/PROFILE.md (A社 DSL profile v0, ASAM OpenSCENARIO DSL 2.2 subset)",
+    "verdict": "pass"
+  },
+  {
+    "check": "antlr:carla",
+    "concrete_id": "cut_in_lht-REQ-7-c005",
+    "detail": ".cache/staging/REQ-7/cut_in_lht/concrete/cut_in_lht-REQ-7-c005.osc:7: carla grammar (DSL 2.0 era) has no 'namespace' statement (added in DSL 2.1); error recovery skips only that line (PROFILE.md §9)",
+    "level": "L0",
+    "passed": true,
+    "source": "CARLA scenario_runner OpenSCENARIO2.g4 (MIT; DSL 2.0), ANTLR 4.13.2",
+    "verdict": "limitation"
+  },
+  {
+    "check": "antlr:py-osc2",
+    "concrete_id": "cut_in_lht-REQ-7-c005",
+    "detail": "OK",
+    "level": "L0",
+    "passed": true,
+    "source": "py-osc2 openscenario2.g4 (PMSF, MPL-2.0; DSL 2.1 draft), ANTLR 4.13.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "profile",
+    "concrete_id": "cut_in_lht-REQ-7-c005",
+    "detail": "concrete OK",
+    "level": "L0",
+    "passed": true,
+    "source": "profile/PROFILE.md (A社 DSL profile v0, ASAM OpenSCENARIO DSL 2.2 subset)",
+    "verdict": "pass"
+  },
+  {
+    "check": "antlr:carla",
+    "concrete_id": "cut_in_lht-REQ-7-c006",
+    "detail": ".cache/staging/REQ-7/cut_in_lht/concrete/cut_in_lht-REQ-7-c006.osc:7: carla grammar (DSL 2.0 era) has no 'namespace' statement (added in DSL 2.1); error recovery skips only that line (PROFILE.md §9)",
+    "level": "L0",
+    "passed": true,
+    "source": "CARLA scenario_runner OpenSCENARIO2.g4 (MIT; DSL 2.0), ANTLR 4.13.2",
+    "verdict": "limitation"
+  },
+  {
+    "check": "antlr:py-osc2",
+    "concrete_id": "cut_in_lht-REQ-7-c006",
+    "detail": "OK",
+    "level": "L0",
+    "passed": true,
+    "source": "py-osc2 openscenario2.g4 (PMSF, MPL-2.0; DSL 2.1 draft), ANTLR 4.13.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "profile",
+    "concrete_id": "cut_in_lht-REQ-7-c006",
+    "detail": "concrete OK",
+    "level": "L0",
+    "passed": true,
+    "source": "profile/PROFILE.md (A社 DSL profile v0, ASAM OpenSCENARIO DSL 2.2 subset)",
+    "verdict": "pass"
+  }
+]
