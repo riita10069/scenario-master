@@ -31,11 +31,11 @@ jobs:
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: ${{ github.event.repository.name }}
-      # Repo variables (SF_*_ID) are written with the App token (needs Variables: write).
+      # Saved agents, vault and automations are matched by name/metadata and updated in place, so their IDs
+      # (repo variables SF_*_ID, set once by the initial `deploy.py apply --gh-variables`) stay stable.
       - name: Apply vault, saved agents and automations
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           SF_OPENAI_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: python agent/deploy.py apply --gh-variables
+        run: python agent/deploy.py apply
