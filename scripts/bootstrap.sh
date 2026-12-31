@@ -59,6 +59,12 @@ if [[ "$(uname -s)" == "Linux" ]]; then
     rm -rf "$ESMINI_BIN"
     mv "$tmp/esmini/bin" "$ESMINI_BIN"
   fi
+  # A missing shared library makes some runs fail as F11 later; fail here with the fix instead.
+  missing="$(ldd "$ESMINI_BIN/esmini" | awk '/not found/ {print $1}' | tr '\n' ' ')"
+  if [[ -n "$missing" ]]; then
+    echo "esmini needs missing shared libraries: $missing (Debian/Ubuntu: apt-get install -y libgl1)" >&2
+    exit 1
+  fi
 else
   ESMINI_BIN="${ESMINI_BIN:-$ROOT/.esmini/bin}"
   [[ -x "$ESMINI_BIN/esmini" ]] || echo "warning: no esmini at $ESMINI_BIN (set ESMINI_BIN on non-Linux hosts)" >&2

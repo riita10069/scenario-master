@@ -47,6 +47,8 @@ agents:
         type: openai_hosted
         container_size: large
         network: {access: enabled}   # stdio MCP on openai_hosted requires network enabled
+        # esmini links libGL even when headless; the `large` image lacks it (verified 2026-12-31: ldd -> not found).
+        packages: {system: [libgl1]}
         env:
           ESMINI_BIN: /workspace/repo/.esmini/bin   # where scripts/bootstrap.sh installs esmini
         setup_commands:
