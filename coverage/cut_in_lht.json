@@ -133,11 +133,13 @@
         ]
       },
       "concretes": [
+        "cut_in_lht-REQ-9-c001",
+        "cut_in_lht-REQ-9-c002",
         "cut_in_lht-b028"
       ],
       "criticality_weight": 1.0,
       "exposure_weight": 0.14,
-      "hits": 1,
+      "hits": 3,
       "in_space": true,
       "label": "initial_gap 40–60 m × ego_speed 100–120 kph",
       "target": 3,
@@ -246,7 +248,7 @@
       "label": "initial_gap 40–60 m × ego_speed 100–120 kph",
       "last_evaluated_at": "2026-12-31",
       "last_evaluated_build": "v3.4",
-      "last_request": "REQ-0",
+      "last_request": "REQ-9",
       "latest_build": "v3.4",
       "stale": false
     },
@@ -269,26 +271,7 @@
       "stale": false
     }
   ],
-  "holes": [
-    {
-      "cell": {
-        "ego_speed": [
-          100.0,
-          120.0
-        ],
-        "initial_gap": [
-          40.0,
-          60.0
-        ]
-      },
-      "hits": 1,
-      "label": "initial_gap 40–60 m × ego_speed 100–120 kph",
-      "missing": 2,
-      "priority": 0.28,
-      "target": 3,
-      "weight": 0.14
-    }
-  ],
+  "holes": [],
   "items": [
     {
       "buckets": [
@@ -322,14 +305,14 @@
           ]
         },
         {
-          "hits": 8,
+          "hits": 9,
           "range": [
             20.0,
             30.0
           ]
         },
         {
-          "hits": 7,
+          "hits": 8,
           "range": [
             30.0,
             40.0
@@ -342,7 +325,7 @@
     {
       "buckets": [
         {
-          "hits": 9,
+          "hits": 11,
           "range": [
             0.8,
             1.3
@@ -363,9 +346,9 @@
   "stale_cells": 0,
   "summary": {
     "cells": 8,
-    "cells_full": 7,
-    "unweighted": 0.9167,
-    "weighted": 0.9477
+    "cells_full": 8,
+    "unweighted": 1.0,
+    "weighted": 1.0
   },
   "target": 3
 }
