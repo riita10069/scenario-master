@@ -84,6 +84,8 @@ flowchart LR
 
 - 元のトークンは GitHub App のインストールトークン（有効 1 時間）。`rotate-credentials.yml` が 30 分ごとに発行し、
   `agent/deploy.py rotate` で vault の 2 つの資格情報（`GITHUB_TOKEN` と `github-mcp`）を同じ値に更新します。
+  `actions/create-github-app-token` は既定でジョブの終わりにトークンを失効させるため、vault に入れるトークンを発行する
+  `rotate-credentials.yml` と `deploy-agents.yml` は `skip-token-revoke: true` にしています（§8）。
 - 長く生きるセッション（レビュー往復）では `GITHUB_TOKEN` が古くなります。そこで publish は最初に
   `GET /installation/repositories` でトークンを確かめ、401 なら**何も書かずに** exit 5（credential_stale）で終わります。
   変更一式は `/workspace/outputs/REQ-n/`（`changed_files.txt` 付き）にあり、Actions 上の `agent/launch.py` が
@@ -97,8 +99,10 @@ flowchart LR
   - RegWatch と Steward は同じ vault を使います（RegWatch は sandbox がないため環境変数型は使われません）。
 
 ## 5. セキュリティ統制
-- **判定器の固定**: `gate.yml` は base ブランチの `src/`・`scripts/` で head のデータを検証します。App に `workflows`
-  権限がないので、ファクトリーはワークフローを変更できません。
+- **判定器の固定**: `gate.yml` は base と head を別々に checkout し、`PYTHONPATH=base` で `python -P -m src verify --all-changed`
+  を実行します。`-P` で作業ディレクトリ（head）を `sys.path` から外し、実行前に `src` の読み込み元が base であることを
+  アサートします。固定したスキーマは symlink ではなくコピーで head に渡します（記録のパスをリポジトリ相対に保つため）。
+  App に `workflows` 権限がないので、ファクトリーはワークフローを変更できません。
 - **書き込み経路は 1 本**: PR・ラベル・Issue コメントは決定的な `src/publish/github.py` だけが作ります（blobs → tree →
   commit → ref → PR、バイナリ安全）。コミット対象は `evidence/requests/REQ-n/**`、`library/<family>/**`、`coverage/**`、
   `evidence/index.jsonl` の base との差分だけです。
@@ -109,8 +113,10 @@ flowchart LR
 - **ポリシー検査**: 範囲の縮小、主 cover の変更、試行上限、gates.yaml／テストケースの変更はファクトリーが exit 2 にします。
 - **仮名化**: Agents API に送る Issue・レビュー本文は `agent/launch.py` の `PSEUDONYMS` で SUT・製品名を置換します。
 - **予算**: セッションごとに `spend_control.limit`（`agent/agents.yaml`）。
-- **冪等性**: セッションは `metadata.request_id = "<repo>#issue-<n>"` で全ページ検索して再利用。Actions は
-  `concurrency` で同じ依頼を直列化。`deploy.py` は名前・メタデータで照合して更新します。
+- **冪等性**: セッションは `metadata.request_id = "<repo>#issue-<n>"` で全ページ検索して再利用（`failed` で終わった
+  セッションはターンを受けられないので除外）。実行中のターンがあれば終わるまで待ち、`budget_reached` のセッションには
+  送らずに、マージのクローズ処理を決定的に行うか needs-human に回します。Actions は `concurrency` で同じ依頼を直列化。
+  `deploy.py` は名前・メタデータで照合して更新します。
 
 ## 6. 決定性の保証
 - LLM は XML・concrete を書きません。`concrete/*.osc`、`maps/*.xodr`、`coverage/*`、`evidence/**`（`request.yaml`
@@ -121,19 +127,49 @@ flowchart LR
 - L5（AI 監査）は判定を上書きしません。L3 の決定的判定との一致を確認するだけで、不一致は人間へ（exit 4）。
 
 ## 7. 拡張経路（CarMaker / CARLA / Foretify / Applied）
-デモの実装は **esmini だけ**です。他のツールは実装もスタブもありません。拡張は 2 つの差し込み口で行います。
+デモの実装は **esmini だけ**です。CarMaker・Foretify・Applied は商用のためデモの対象外で、提案書では A社が現在使っている
+ツールとして扱います。他のツールは実装もスタブもありません。拡張は 2 つの差し込み口で行います。
 
 1. **アダプタレジストリ**（`src/adapters/base.py: ADAPTERS`）: 共通 IR（`ir/1`）から各ツールの入力を作る `Adapter`
-   （`name`、`osc_version`、`emit(ir) -> bytes`、`xsd()`）を登録します。例:
-   - CarMaker: OpenSCENARIO XML（v14 で 1.2 まで確認済み）
-   - CARLA: ScenarioRunner の OpenSCENARIO XML 1.x
-   - Foretify: OpenSCENARIO DSL
-   - Applied（Validation Toolset / Object Sim）: OpenSCENARIO XML と DSL
+   （`name`、`osc_version`、`emit(ir) -> bytes`、`xsd()`）を登録します。実装済みは `xosc_esmini`（OpenSCENARIO XML 1.3 ＋
+   `ValueConstraintGroup`）だけです。拡張の例:
+   - CarMaker: OpenSCENARIO XML 1.2 の部分集合（CarMaker 14 は 1.2 まで）
+   - CARLA: OpenSCENARIO XML 1.0 の部分集合（ScenarioRunner）
+   - Foretify / Applied: OpenSCENARIO DSL（ヘッダを各ツールの版に書き換え。DSL 2.2 の名前空間対応は【未検証】）
    登録すれば `python -m src dist build` が全 concrete × 全アダプタの出力を配布物に含めます。
 2. **MCP クライアント**（`src/mcp_clients/: CLIENTS`、抽象 `SimulatorClient`）: ゲートはシミュレータを直接呼ばず、
-   `run_scenario`／`run_counterfactual`／`extract_kpis`／`render_birdseye` を持つクライアント越しに呼びます。
-   ベンダーの MCP サーバ（例: Foretellix MCP Bridge、CARLA 1.0 の CARLA MCP サーバ、CarMaker MCP）を、
+   `run_scenario`／`run_counterfactual`／`extract_kpis`／`render_birdseye_png` を持つクライアント越しに呼びます。
+   ベンダーの MCP サーバ（例: CARLA 1.0 の CARLA MCP サーバ、Foretellix、CarMaker）を、
    汎用 stdio／HTTP MCP クライアントの上で `SimulatorClient` として包めば、同じゲート・同じエビデンスで判定できます
    （「MCP があるので繋げられる」）。CARLA MCP は CARLA 1.0 リリース（2026-11-17）で公開済み。Foretellix・CarMaker の
    MCP の仕様は【未検証】です。
    GPU やライセンスが必要なツールは OpenAI-hosted sandbox では動かないため、self-hosted 環境か各ベンダーのクラウドで動かします。
+
+## 8. GitHub 上の E2E（2026-12-31）
+- Issue #7（合成の AI エンジニアの文面＋評価ログ CSV）→ intake → Steward セッション（sandbox `large`）が 298.8 秒で
+  PR #8 を作成（作成者 `app/scenario-factory-agent`、ラベル `out-of-range`・`needs-safety-approval`、承認まで BLOCKED）。
+  - 試行 1: exit 1（L1 の F1 が 6 件中 5 件を棄却）。
+  - 試行 2: Agent が幾何の制約（車線 3.5 m、車幅 2.0 m、区画線幅 0.15 m、侵入深さ 0.3 m から係数 0.383751）を追加して exit 0。
+    FAIL v3.3 0 → v3.4 2（cc_driver）。
+  - L5: 2 件が L3 と一致、consistent（信頼度 0.99）。終了済みの REQ-1・REQ-3 を `duplicates_of` に記録。
+  - `gate` は Linux で 32 秒で合格。
+  - 差し戻し: 安全担当が直書きの係数 0.383751 に Request changes → `review.yml` → 同じセッション（再開）が 222.8 秒で、
+    名前付きの導出パラメータ（`target_width`、`mark_width`、`intrusion_depth`、`f1_span`、`intrusion_delay`）と asin の
+    9 次テイラー下界（誤差の上界を rationale.md に記載）で制約を書き直し、試行 3 で exit 0 → `gate` 38 秒 → 承認 → マージ。
+  - `pr-closed.yml`: スナップショット照合 OK、配布物、Release `scenarios-REQ-7`。クローズ処理のターンは費用上限
+    （300 セント、`budget_reached`）で失敗し、修正後のランナーが Issue #7 を閉じた（課題 6）。
+- Issue #9（V&V: 40–60 m × 100–120 km/h のセルを埋める）→ intake → 新しいセッションが 171.9 秒・試行 1 回で exit 0
+  （`in_range`、`duplicates_of: [REQ-5]`）→ PR #10（`in-range`）→ `gate` 30 秒 → シナリオ担当が承認 → マージ →
+  Release `scenarios-REQ-9` → 同じセッションで Agent がクローズ処理（セル 1 → 3 件、目標到達セル 7/8 → 8/8、
+  重み付きカバレッジ 94.8% → 100.0%、REGRESSION_SUSPECTED、FAIL v3.3 0 → v3.4 1 件）を書き、Issue を閉じた。
+- pytest は 147 件。単体試験はベースラインの論理空間を固定したフィクスチャを使い、承認済みのライブラリ変更で壊れない。
+- 実機で見つかり、修正した課題:
+
+| # | 症状 | 対策 |
+|---|---|---|
+| 1 | `actions/create-github-app-token` がジョブ終了時にトークンを失効させ、vault のトークンが無効になった | deploy / rotate で `skip-token-revoke: true` |
+| 2 | `PYTHONPATH=base` でも gate が head の `src` を import していた（判定器を PR が変えられる） | `python -P` ＋読み込み元のアサーション（セキュリティ修正） |
+| 3 | symlink した `.cache` のせいで L0 の記録のパスが絶対パスになった | スキーマをコピー |
+| 4 | `large` の sandbox に libGL がなく esmini が起動しない（F11） | `packages.system: [libgl1]`、`bootstrap.sh` が `ldd` で不足を検出して即失敗 |
+| 5 | `failed` のセッションにターンを送ろうとした | セッション解決時に `failed` を除外 |
+| 6 | REQ-7 のマージ後のクローズ処理が、セッションの費用上限（300 セント、`budget_reached`）で失敗した | `launch.py` が実行中のターンの終了を待ち、`budget_reached` ならマージのクローズ処理を決定的に行う（コメント＋Issue クローズ）か needs-human に回す。`spend_limit` を 800 セントに |

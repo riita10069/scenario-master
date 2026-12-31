@@ -16,7 +16,7 @@ AI が曖昧な依頼を構造化して DSL を起草し、100 % 決定的なコ
 | SUT（`sut/v3.3.yaml`, `sut/v3.4.yaml`） | **モック**: esmini `ALKS_R157SM_Controller` の `lateralTrigDistance` 違い（0.3 / 2.0） |
 | 露出重み（`manifest.yaml` の `exposure`） | 合成値【仮定】 |
 | 依頼文・評価ログ | 合成データ |
-| CarMaker / CARLA / Foretify / Applied | **未実装**（拡張経路は ARCHITECTURE.md §7 に記述のみ） |
+| CarMaker / CARLA / Foretify / Applied | **未実装**。デモのシミュレータは esmini のみ（商用ツールは対象外）。拡張経路（アダプタレジストリ＋MCP の `SimulatorClient`）は ARCHITECTURE.md §7 に記述のみ |
 
 ## クイックスタート
 ```bash
@@ -61,7 +61,8 @@ python agent/launch.py merged --pr 7 --dry-run
    全ページ検索し、無ければ保存済み Steward エージェントから作成してターンを送ります。
 2. Steward（`agent/steward.md`）が影響分析、request.yaml・rationale.md・DSL を起草し、`classify` / `run` を実行。
    exit 1 は DSL の制約・パラメータ調整だけで自己修正、exit 2/4 は needs_human で停止。最後に `python -m src publish`。
-3. PR では `gate.yml` が base の `src/` で head のデータを `verify --all-changed`（必須チェック `gate`）。
+3. PR では `gate.yml` が base の `src/` で head のデータを `verify --all-changed`（必須チェック `gate`）。`python -P` で
+   head の作業ディレクトリを import 経路から外し、`src` の読み込み元が base であることをアサートしてから実行します。
 4. changes requested → `review.yml` → 同じセッションに新しいターン。
 5. マージ → `pr-closed.yml` がスナップショットを再確認し、配布物の Release を作成して、同じセッションでクローズ処理。
 6. 定期実行: RegWatch（毎週月曜 07:00 JST、規制変更を `source:regulation` Issue に）、鮮度点検（毎日 06:00 JST、
@@ -87,5 +88,15 @@ Agents API に送る Issue・レビュー本文は、送信前に `agent/launch.
    Variables が write、Workflows なし）。
 3. `deploy-agents.yml`（`agent/**` の main への push、または手動）が `agent/deploy.py apply --gh-variables` を実行し、
    repo variables `SF_VAULT_ID`、`SF_STEWARD_AGENT_ID`、`SF_REGWATCH_AGENT_ID` を書きます。
-4. `rotate-credentials.yml` が 30 分ごとに App トークンで vault の `GITHUB_TOKEN` と `github-mcp` を更新します。
+4. `rotate-credentials.yml` が 30 分ごとに App トークンで vault の `GITHUB_TOKEN` と `github-mcp` を更新します
+   （vault に入れるトークンはジョブ終了で失効しないよう `skip-token-revoke: true`）。
 5. デモの撮り直し: `BASELINE_TAG=sf-baseline scripts/reset_demo.sh`。
+
+## E2E の実行結果（2026-12-31）
+Issue #7 → PR #8（範囲外）: Steward セッション 298.8 秒、試行 1 は exit 1（F1 で 6 件中 5 件棄却）、試行 2 で幾何の制約を
+追加して exit 0、FAIL v3.3 0 → v3.4 2（cc_driver）、L5 は 2 件が L3 と一致（0.99）、`gate` は 32 秒で合格。
+安全担当の差し戻しを同じセッションが 222.8 秒で直し（試行 3）、`gate` 38 秒 → 承認 → マージ → Release `scenarios-REQ-7`。
+Issue #9 → PR #10（範囲内）: 171.9 秒・試行 1 回、`gate` 30 秒 → 承認 → マージ → Release `scenarios-REQ-9` →
+Agent が同じセッションで要約を書いて Issue を閉じた（重み付きカバレッジ 94.8% → 100.0%）。
+実機で見つかって直した 6 件の課題（トークン失効、gate の import 経路、`.cache` の symlink、libGL、failed セッション、
+費用上限での close-out 失敗）は [docs/ARCHITECTURE.md §8](docs/ARCHITECTURE.md#8-github-上の-e2e2026-12-31) を参照してください。
