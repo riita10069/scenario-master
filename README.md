@@ -98,5 +98,5 @@ Issue #7 → PR #8（範囲外）: Steward セッション 298.8 秒、試行 1 
 安全担当の差し戻しを同じセッションが 222.8 秒で直し（試行 3）、`gate` 38 秒 → 承認 → マージ → Release `scenarios-REQ-7`。
 Issue #9 → PR #10（範囲内）: 171.9 秒・試行 1 回、`gate` 30 秒 → 承認 → マージ → Release `scenarios-REQ-9` →
 Agent が同じセッションで要約を書いて Issue を閉じた（重み付きカバレッジ 94.8% → 100.0%）。
-実機で見つかって直した 6 件の課題（トークン失効、gate の import 経路、`.cache` の symlink、libGL、failed セッション、
-費用上限での close-out 失敗）は [docs/ARCHITECTURE.md §8](docs/ARCHITECTURE.md#8-github-上の-e2e2026-12-31) を参照してください。
+実機で見つかって直した 7 件の課題（トークン失効、gate の import 経路、`.cache` の symlink、libGL、failed セッション、
+費用上限での close-out 失敗、RegWatch の vault）は [docs/ARCHITECTURE.md §8](docs/ARCHITECTURE.md#8-github-上の-e2e2026-12-31) を参照してください。

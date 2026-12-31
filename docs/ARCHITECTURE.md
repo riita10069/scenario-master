@@ -83,7 +83,7 @@ flowchart LR
 | `SF_OPENAI_KEY` | `environment_variable`（allowed_hosts `api.openai.com`） | esmini_mcp 内の L5（Responses API） | なし |
 
 - 元のトークンは GitHub App のインストールトークン（有効 1 時間）。`rotate-credentials.yml` が 30 分ごとに発行し、
-  `agent/deploy.py rotate` で vault の 2 つの資格情報（`GITHUB_TOKEN` と `github-mcp`）を同じ値に更新します。
+  `agent/deploy.py rotate` で全 vault のローテーション対象（Steward の `GITHUB_TOKEN` と `github-mcp`、RegWatch の `github-mcp`）を同じ値に更新します。
   `actions/create-github-app-token` は既定でジョブの終わりにトークンを失効させるため、vault に入れるトークンを発行する
   `rotate-credentials.yml` と `deploy-agents.yml` は `skip-token-revoke: true` にしています（§8）。
 - 長く生きるセッション（レビュー往復）では `GITHUB_TOKEN` が古くなります。そこで publish は最初に
@@ -96,7 +96,8 @@ flowchart LR
   - プレースホルダは HTTPS ヘッダでしか置換されないため、サンドボックス内で署名などの計算には使えません。
   - GitHub MCP の `issue_write` はメソッド単位で制限できないため、「起票だけ」「ラベルだけ」は指示書と App の権限
     （Issues: write、Pull requests: write、Contents: write、Workflows なし）で担保しています。
-  - RegWatch と Steward は同じ vault を使います（RegWatch は sandbox がないため環境変数型は使われません）。
+  - vault はエージェントごとに分けます。環境変数型の資格情報はサンドボックスのあるセッションでしか受け付けられないため、
+    サンドボックスのない RegWatch の vault には GitHub MCP のトークンだけを入れます（課題 7）。
 
 ## 5. セキュリティ統制
 - **判定器の固定**: `gate.yml` は base と head を別々に checkout し、`PYTHONPATH=base` で `python -P -m src verify --all-changed`
@@ -173,3 +174,4 @@ flowchart LR
 | 4 | `large` の sandbox に libGL がなく esmini が起動しない（F11） | `packages.system: [libgl1]`、`bootstrap.sh` が `ldd` で不足を検出して即失敗 |
 | 5 | `failed` のセッションにターンを送ろうとした | セッション解決時に `failed` を除外 |
 | 6 | REQ-7 のマージ後のクローズ処理が、セッションの費用上限（300 セント、`budget_reached`）で失敗した | `launch.py` が実行中のターンの終了を待ち、`budget_reached` ならマージのクローズ処理を決定的に行う（コメント＋Issue クローズ）か needs-human に回す。`spend_limit` を 800 セントに |
+| 7 | RegWatch（サンドボックスなし）のセッション作成が 400（`environment_variable` 資格情報は openai_hosted のセッション専用） | エージェントごとに vault を分割（RegWatch は GitHub MCP のトークンのみ）。rotate は全 vault を更新。手動スモークで web_search＋Issue 検索まで確認 |
