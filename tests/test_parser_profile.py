@@ -10,7 +10,7 @@ from src.parser.profile import (
 )
 
 FAMILY = "highway/cut_in_lht"
-LOGICAL = paths.logical_path(FAMILY)
+LOGICAL = paths.ROOT / "tests" / "fixtures" / "cut_in_lht_v0.osc"
 PINS = ("keep(ego_speed == 95kph)", "keep(rel_speed == 19kph)", "keep(initial_gap == 38m)",
         "keep(lateral_speed == 1.55mps)", "keep(cut_in_start == 2.9s)")
 

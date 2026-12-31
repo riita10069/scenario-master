@@ -35,7 +35,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from src.common.exits import CREDENTIAL_STALE  # noqa: E402
+from src.common.exits import CREDENTIAL_STALE, NEEDS_HUMAN  # noqa: E402
 
 OUTPUTS = "/workspace/outputs"
 CHANGED_LIST = "changed_files.txt"
@@ -224,7 +224,36 @@ def after_turn(client: Any, result: Any, req_id: str) -> int:
     return int(publish_rc or 0)  # needs_human / not published are normal outcomes reported on GitHub
 
 
-def run_event(issue_no: int, req_id: str, make_input: Any, dry_run: bool, publishes: bool) -> int:
+BUSY = {"in_progress"}                  # a turn is still running: wait for it
+
+
+def wait_until_free(client: Any, session_id: str) -> str:
+    """Poll until the session leaves `in_progress` (bounded by launch.busy_wait_s); return its status."""
+    cfg = load_config()["launch"]
+    deadline = time.time() + cfg["busy_wait_s"]
+    while True:
+        status = client.beta.agents.sessions.retrieve(session_id).status
+        if status not in BUSY or time.time() > deadline:
+            return status
+        time.sleep(cfg["busy_poll_s"])
+
+
+def unavailable(issue_no: int, session_id: str, status: str, close_out: str | None) -> int:
+    """The session cannot take a turn (e.g. `budget_reached`). Merge close-out is deterministic and done here;
+    any other event is handed to a human (label needs-human) instead of silently starting a second session."""
+    note = f"Steward セッション `{session_id}` が `{status}` のため、このイベントを処理できません。"
+    if close_out is not None:
+        gh("POST", f"/repos/{REPO}/issues/{issue_no}/comments", {"body": f"{close_out}\n\n（{note}ランナーがクローズしました）"})
+        gh("PATCH", f"/repos/{REPO}/issues/{issue_no}", {"state": "closed", "state_reason": "completed"})
+        return 0
+    gh("POST", f"/repos/{REPO}/issues/{issue_no}/labels", {"labels": ["needs-human"]})
+    gh("POST", f"/repos/{REPO}/issues/{issue_no}/comments",
+       {"body": f"{note}人の判断が必要です（費用上限の引き上げ、または新しいセッションでのやり直し）。"})
+    return NEEDS_HUMAN
+
+
+def run_event(issue_no: int, req_id: str, make_input: Any, dry_run: bool, publishes: bool,
+              close_out: str | None = None) -> int:
     if dry_run:
         print(json.dumps({"resolve": {"metadata": {"request_id": request_id(issue_no)}},
                           "create_if_absent": create_payload(issue_no),
@@ -236,6 +265,11 @@ def run_event(issue_no: int, req_id: str, make_input: Any, dry_run: bool, publis
     if created:
         gh("POST", f"/repos/{REPO}/issues/{issue_no}/comments",
            {"body": f"Steward が受け付けました / session `{session_id}`"})
+    else:
+        status = wait_until_free(client, session_id)
+        if status != "idle":
+            print(f"session status: {status}", flush=True)
+            return unavailable(issue_no, session_id, status, close_out)
     result = stream_turn(client, session_id, make_input(session_id))
     return after_turn(client, result, req_id) if publishes else 0
 
@@ -269,7 +303,10 @@ def cmd_review(args: argparse.Namespace) -> int:
 
 def cmd_merged(args: argparse.Namespace) -> int:
     pr, req_id, n = pr_request(args.pr, args.dry_run)
-    return run_event(n, req_id, lambda sid: merged_input(pr, req_id, args.release, sid), args.dry_run, False)
+    close_out = (f"PR #{pr['number']}（{req_id}）が main にマージされました。配布物: {args.release or '（なし）'}\n"
+                 f"証拠一式: evidence/requests/{req_id}/")
+    return run_event(n, req_id, lambda sid: merged_input(pr, req_id, args.release, sid), args.dry_run, False,
+                     close_out=close_out)
 
 
 def main() -> int:

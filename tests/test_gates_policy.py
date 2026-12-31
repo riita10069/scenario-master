@@ -6,7 +6,7 @@ import pytest
 
 from src import cli
 from src.common import exits
-from src.common.paths import logical_path
+from src.common.paths import ROOT, logical_path
 from src.coverage.engine import cell_label, grid
 from src.gates import policy
 from src.parser.profile import load_logical
@@ -16,7 +16,7 @@ FAMILY = "highway/cut_in_lht"
 
 @pytest.fixture(scope="module")
 def sc() -> dict:
-    return load_logical(logical_path(FAMILY))[1]
+    return load_logical(ROOT / "tests" / "fixtures" / "cut_in_lht_v0.osc")[1]
 
 
 def test_identical_space_is_in_range(sc):

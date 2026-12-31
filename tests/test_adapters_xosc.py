@@ -14,7 +14,7 @@ from src.grounding.ground import ground
 from src.parser.profile import derive, load_logical
 
 FAMILY = "highway/cut_in_lht"
-LOGICAL = ROOT / "library/highway/cut_in_lht/cut_in_lht.osc"
+LOGICAL = ROOT / "tests" / "fixtures" / "cut_in_lht_v0.osc"
 # demo-baseline families/cut_in_lht/concrete/cut_in_lht-b001.osc (95 kph, 19 kph, 38 m, 1.55 m/s, 2.9 s)
 B001_PINS = {"ego_speed": 95 / 3.6, "rel_speed": 19 / 3.6, "initial_gap": 38.0, "lateral_speed": 1.55,
              "cut_in_start": 2.9}

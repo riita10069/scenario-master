@@ -16,7 +16,7 @@ FAMILY = "highway/cut_in_lht"
 
 @pytest.fixture(scope="module")
 def sc() -> dict:
-    return load_logical(logical_path(FAMILY))[1]
+    return load_logical(ROOT / "tests" / "fixtures" / "cut_in_lht_v0.osc")[1]
 
 
 def _run(sc, request_id, n=3, filters=None):

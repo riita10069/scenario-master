@@ -68,7 +68,11 @@ agents:
 # Per-session settings used by agent/launch.py.
 launch:
   agent: steward
-  spend_limit: 300   # spend_control.limit per session
+  # spend_control.limit per session, USD cents. Measured 2026-12-31: an out-of-range request with one review
+  # round (bootstrap, 3 factory runs, 2 L5 audits) used the whole 300; 800 leaves room for the close-out turn.
+  spend_limit: 800
+  busy_wait_s: 600   # wait for a running turn before sending the next event
+  busy_poll_s: 10
 
 automations:
   - name: scenario-factory-regwatch-weekly

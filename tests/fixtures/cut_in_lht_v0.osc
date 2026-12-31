@@ -1,0 +1,74 @@
+# Test fixture: the approved cut_in_lht logical space as of tag sf-baseline (before REQ-7).
+# Frozen so unit tests do not depend on later, approved library changes.
+# A-sha DSL profile v0 -- logical scenario (ASAM OpenSCENARIO DSL 2.2 syntax); spec: profile/PROFILE.md
+# LS-HWY-CUTIN-LHT: cut-in on a Japanese expressway main lane (left-hand traffic). A slower vehicle in the
+# overtaking lane (right of ego, next to the median) cuts into the ego travel lane ahead of ego.
+# Variables follow UN R157-01 Annex 3 Table 2 (Ve0, Vo0, dx0, Vy) and JAMA framework Ver4.0 §5.2 No.4.
+# Approved logical space. Changes require safety approval (CODEOWNERS @a-sha/safety).
+import osc.standard.all
+
+namespace oem_a use std, stdtypes
+
+scenario cut_in_lht:
+    ego: vehicle
+    cut_in_vehicle: vehicle
+    # R157 Highway definition (physical separation, no pedestrians); two same-direction lanes needed.
+    # Grounded on maps/highway_lht_2lane.xodr (road 1, 3000 m, rule LHT) by src/grounding/ground.py.
+    road1: road with:
+        keep(it.min_lanes >= 2)
+        keep(it.length >= 1000m)
+
+    # Ve0: expressway main lane ODD; 100 km/h statutory max (施行令 §27), 120 km/h on sign-designated sections (道交法 §22-1)
+    ego_speed: speed with:
+        keep(it in [80kph..120kph])
+    # v_rel = Ve0 - Vo0 > 0: R157 §5.2.5.2(a) slower target; R157 Annex 3 data sheets use 10-40 km/h
+    rel_speed: speed with:
+        keep(it in [10kph..40kph])
+    # Vo0 (derived): constant target speed; >= 50 km/h statutory minimum on expressways (施行令 §27-3, F8)
+    cut_in_speed: speed with:
+        keep(it == ego_speed - rel_speed)
+        keep(it >= 50kph)
+    # dx0: bumper-to-bumper, ego front to target rear (R157 Annex 3 Table 2, Annex 5 §4.4.2); JAMA extracts <= 100 m
+    initial_gap: length with:
+        keep(it in [20m..80m])
+    # Vy: peak lateral speed of the sinusoidal lane change; JAMA Ver4.0 §6 foreseeable max 1.8 m/s
+    lateral_speed: speed with:
+        keep(it in [0.8mps..1.8mps])
+    # centre-to-centre distance travel lane -> overtaking lane, both 3.5 m (道路構造令 第5条 第1種; checked by gate F7)
+    lane_offset: length with:
+        keep(it == 3.5m)
+    # sinusoidal lateral profile y = D/2 (1 - cos(pi t / T)) has peak speed pi D / (2 T)
+    lane_change_time: time with:
+        keep(it == lane_offset * 1.5708 / lateral_speed)
+    # lead-in before the lane change starts
+    cut_in_start: time with:
+        keep(it in [1s..3s])
+    # criticality: passive TTC at lane-change completion <= 4 s (gate F2; R157 Annex 3 Fig.2 note, JAMA §6.3.1)
+    keep(initial_gap <= rel_speed * (cut_in_start + lane_change_time + 4s))
+
+    do serial:
+        approach: parallel(duration: cut_in_start):
+            ego.drive() with:
+                along(route: road1)
+                speed(speed: ego_speed, at: start)
+            cut_in_vehicle.drive() with:
+                along(route: road1)
+                lane(side_of: ego, side: right, at: start)
+                position(distance: initial_gap, ahead_of: ego, at: start)
+                speed(speed: cut_in_speed)
+        cut_in: parallel(duration: lane_change_time):
+            ego.drive()
+            cut_in_vehicle.drive() with:
+                lane(same_as: ego, at: end)
+                speed(speed: cut_in_speed)
+        observe: parallel(duration: 5s):
+            ego.drive()
+            cut_in_vehicle.drive() with:
+                speed(speed: cut_in_speed)
+
+    # coverage (ISO 34505 §6): secondary bucket covers; the primary metric (with target) is owned by @a-sha/safety
+    cover(initial_gap, unit: m, buckets: [20, 40, 60, 80])
+    cover(ego_speed, unit: kph, buckets: [80, 100, 120])
+    cover(rel_speed, unit: kph, buckets: [10, 20, 30, 40])
+    cover(lateral_speed, unit: mps, buckets: [0.8, 1.3, 1.8])
+    cover(gap_x_ego, items: [initial_gap, ego_speed], target: 3, text: "initial gap x ego speed")

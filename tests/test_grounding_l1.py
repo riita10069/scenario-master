@@ -13,7 +13,7 @@ from src.grounding.mapgen import MAP_PATH
 from src.parser.profile import derive, load_logical
 
 GATES = load(ROOT / "profile" / "gates.yaml")
-LOGICAL = logical_path("highway/cut_in_lht")
+LOGICAL = ROOT / "tests" / "fixtures" / "cut_in_lht_v0.osc"
 KPH = 1 / 3.6
 
 
