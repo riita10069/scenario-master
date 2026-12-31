@@ -1,0 +1,109 @@
+# A社 シナリオタグ辞書 v0: ISO 34504:2024 / ASAM OpenLABEL 1.0.0 §8 の高速道路関連サブセット。
+# ISO 34504 §4.4.2 の 5 グループ（dynamic entities / scenery elements / environment conditions /
+# additional information / intended test usage）と OpenLABEL の Admin タグ。
+# ISO 34504 は公式プレビュー範囲（〜§4.4.4.1）のみ確認。§4.4.5 以降の下位タグ名は A社定義【推定】。
+# §4.4.3「タグは木構造、各層は異なる抽象度」に従い、id はドット区切りの木パス。最も具体的なタグだけを付ける（OpenLABEL minimal set）。
+# library/*/manifest.yaml の tags: はここに存在しなければならない（L6）。
+version: 1
+source: "ISO 34504:2024 §4.4; ASAM OpenLABEL 1.0.0 §8 Scenario tagging; JAMA Ver4.0 §3.4"
+tags:
+  dynamic_entities.road_user_type.vehicle.passenger_car:
+    category: dynamic_entities
+    label: 乗用車
+    source: "ISO 34504 §4.4.4.1 a)"
+  dynamic_entities.road_user_type.vehicle.truck:
+    category: dynamic_entities
+    label: トラック
+    source: "ISO 34504 §4.4.4.1 a)"
+  dynamic_entities.road_user_type.cyclist.motorcycle:
+    category: dynamic_entities
+    label: 二輪車（ISO 34504 では cyclist の下位）
+    source: "ISO 34504 §4.4.4.1 a)"
+  dynamic_entities.longitudinal_action.keep_speed:
+    category: dynamic_entities
+    label: 定速
+    source: "ISO 34504 §4.4.4 b)"
+  dynamic_entities.longitudinal_action.decelerate:
+    category: dynamic_entities
+    label: 減速
+    source: "ISO 34504 §4.4.4 b)"
+  dynamic_entities.lateral_action.lane_keep:
+    category: dynamic_entities
+    label: 車線維持
+    source: "ISO 34504 §4.4.4 c)"
+  dynamic_entities.lateral_action.lane_change.cut_in:
+    category: dynamic_entities
+    label: カットイン（隣接車線から自車線前方へ）
+    source: "ISO 34504 §4.4.4 c); JAMA Ver4.0 §3.4.1 No.4"
+  dynamic_entities.lateral_action.lane_change.cut_out:
+    category: dynamic_entities
+    label: カットアウト
+    source: "ISO 34504 §4.4.4 c); JAMA Ver4.0 §3.4.1 No.5"
+  dynamic_entities.role.challenger:
+    category: dynamic_entities
+    label: 外乱を起こす相手（challenger）
+    source: "ISO 34504 §4.4.4 f)"
+  dynamic_entities.role.lead_vehicle:
+    category: dynamic_entities
+    label: 先行車
+    source: "ISO 34504 §4.4.4 f)"
+  dynamic_entities.collision_information.potential_collision:
+    category: dynamic_entities
+    label: 衝突の可能性あり（クリティカル）
+    source: "ISO 34504 §4.4.4 i)"
+  scenery.road_type.motorway:
+    category: scenery_elements
+    label: 自動車専用道路（本線）
+    source: "ISO 34504 §4.4.5【推定】; taxonomy/odd.yaml ODD-04"
+  scenery.road_type.motorway.merge:
+    category: scenery_elements
+    label: 合流部
+    source: "ISO 34504 §4.4.5【推定】; JAMA Ver4.0 §3.4.1.2"
+  scenery.road_type.motorway.diverge:
+    category: scenery_elements
+    label: 分岐部
+    source: "ISO 34504 §4.4.5【推定】; JAMA Ver4.0 §3.4.1.2"
+  scenery.lanes.multi_lane_same_direction:
+    category: scenery_elements
+    label: 同方向 2 車線以上
+    source: "ISO 34504 §4.4.5【推定】; R157-01 Annex 3 Table 2"
+  scenery.geometry.straight:
+    category: scenery_elements
+    label: 直線
+    source: "ISO 34504 §4.4.5【推定】; taxonomy/odd.yaml ODD-08"
+  scenery.traffic_rule.left_hand_traffic:
+    category: scenery_elements
+    label: 左側通行
+    source: "taxonomy/odd.yaml ODD-15"
+  environment.weather.clear:
+    category: environment_conditions
+    label: 晴天
+    source: "ISO 34504 §4.4.6【推定】; taxonomy/odd.yaml ODD-29"
+  environment.illumination.day:
+    category: environment_conditions
+    label: 昼間
+    source: "ISO 34504 §4.4.6【推定】; taxonomy/odd.yaml ODD-32"
+  additional.disturbance.traffic:
+    category: additional_information
+    label: 交通外乱（ISO 34502 / JAMA の 3 外乱の 1 つ）
+    source: "ISO 34502:2022; JAMA Ver4.0 §3.4.1"
+  additional.disturbance.perception:
+    category: additional_information
+    label: 認識外乱
+    source: "ISO 34502:2022; JAMA Ver4.0 §3.4.2"
+  additional.disturbance.vehicle_motion:
+    category: additional_information
+    label: 車両運動外乱
+    source: "ISO 34502:2022; JAMA Ver4.0 §3.4.3"
+  intended_test_usage.virtual_simulation:
+    category: intended_test_usage
+    label: 仮想試験（シミュレーション）
+    source: "ISO 34504 §4.4.8【推定】; R171-01 §8.2.1"
+  intended_test_usage.regulation.r157:
+    category: intended_test_usage
+    label: UN R157 ALKS 適合確認
+    source: "ISO 34504 §4.4.8【推定】; R157-01 Annex 5"
+  admin.status.approved:
+    category: administration
+    label: 安全チーム承認済み
+    source: "ASAM OpenLABEL 1.0.0 §8（Administration tags）"

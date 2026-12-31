@@ -1,0 +1,25 @@
+# A-sha DSL profile v0 -- testcase: KPIs recorded for every run and fixed evaluation criteria.
+# Owned by @a-sha/safety (CODEOWNERS). Thresholds mirror profile/gates.yaml; a request may not change them.
+import "../cut_in_lht.osc"
+
+namespace oem_a use std, stdtypes
+
+extend cut_in_lht:
+    # danger zone: TTC < 2 s is the longitudinal hazard boundary (R157-01 Annex 3 Fig.2 note; JAMA Ver4.0 §6.3.1)
+    danger_ttc: time with:
+        keep(it == 2s)
+    # danger zone: time headway < 0.5 s (A-sha assumption; cf. JAMA Ver4.0 §6.3.3 C&C driver follows at THW 2.0 s)
+    danger_thw: time with:
+        keep(it == 0.5s)
+    # criticality boundary of the family: passive TTC at completion <= 4 s (R157-01 Annex 3 Fig.2 note; gate F2)
+    critical_ttc: time with:
+        keep(it == 4s)
+    # R157 §5.2.5.2(c) braking assumption of the preventable boundary: 6 m/s^2
+    r157_decel: acceleration with:
+        keep(it == 6mpsps)
+
+    record(min_ttc, unit: s, text: "最小 TTC（自車線内の先行車、接近時のみ）")
+    record(min_gap, unit: m, text: "最小車間（バンパー間）")
+    record(min_thw, unit: s, text: "最小車間時間（車間 / 自車速度）")
+    record(max_decel, unit: mpsps, text: "自車の最大減速度")
+    record(collision, text: "衝突の有無（バウンディングボックスの重なり）")

@@ -1,6 +1,24 @@
-/families/*/logical.osc @riita10069
-/factory/ @riita10069
-/.github/ @riita10069
-/agent/ @riita10069
-/sut/ @riita10069
-/resources/ @riita10069
+# Scenario Factory code owners. The ruleset (scripts/setup_repo.sh) requires code-owner review, so these
+# entries decide who must approve. The last matching line wins.
+#
+# Demo note: @riita10069 stands in for two teams that a production setup separates:
+#   - safety team   (@a-sha/safety):   profile and gates, logical space, testcases, safety case, code, SUT, agents, CI
+#   - scenario team (@a-sha/scenario): generated concretes, coverage snapshots, evidence
+# In the demo both are the same user; replace the handles when the org teams exist.
+
+# --- safety team (stand-in for @a-sha/safety) ---
+/profile/                 @riita10069
+/library/**/*.osc         @riita10069
+/library/**/manifest.yaml @riita10069
+/library/**/tests/        @riita10069
+/safety_case/             @riita10069
+/src/                     @riita10069
+/agent/                   @riita10069
+/sut/                     @riita10069
+/.github/                 @riita10069
+
+# --- scenario team (stand-in for @a-sha/scenario; generated and byte-checked by the `gate` check) ---
+# Listed after the *.osc rule so concrete/*.osc goes to the scenario team.
+/library/**/concrete/     @riita10069
+/coverage/                @riita10069
+/evidence/                @riita10069

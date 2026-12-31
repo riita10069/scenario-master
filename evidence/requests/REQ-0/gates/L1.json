@@ -1,0 +1,3971 @@
+[
+  {
+    "check": "cell_reachable:initial_gap 20–40 m × ego_speed 100–120 kph",
+    "concrete_id": null,
+    "detail": "セル initial_gap 20–40 m × ego_speed 100–120 kph は DSL 制約の下で到達可能（never 制約なし）",
+    "level": "L1",
+    "passed": true,
+    "source": "profile/PROFILE.md (L1: cover cell reachability); ISO 34505 (coverage)",
+    "verdict": "reachable"
+  },
+  {
+    "check": "cell_reachable:initial_gap 20–40 m × ego_speed 80–100 kph",
+    "concrete_id": null,
+    "detail": "セル initial_gap 20–40 m × ego_speed 80–100 kph は DSL 制約の下で到達可能（never 制約なし）",
+    "level": "L1",
+    "passed": true,
+    "source": "profile/PROFILE.md (L1: cover cell reachability); ISO 34505 (coverage)",
+    "verdict": "reachable"
+  },
+  {
+    "check": "cell_reachable:initial_gap 40–60 m × ego_speed 100–120 kph",
+    "concrete_id": null,
+    "detail": "セル initial_gap 40–60 m × ego_speed 100–120 kph は DSL 制約の下で到達可能（never 制約なし）",
+    "level": "L1",
+    "passed": true,
+    "source": "profile/PROFILE.md (L1: cover cell reachability); ISO 34505 (coverage)",
+    "verdict": "reachable"
+  },
+  {
+    "check": "cell_reachable:initial_gap 40–60 m × ego_speed 80–100 kph",
+    "concrete_id": null,
+    "detail": "セル initial_gap 40–60 m × ego_speed 80–100 kph は DSL 制約の下で到達可能（never 制約なし）",
+    "level": "L1",
+    "passed": true,
+    "source": "profile/PROFILE.md (L1: cover cell reachability); ISO 34505 (coverage)",
+    "verdict": "reachable"
+  },
+  {
+    "check": "cell_reachable:initial_gap 60–80 m × ego_speed 100–120 kph",
+    "concrete_id": null,
+    "detail": "セル initial_gap 60–80 m × ego_speed 100–120 kph は DSL 制約の下で到達可能（never 制約なし）",
+    "level": "L1",
+    "passed": true,
+    "source": "profile/PROFILE.md (L1: cover cell reachability); ISO 34505 (coverage)",
+    "verdict": "reachable"
+  },
+  {
+    "check": "cell_reachable:initial_gap 60–80 m × ego_speed 80–100 kph",
+    "concrete_id": null,
+    "detail": "セル initial_gap 60–80 m × ego_speed 80–100 kph は DSL 制約の下で到達可能（never 制約なし）",
+    "level": "L1",
+    "passed": true,
+    "source": "profile/PROFILE.md (L1: cover cell reachability); ISO 34505 (coverage)",
+    "verdict": "reachable"
+  },
+  {
+    "check": "constraint:cut_in_speed >= 50kph",
+    "concrete_id": null,
+    "detail": "keep(cut_in_speed >= 50kph) は論理空間全体で条件付きで成立 (library/highway/cut_in_lht/cut_in_lht.osc:28)",
+    "level": "L1",
+    "passed": true,
+    "source": "profile/PROFILE.md (L1: interval arithmetic over keep())",
+    "verdict": "maybe"
+  },
+  {
+    "check": "constraint:initial_gap <= rel_speed * (cut_in_start + lane_change_time + 4s)",
+    "concrete_id": null,
+    "detail": "keep(initial_gap <= rel_speed * (cut_in_start + lane_change_time + 4s)) は論理空間全体で条件付きで成立 (library/highway/cut_in_lht/cut_in_lht.osc:45)",
+    "level": "L1",
+    "passed": true,
+    "source": "profile/PROFILE.md (L1: interval arithmetic over keep())",
+    "verdict": "maybe"
+  },
+  {
+    "check": "road_length_bound",
+    "concrete_id": null,
+    "detail": "必要道路長 s0 50 m + Ve0,max 120 km/h × t_end,max 14.87 s + 余裕 5 m = 551 m（走行可能区間 s≤3000 m）",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b001",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b001",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b001",
+    "detail": "割り込み不成立（Target が追い抜かれた）: 車線侵入基準点 t=3.01s までの接近量 相対速度 31 km/h × 3.01 s = 25.9 m ≥ 初期車間 dx0 22.5 m（バンパー間）",
+    "level": "L1",
+    "passed": false,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "discard"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b001",
+    "detail": "車線変更完了時の passive TTC=-3.62s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b001",
+    "detail": "t0 バンパー間 22.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b001",
+    "detail": "Vy_peak=1.05 m/s (≥ 0.17), a_y,peak=0.63 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b001",
+    "detail": "車線変更完了 t=6.24s, 終了 t=11.24s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b001",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b001",
+    "detail": "Ve0=85 km/h, Vo0=54 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "車線侵入基準点 t=3.31s で車間 10.0 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "車線変更完了時の passive TTC=-0.93s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "t0 バンパー間 32.0 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "Vy_peak=1.40 m/s (≥ 0.17), a_y,peak=1.12 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "車線変更完了 t=5.73s, 終了 t=10.73s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "Ve0=91 km/h, Vo0=67 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "車線侵入基準点 t=4.06s で車間 4.1 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "車線変更完了時の passive TTC=-2.28s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "t0 バンパー間 34.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "Vy_peak=1.20 m/s (≥ 0.17), a_y,peak=0.82 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "車線変更完了 t=6.88s, 終了 t=11.88s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "Ve0=96 km/h, Vo0=69 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "車線侵入基準点 t=4.73s で車間 3.2 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "車線変更完了時の passive TTC=-2.37s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "t0 バンパー間 29.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "Vy_peak=1.15 m/s (≥ 0.17), a_y,peak=0.76 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "車線変更完了 t=7.68s, 終了 t=12.68s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "Ve0=89 km/h, Vo0=69 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "車線侵入基準点 t=3.82s で車間 15.8 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "車線変更完了時の passive TTC=2.12s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "t0 バンパー間 28.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "Vy_peak=1.30 m/s (≥ 0.17), a_y,peak=0.97 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "車線変更完了 t=6.43s, 終了 t=11.43s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "Ve0=98 km/h, Vo0=86 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "車線侵入基準点 t=4.64s で車間 16.6 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "車線変更完了時の passive TTC=2.21s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "t0 バンパー間 29.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "Vy_peak=0.90 m/s (≥ 0.17), a_y,peak=0.46 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "車線変更完了 t=8.41s, 終了 t=13.41s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "Ve0=94 km/h, Vo0=84 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "車線侵入基準点 t=3.96s で車間 10.1 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "車線変更完了時の passive TTC=-1.31s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "t0 バンパー間 36.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "Vy_peak=1.20 m/s (≥ 0.17), a_y,peak=0.82 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "車線変更完了 t=6.78s, 終了 t=11.78s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "Ve0=97 km/h, Vo0=73 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b008",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b008",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b008",
+    "detail": "割り込み不成立（Target が追い抜かれた）: 車線侵入基準点 t=4.58s までの接近量 相対速度 22 km/h × 4.58 s = 28.0 m ≥ 初期車間 dx0 22.0 m（バンパー間）",
+    "level": "L1",
+    "passed": false,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "discard"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b008",
+    "detail": "車線変更完了時の passive TTC=-4.97s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b008",
+    "detail": "t0 バンパー間 22.0 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b008",
+    "detail": "Vy_peak=0.85 m/s (≥ 0.17), a_y,peak=0.41 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b008",
+    "detail": "車線変更完了 t=8.57s, 終了 t=13.57s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b008",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b008",
+    "detail": "Ve0=92 km/h, Vo0=70 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b009",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b009",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b009",
+    "detail": "割り込み不成立（Target が追い抜かれた）: 車線侵入基準点 t=4.06s までの接近量 相対速度 40 km/h × 4.06 s = 45.1 m ≥ 初期車間 dx0 28.5 m（バンパー間）",
+    "level": "L1",
+    "passed": false,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "discard"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b009",
+    "detail": "車線変更完了時の passive TTC=-4.32s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b009",
+    "detail": "t0 バンパー間 28.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b009",
+    "detail": "Vy_peak=1.20 m/s (≥ 0.17), a_y,peak=0.82 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b009",
+    "detail": "車線変更完了 t=6.88s, 終了 t=11.88s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b009",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b009",
+    "detail": "Ve0=98 km/h, Vo0=58 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "車線侵入基準点 t=3.08s で車間 1.0 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "車線変更完了時の passive TTC=-1.96s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "t0 バンパー間 33.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "Vy_peak=1.65 m/s (≥ 0.17), a_y,peak=1.56 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "車線変更完了 t=5.13s, 終了 t=10.13s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "Ve0=114 km/h, Vo0=76 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "車線侵入基準点 t=3.01s で車間 10.8 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "車線変更完了時の passive TTC=-2.02s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "t0 バンパー間 37.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "Vy_peak=1.05 m/s (≥ 0.17), a_y,peak=0.63 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "車線変更完了 t=6.24s, 終了 t=11.24s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "Ve0=105 km/h, Vo0=73 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "車線侵入基準点 t=3.56s で車間 3.3 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "車線変更完了時の passive TTC=-1.78s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "t0 バンパー間 24.0 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "Vy_peak=1.45 m/s (≥ 0.17), a_y,peak=1.20 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "車線変更完了 t=5.89s, 終了 t=10.89s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "Ve0=104 km/h, Vo0=83 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "車線侵入基準点 t=3.86s で車間 0.9 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "車線変更完了時の passive TTC=-2.36s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "t0 バンパー間 24.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "Vy_peak=1.35 m/s (≥ 0.17), a_y,peak=1.04 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "車線変更完了 t=6.37s, 終了 t=11.37s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "Ve0=112 km/h, Vo0=90 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b014",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b014",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b014",
+    "detail": "割り込み不成立（Target が追い抜かれた）: 車線侵入基準点 t=3.66s までの接近量 相対速度 31 km/h × 3.66 s = 31.5 m ≥ 初期車間 dx0 23.5 m（バンパー間）",
+    "level": "L1",
+    "passed": false,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "discard"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b014",
+    "detail": "車線変更完了時の passive TTC=-3.26s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b014",
+    "detail": "t0 バンパー間 23.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b014",
+    "detail": "Vy_peak=1.45 m/s (≥ 0.17), a_y,peak=1.20 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b014",
+    "detail": "車線変更完了 t=5.99s, 終了 t=10.99s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b014",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b014",
+    "detail": "Ve0=118 km/h, Vo0=87 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "車線侵入基準点 t=4.18s で車間 10.7 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "車線変更完了時の passive TTC=-1.23s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "t0 バンパー間 27.0 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "Vy_peak=0.85 m/s (≥ 0.17), a_y,peak=0.41 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "車線変更完了 t=8.17s, 終了 t=13.17s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "Ve0=111 km/h, Vo0=97 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "車線侵入基準点 t=3.36s で車間 13.3 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "車線変更完了時の passive TTC=0.00s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "t0 バンパー間 31.0 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "Vy_peak=1.35 m/s (≥ 0.17), a_y,peak=1.04 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "車線変更完了 t=5.87s, 終了 t=10.87s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "Ve0=109 km/h, Vo0=90 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b017",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b017",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b017",
+    "detail": "割り込み不成立（Target が追い抜かれた）: 車線侵入基準点 t=3.56s までの接近量 相対速度 35 km/h × 3.56 s = 34.6 m ≥ 初期車間 dx0 25.5 m（バンパー間）",
+    "level": "L1",
+    "passed": false,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "discard"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b017",
+    "detail": "車線変更完了時の passive TTC=-3.45s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b017",
+    "detail": "t0 バンパー間 25.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b017",
+    "detail": "Vy_peak=1.35 m/s (≥ 0.17), a_y,peak=1.04 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b017",
+    "detail": "車線変更完了 t=6.07s, 終了 t=11.07s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b017",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b017",
+    "detail": "Ve0=108 km/h, Vo0=73 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b018",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b018",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b018",
+    "detail": "割り込み不成立（Target が追い抜かれた）: 車線侵入基準点 t=2.72s までの接近量 相対速度 30 km/h × 2.72 s = 22.7 m ≥ 初期車間 dx0 22.0 m（バンパー間）",
+    "level": "L1",
+    "passed": false,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "discard"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b018",
+    "detail": "車線変更完了時の passive TTC=-2.20s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b018",
+    "detail": "t0 バンパー間 22.0 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b018",
+    "detail": "Vy_peak=1.60 m/s (≥ 0.17), a_y,peak=1.46 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b018",
+    "detail": "車線変更完了 t=4.84s, 終了 t=9.84s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b018",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b018",
+    "detail": "Ve0=106 km/h, Vo0=76 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "車線侵入基準点 t=3.31s で車間 16.7 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "車線変更完了時の passive TTC=-0.88s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "t0 バンパー間 52.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "Vy_peak=1.40 m/s (≥ 0.17), a_y,peak=1.12 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "車線変更完了 t=5.73s, 終了 t=10.73s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "Ve0=89 km/h, Vo0=50 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "車線侵入基準点 t=3.51s で車間 11.8 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "車線変更完了時の passive TTC=-1.82s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "t0 バンパー間 41.0 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "Vy_peak=1.05 m/s (≥ 0.17), a_y,peak=0.63 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "車線変更完了 t=6.74s, 終了 t=11.74s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "Ve0=84 km/h, Vo0=54 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "車線侵入基準点 t=4.92s で車間 30.8 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "車線変更完了時の passive TTC=2.20s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "t0 バンパー間 59.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "Vy_peak=1.10 m/s (≥ 0.17), a_y,peak=0.69 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "車線変更完了 t=8.00s, 終了 t=13.00s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "Ve0=85 km/h, Vo0=64 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "車線侵入基準点 t=3.91s で車間 22.2 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "車線変更完了時の passive TTC=0.70s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "t0 バンパー間 51.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "Vy_peak=1.50 m/s (≥ 0.17), a_y,peak=1.29 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "車線変更完了 t=6.17s, 終了 t=11.17s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "Ve0=93 km/h, Vo0=66 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "車線侵入基準点 t=3.92s で車間 9.6 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "車線変更完了時の passive TTC=-1.07s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "t0 バンパー間 45.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "Vy_peak=1.60 m/s (≥ 0.17), a_y,peak=1.46 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "車線変更完了 t=6.04s, 終了 t=11.04s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "Ve0=87 km/h, Vo0=54 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "車線侵入基準点 t=4.42s で車間 13.5 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "車線変更完了時の passive TTC=-0.58s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "t0 バンパー間 43.0 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "Vy_peak=1.30 m/s (≥ 0.17), a_y,peak=0.97 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "車線変更完了 t=7.03s, 終了 t=12.03s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "Ve0=94 km/h, Vo0=70 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "車線侵入基準点 t=2.82s で車間 37.3 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "車線変更完了時の passive TTC=2.37s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "t0 バンパー間 58.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "Vy_peak=1.30 m/s (≥ 0.17), a_y,peak=0.97 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "車線変更完了 t=5.43s, 終了 t=10.43s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "Ve0=80 km/h, Vo0=53 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "車線侵入基準点 t=3.91s で車間 10.0 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "車線変更完了時の passive TTC=-1.01s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "t0 バンパー間 41.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "Vy_peak=1.50 m/s (≥ 0.17), a_y,peak=1.29 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "車線変更完了 t=6.17s, 終了 t=11.17s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "Ve0=94 km/h, Vo0=65 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "車線侵入基準点 t=2.76s で車間 26.5 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "車線変更完了時の passive TTC=0.36s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "t0 バンパー間 49.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "Vy_peak=1.20 m/s (≥ 0.17), a_y,peak=0.82 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "車線変更完了 t=5.58s, 終了 t=10.58s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "Ve0=83 km/h, Vo0=53 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "車線侵入基準点 t=4.81s で車間 24.3 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "車線変更完了時の passive TTC=2.86s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "t0 バンパー間 43.0 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "Vy_peak=1.00 m/s (≥ 0.17), a_y,peak=0.57 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "車線変更完了 t=8.20s, 終了 t=13.20s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "Ve0=101 km/h, Vo0=87 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "車線侵入基準点 t=2.98s で車間 32.5 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "車線変更完了時の passive TTC=1.98s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "t0 バンパー間 56.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "Vy_peak=1.65 m/s (≥ 0.17), a_y,peak=1.56 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "車線変更完了 t=5.03s, 終了 t=10.03s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "Ve0=105 km/h, Vo0=76 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "車線侵入基準点 t=3.96s で車間 24.3 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "車線変更完了時の passive TTC=0.73s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "t0 バンパー間 54.0 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "Vy_peak=1.35 m/s (≥ 0.17), a_y,peak=1.04 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "車線変更完了 t=6.47s, 終了 t=11.47s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "Ve0=119 km/h, Vo0=92 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "車線侵入基準点 t=3.71s で車間 43.2 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "車線変更完了時の passive TTC=3.29s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "t0 バンパー間 72.0 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "Vy_peak=1.50 m/s (≥ 0.17), a_y,peak=1.29 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "車線変更完了 t=5.97s, 終了 t=10.97s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "Ve0=90 km/h, Vo0=62 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "車線侵入基準点 t=2.69s で車間 39.4 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "車線変更完了時の passive TTC=1.58s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "t0 バンパー間 64.0 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "Vy_peak=1.25 m/s (≥ 0.17), a_y,peak=0.89 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "車線変更完了 t=5.40s, 終了 t=10.40s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "Ve0=87 km/h, Vo0=54 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b033",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b033",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b033",
+    "detail": "車線侵入基準点 t=3.27s で車間 43.8 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b033",
+    "detail": "車線変更完了時の passive TTC=3.21s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b033",
+    "detail": "t0 バンパー間 72.0 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b033",
+    "detail": "Vy_peak=1.80 m/s (≥ 0.17), a_y,peak=1.85 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b033",
+    "detail": "車線変更完了 t=5.15s, 終了 t=10.15s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b033",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b033",
+    "detail": "Ve0=94 km/h, Vo0=63 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b034",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b034",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b034",
+    "detail": "車線侵入基準点 t=3.78s で車間 28.3 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b034",
+    "detail": "車線変更完了時の passive TTC=-0.99s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b034",
+    "detail": "t0 バンパー間 64.0 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b034",
+    "detail": "Vy_peak=0.85 m/s (≥ 0.17), a_y,peak=0.41 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b034",
+    "detail": "車線変更完了 t=7.77s, 終了 t=12.77s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b034",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b034",
+    "detail": "Ve0=88 km/h, Vo0=54 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b035",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b035",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b035",
+    "detail": "車線侵入基準点 t=4.46s で車間 23.4 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b035",
+    "detail": "車線変更完了時の passive TTC=0.47s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b035",
+    "detail": "t0 バンパー間 60.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b035",
+    "detail": "Vy_peak=1.45 m/s (≥ 0.17), a_y,peak=1.20 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b035",
+    "detail": "車線変更完了 t=6.79s, 終了 t=11.79s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b035",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b035",
+    "detail": "Ve0=82 km/h, Vo0=52 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b036",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b036",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b036",
+    "detail": "車線侵入基準点 t=3.96s で車間 43.3 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b036",
+    "detail": "車線変更完了時の passive TTC=2.68s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b036",
+    "detail": "t0 バンパー間 78.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b036",
+    "detail": "Vy_peak=1.55 m/s (≥ 0.17), a_y,peak=1.37 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b036",
+    "detail": "車線変更完了 t=6.15s, 終了 t=11.15s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b036",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b036",
+    "detail": "Ve0=82 km/h, Vo0=50 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b037",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b037",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b037",
+    "detail": "車線侵入基準点 t=2.72s で車間 44.8 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b037",
+    "detail": "車線変更完了時の passive TTC=3.60s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b037",
+    "detail": "t0 バンパー間 64.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b037",
+    "detail": "Vy_peak=1.30 m/s (≥ 0.17), a_y,peak=0.97 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b037",
+    "detail": "車線変更完了 t=5.33s, 終了 t=10.33s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b037",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b037",
+    "detail": "Ve0=97 km/h, Vo0=71 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b038",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b038",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b038",
+    "detail": "車線侵入基準点 t=3.61s で車間 39.9 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b038",
+    "detail": "車線変更完了時の passive TTC=1.69s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b038",
+    "detail": "t0 バンパー間 75.0 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b038",
+    "detail": "Vy_peak=1.40 m/s (≥ 0.17), a_y,peak=1.12 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b038",
+    "detail": "車線変更完了 t=6.03s, 終了 t=11.03s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b038",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b038",
+    "detail": "Ve0=90 km/h, Vo0=55 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b039",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b039",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b039",
+    "detail": "車線侵入基準点 t=2.47s で車間 55.2 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b039",
+    "detail": "車線変更完了時の passive TTC=3.96s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b039",
+    "detail": "t0 バンパー間 78.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b039",
+    "detail": "Vy_peak=1.80 m/s (≥ 0.17), a_y,peak=1.85 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b039",
+    "detail": "車線変更完了 t=4.35s, 終了 t=9.35s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b039",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b039",
+    "detail": "Ve0=86 km/h, Vo0=52 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b040",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b040",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b040",
+    "detail": "車線侵入基準点 t=4.73s で車間 13.4 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b040",
+    "detail": "車線変更完了時の passive TTC=-1.74s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b040",
+    "detail": "t0 バンパー間 66.0 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b040",
+    "detail": "Vy_peak=1.15 m/s (≥ 0.17), a_y,peak=0.76 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b040",
+    "detail": "車線変更完了 t=7.68s, 終了 t=12.68s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b040",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b040",
+    "detail": "Ve0=119 km/h, Vo0=79 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b041",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b041",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b041",
+    "detail": "車線侵入基準点 t=3.94s で車間 40.1 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b041",
+    "detail": "車線変更完了時の passive TTC=3.79s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b041",
+    "detail": "t0 バンパー間 67.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b041",
+    "detail": "Vy_peak=1.70 m/s (≥ 0.17), a_y,peak=1.65 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b041",
+    "detail": "車線変更完了 t=5.93s, 終了 t=10.93s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b041",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b041",
+    "detail": "Ve0=105 km/h, Vo0=80 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b042",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b042",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b042",
+    "detail": "車線侵入基準点 t=2.76s で車間 40.3 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b042",
+    "detail": "車線変更完了時の passive TTC=3.19s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b042",
+    "detail": "t0 バンパー間 61.0 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b042",
+    "detail": "Vy_peak=1.55 m/s (≥ 0.17), a_y,peak=1.37 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b042",
+    "detail": "車線変更完了 t=4.95s, 終了 t=9.95s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b042",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b042",
+    "detail": "Ve0=104 km/h, Vo0=77 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b043",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b043",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b043",
+    "detail": "車線侵入基準点 t=3.26s で車間 43.6 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b043",
+    "detail": "車線変更完了時の passive TTC=3.10s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b043",
+    "detail": "t0 バンパー間 69.0 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b043",
+    "detail": "Vy_peak=1.35 m/s (≥ 0.17), a_y,peak=1.04 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b043",
+    "detail": "車線変更完了 t=5.77s, 終了 t=10.77s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b043",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b043",
+    "detail": "Ve0=116 km/h, Vo0=88 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b044",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b044",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b044",
+    "detail": "車線侵入基準点 t=3.31s で車間 39.1 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b044",
+    "detail": "車線変更完了時の passive TTC=2.14s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b044",
+    "detail": "t0 バンパー間 68.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b044",
+    "detail": "Vy_peak=1.50 m/s (≥ 0.17), a_y,peak=1.29 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b044",
+    "detail": "車線変更完了 t=5.57s, 終了 t=10.57s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b044",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b044",
+    "detail": "Ve0=105 km/h, Vo0=73 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b045",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b045",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b045",
+    "detail": "車線侵入基準点 t=3.22s で車間 45.3 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b045",
+    "detail": "車線変更完了時の passive TTC=2.48s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b045",
+    "detail": "t0 バンパー間 69.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b045",
+    "detail": "Vy_peak=0.95 m/s (≥ 0.17), a_y,peak=0.52 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b045",
+    "detail": "車線変更完了 t=6.79s, 終了 t=11.79s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b045",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b045",
+    "detail": "Ve0=116 km/h, Vo0=89 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b046",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b046",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b046",
+    "detail": "車線侵入基準点 t=2.92s で車間 40.4 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b046",
+    "detail": "車線変更完了時の passive TTC=3.48s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b046",
+    "detail": "t0 バンパー間 61.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b046",
+    "detail": "Vy_peak=1.60 m/s (≥ 0.17), a_y,peak=1.46 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b046",
+    "detail": "車線変更完了 t=5.04s, 終了 t=10.04s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b046",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b046",
+    "detail": "Ve0=115 km/h, Vo0=89 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b047",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b047",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b047",
+    "detail": "車線侵入基準点 t=4.48s で車間 39.1 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b047",
+    "detail": "車線変更完了時の passive TTC=2.41s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b047",
+    "detail": "t0 バンパー間 66.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b047",
+    "detail": "Vy_peak=0.85 m/s (≥ 0.17), a_y,peak=0.41 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b047",
+    "detail": "車線変更完了 t=8.47s, 終了 t=13.47s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b047",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b047",
+    "detail": "Ve0=114 km/h, Vo0=92 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F10:duplicate",
+    "concrete_id": "cut_in_lht-b048",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F15:initial_lateral_deviation",
+    "concrete_id": "cut_in_lht-b048",
+    "detail": "初期横偏差 0.00 m (≤ 0.375 m)",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Table 1 (0.375 m); JAMA Fig.113",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:overtaken_before_intrusion",
+    "concrete_id": "cut_in_lht-b048",
+    "detail": "車線侵入基準点 t=4.11s で車間 26.0 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a); JAMA No.4 condition 4",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:no_criticality",
+    "concrete_id": "cut_in_lht-b048",
+    "detail": "車線変更完了時の passive TTC=-0.02s（閾値 4s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1; R157 Annex 5 §3.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F4:overlap_at_t0",
+    "concrete_id": "cut_in_lht-b048",
+    "detail": "t0 バンパー間 70.5 m / 横中心間 3.50 m",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b) sanity check",
+    "verdict": "pass"
+  },
+  {
+    "check": "F5:lateral_dynamics",
+    "concrete_id": "cut_in_lht-b048",
+    "detail": "Vy_peak=1.40 m/s (≥ 0.17), a_y,peak=1.12 m/s² (≤ 8)",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 Fig.103 (0.17-1.8 m/s); physics (mu g)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_window",
+    "concrete_id": "cut_in_lht-b048",
+    "detail": "車線変更完了 t=6.53s, 終了 t=11.53s（完了後 5.0s ≥ 3s）",
+    "level": "L1",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2 (TTC at completion)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_and_lanes",
+    "concrete_id": "cut_in_lht-b048",
+    "detail": "道路・2車線とも走行範囲で存在し、lane_offset は xodr と一致",
+    "level": "L1",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes; R157 Annex 3 Table 2 (number of lanes)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F8:speed_odd_legal",
+    "concrete_id": "cut_in_lht-b048",
+    "detail": "Ve0=119 km/h, Vo0=80 km/h（法定 50–120 km/h）",
+    "level": "L1",
+    "passed": true,
+    "source": "R157 §5.2.3.1; 施行令 §27, §27-3; 道交法 §22-1 (120 km/h designated)",
+    "verdict": "pass"
+  }
+]

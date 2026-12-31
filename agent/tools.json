@@ -1,0 +1,59 @@
+{
+  "regwatch": [
+    {
+      "type": "web_search",
+      "context_size": "high",
+      "mode": "live"
+    },
+    {
+      "type": "mcp",
+      "server_label": "github",
+      "transport": {
+        "type": "http",
+        "server_url": "https://api.githubcopilot.com/mcp/"
+      },
+      "connection_origin": "service",
+      "allowed_tools": [
+        "issue_read",
+        "issue_write",
+        "list_issues",
+        "search_issues"
+      ],
+      "required": true
+    }
+  ],
+  "steward": [
+    {
+      "type": "mcp",
+      "server_label": "esmini_mcp",
+      "transport": {
+        "type": "stdio",
+        "command": "/workspace/venv/bin/python",
+        "args": ["-m", "src.mcp_servers.esmini_mcp"],
+        "cwd": "/workspace/repo",
+        "env_vars": ["SF_OPENAI_KEY", "ESMINI_BIN"]
+      },
+      "required": true
+    },
+    {
+      "type": "mcp",
+      "server_label": "github",
+      "transport": {
+        "type": "http",
+        "server_url": "https://api.githubcopilot.com/mcp/"
+      },
+      "connection_origin": "service",
+      "allowed_tools": [
+        "add_issue_comment",
+        "issue_read",
+        "issue_write",
+        "list_issues",
+        "list_pull_requests",
+        "pull_request_read",
+        "search_issues",
+        "search_pull_requests"
+      ],
+      "required": true
+    }
+  ]
+}

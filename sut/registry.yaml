@@ -1,0 +1,15 @@
+# MOCK: SUT ビルド台帳（E2E モデルの見立て）。実在のビルドではありません。
+# 各ビルドは esmini ALKS_R157SM_Controller のパラメータ違い（sut/<id>.yaml）。差分は lateralTrigDistance のみ。
+# latest は鮮度（freshness）判定の基準ビルド。reference は SUT ではなく基準ドライバー（R157-01 Annex 3 PM1）。
+mock: true
+reference: reference
+latest: v3.4
+builds:
+  - id: v3.3
+    file: sut/v3.3.yaml
+    released: "2026-11-30"
+    note: "MOCK: lateralTrigDistance 0.3 m"
+  - id: v3.4
+    file: sut/v3.4.yaml
+    released: "2026-12-28"
+    note: "MOCK: lateralTrigDistance 2.0 m（検知が遅い）"

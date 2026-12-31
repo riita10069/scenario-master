@@ -1,0 +1,43 @@
+name: シナリオ依頼
+description: 評価シナリオの追加・カバレッジ補充・論理空間の拡張を依頼します（Steward エージェントが自動で受け付けます）
+title: "[依頼] "
+labels: [scenario-request]
+body:
+  - type: dropdown
+    id: source_type
+    attributes:
+      label: 依頼種別
+      description: 依頼の出どころ（Steward が対応する source:* ラベルを付けます）
+      options:
+        - ai_engineer
+        - regulation
+        - field_issue_ismr
+        - safety_analysis
+        - exploration
+        - freshness
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: 依頼内容
+      description: 自由文で構いません（例：「v3.4 から隣車線 10〜20m の割り込みでブレーキが遅い気がする」）
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 根拠ログ
+      description: 評価ログの抜粋、規制文書の番号・条項・URL など（任意）
+      render: text
+  - type: input
+    id: family
+    attributes:
+      label: 対象ファミリー
+      description: 分かれば library/ 配下のパス（例：highway/cut_in_lht）。不明なら空欄
+  - type: input
+    id: sut
+    attributes:
+      label: SUT バージョン
+      description: 比較したい SUT ビルド（例：v3.3 → v3.4）。不明なら空欄

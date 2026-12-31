@@ -1,0 +1,149 @@
+# A社 ODD 属性木 v0: ISO 34503:2023 / ASAM OpenODD（OODD-B3 YAML の属性名）を日本の自動車専用道路に具体化。
+# 出典: proposal/safety_case_coverage.md §3.1（ODD-01〜43）、local research sc_eu_scenarios.md。
+# values: in = ODD 内 / out = ODD 外 / conditional = 条件付き（条件は note）。
+# A社案の区分は設計値【推定】で、ISO 34503 本文の数値境界との突合は【未確認】。
+# library/*/manifest.yaml の odd: [{attribute, value}] はこの木に存在しなければならない（L6）。
+version: 1
+source: "ISO 34503:2023; ASAM OpenODD (OODD-B3); safety_case/CATALOGUE.md §3.1"
+attributes:
+  ODD-01:
+    path: scenery.zone.region_or_states
+    label: 国・地域（左側通行、追越車線は右側）
+    values: {japan: in, other: out}
+    sources: "OODD-B3; 道路交通法施行令"
+  ODD-02:
+    path: scenery.zone.zone_type.dynamic_zone
+    label: 交通規制区間・移動規制
+    values: {none: in, traffic_management_zone: conditional, mobile_work_zone: conditional}
+    sources: "OODD-B3; R171-01 Annex 3 App.4 §2.1"
+  ODD-04:
+    path: scenery.drivable_area.drivable_area_type
+    label: 道路種別（自専道 = 物理分離・歩行者自転車禁止）
+    values: {motorways_or_highways_or_interstates: in, slip_roads_or_off-ramps: conditional, primary: out, radial: out, distributor: out, minor_or_local: out, parking_space: out, shared_space: out}
+    note: "slip road（合流・分岐）は S-HW-09〜24 の条件付き。一般道は ODD-06 で ODD 外"
+    sources: "R171-01 §2.27; R157-01 導入部; JAMA Ver4.0 §3.4.1.2, Annex A.1"
+  ODD-07:
+    path: scenery.drivable_area.drivable_area_type_classification
+    label: 可変標識・車線信号
+    values: {without_active_traffic_management: in, with_active_traffic_management: conditional}
+    sources: "OODD-B3; NATM Annex II S.3.B"
+  ODD-08:
+    path: scenery.drivable_area.drivable_area_geometry.horizontal_plane
+    label: 平面線形
+    values: {straight_lines: in, curves_r_ge_460m: in, curves_r_lt_460m: conditional}
+    note: "設計速度 100 km/h で R = 460 m（暫定 380 m）"
+    sources: "JAMA Ver4.0 §3.3.3, §3.4.3.4.1; R171-01 Annex 4 §4.2.4.1"
+  ODD-09:
+    path: scenery.drivable_area.drivable_area_geometry.transverse_plane.transverse_plane_type
+    label: 横断構成（中央分離）
+    values: {divided: in, undivided: out}
+    sources: "OODD-B3; R157-01 Annex 5 §5.3(f)"
+  ODD-11:
+    path: scenery.drivable_area.drivable_area_geometry.longitudinal_plane
+    label: 縦断勾配
+    values: {level_plane: in, up-slope: in, down-slope: in}
+    sources: "JAMA Ver4.0 §3.4.3.1"
+  ODD-12:
+    path: scenery.drivable_area.drivable_area_lane_specification.lane_dimensions
+    label: 車線幅
+    values: {lane_width_3_5m: in, lane_width_3_75m: in, narrow_lane: conditional}
+    note: "第1種第1級 3.5 m（必要に応じ 3.75 m）。下限は A社が申告【推定】"
+    sources: "道路構造令 第5条; AUTO-CP CP_65"
+  ODD-13:
+    path: scenery.drivable_area.drivable_area_lane_specification.lane_marking
+    label: 区画線
+    values: {clear: in, blurred: conditional, temporary: conditional, no_marking: out}
+    sources: "R157-01 Annex 5 §5.3(d); UL 4600 §2.2.2"
+  ODD-14:
+    path: scenery.drivable_area.drivable_area_lane_specification.lane_type
+    label: 車線種別
+    values: {traffic: in, emergency: conditional, bus: out, cycle: out, tram: out}
+    sources: "OODD-B3; R171-01（制限車線を避ける）"
+  ODD-15:
+    path: scenery.drivable_area.drivable_area_lane_specification.direction_of_travel
+    label: 通行方向
+    values: {left-hand: in, right-hand: out}
+    sources: "OODD-B3; 道路交通法 §17"
+  ODD-16:
+    path: scenery.drivable_area.drivable_area_lane_specification.speed_limit
+    label: 制限速度
+    values: {kph_50_to_100: in, kph_100_to_120_designated: in, above_120: out}
+    note: "最低 50 km/h（施行令 §27-3）、最高 100 km/h（施行令 §27）、標識区間 120 km/h（道交法 §22-1）"
+    sources: "施行令 §27, §27-3; 道交法 §22-1; R157-01 §5.2.3.1"
+  ODD-18:
+    path: scenery.drivable_area.drivable_area_edge
+    label: 道路端
+    values: {line_markers: in, solid_barriers: in, temporary_line_marker: conditional, snowbanks: out, none: out}
+    sources: "OODD-B3"
+  ODD-19:
+    path: scenery.drivable_area.drivable_area_shoulder
+    label: 路肩
+    values: {paved_or_gravel: in, grass: conditional}
+    sources: "OODD-B3; R157-01（MRM の停止先）"
+  ODD-20:
+    path: scenery.drivable_area.drivable_area_surface.drivable_area_surface_type
+    label: 舗装種別
+    values: {asphalt: in, concrete: in, gravel: out}
+    sources: "OODD-B3; JAMA Ver4.0 §3.4.3.2.1"
+  ODD-22:
+    path: scenery.drivable_area.drivable_area_surface.drivable_area_included_surface_condition
+    label: 路面状態
+    values: {dry: in, wet: in, standing_water: conditional, icy: out, snow_on_surface: out, flooded: out}
+    note: "μ 0.3 以上が要件"
+    sources: "JAMA Ver4.0 §3.4.3.2; OODD-B3"
+  ODD-23:
+    path: scenery.junctions
+    label: 交差点・JCT
+    values: {none: in, grade_separated_junction: conditional, intersection: out}
+    sources: "JAMA Ver4.0 §3.4.1.2; PEGASUS 表3"
+  ODD-25:
+    path: scenery.special_structures
+    label: 特殊構造物
+    values: {bridge: in, tunnel: in, toll_plaza: conditional, automatic_access_control_barrier: conditional, pedestrian_crossing: out, rail_crossing: out}
+    sources: "OODD-B3; NATM S.3.C, S.3.D; JAMA Ver4.0 表26"
+  ODD-26:
+    path: scenery.temporary_drivable_area_structures
+    label: 工事・仮設
+    values: {none: in, road_work: conditional, construction_site_detour: conditional}
+    sources: "OODD-B3; NATM S.3.E; R171-01 Annex 3 App.4 §2.1"
+  ODD-28:
+    path: environmental_conditions.weather.wind
+    label: 横風
+    values: {below_10mps: in, at_or_above_10mps: conditional}
+    sources: "OODD-B3; JAMA Ver4.0 §3.4.3（車両運動外乱）"
+  ODD-29:
+    path: environmental_conditions.weather.rain
+    label: 降雨
+    values: {none: in, light: in, moderate: in, heavy: conditional, violent: out, cloudburst: out}
+    sources: "OODD-B3; JAMA Ver4.0 表26"
+  ODD-30:
+    path: environmental_conditions.weather.snowfall
+    label: 降雪
+    values: {none: in, light: out, moderate: out, heavy: out}
+    sources: "OODD-B3; JAMA Ver4.0 §3.4.3.4.3"
+  ODD-32:
+    path: environmental_conditions.illumination
+    label: 照度
+    values: {day: in, low_ambient: in, night: conditional}
+    sources: "OODD-B3; R152 §5.2.1.4; JAMA Ver4.0 表28"
+  ODD-34:
+    path: dynamic_elements.traffic_agents.agent_type
+    label: 交通参加者（自動車）
+    values: {motor_vehicle: in, passenger_car: in, truck: in, bus: in, motorcycle: conditional}
+    sources: "OODD-B3; ISO 34504 §4.4.4.1"
+  ODD-35:
+    path: dynamic_elements.traffic_agents.vulnerable_road_users
+    label: VRU・動物（予見可能な事象として）
+    values: {pedestrian_near_breakdown: in, animals: in}
+    sources: "ISO 34504 §4.4.4.1; R185 Annex 7 §2.3.2"
+  ODD-37:
+    path: dynamic_elements.traffic.density
+    label: 交通量（OpenODD に明示属性なし）
+    values: {free_flow: in, lightly_congested: in, heavily_congested: in}
+    note: "lightly: 平均 > 55 km/h、heavily: 平均 15〜55 km/h"
+    sources: "R157-01 Annex 6 §2.3–2.5"
+  ODD-43:
+    path: scenery.drivable_area.two_way_section
+    label: 対面通行区間（暫定 2 車線）
+    values: {absent: in, present: out}
+    sources: "R171-01 §2.27; R157-01（physical separation が Highway の要件）【推定】"

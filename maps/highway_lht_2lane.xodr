@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<OpenDRIVE>
+  <header revMajor="1" revMinor="6" name="highway_lht_2lane" version="1" north="10" south="-10" east="3000" west="0" vendor="A-sha scenario factory"/>
+  <road name="expressway_main" length="3000" id="1" junction="-1" rule="LHT">
+    <link/>
+    <type s="0" type="motorway">
+      <speed max="120" unit="km/h"/>
+    </type>
+    <planView>
+      <geometry s="0" x="0" y="0" hdg="0" length="3000">
+        <line/>
+      </geometry>
+    </planView>
+    <elevationProfile/>
+    <lateralProfile/>
+    <lanes>
+      <laneOffset s="0" a="0" b="0" c="0" d="0"/>
+      <laneSection s="0" singleSide="false">
+        <left>
+          <lane id="4" type="shoulder" level="false">
+            <link/>
+            <width sOffset="0" a="2.5" b="0" c="0" d="0"/>
+            <roadMark sOffset="0" type="none" weight="standard" color="standard" width="0" laneChange="both"/>
+          </lane>
+          <lane id="3" type="driving" level="false">
+            <link/>
+            <width sOffset="0" a="3.5" b="0" c="0" d="0"/>
+            <roadMark sOffset="0" type="solid" weight="standard" color="standard" width="0.15" laneChange="none"/>
+          </lane>
+          <lane id="2" type="driving" level="false">
+            <link/>
+            <width sOffset="0" a="3.5" b="0" c="0" d="0"/>
+            <roadMark sOffset="0" type="broken" weight="standard" color="standard" width="0.15" laneChange="both"/>
+          </lane>
+          <lane id="1" type="border" level="false">
+            <link/>
+            <width sOffset="0" a="0.5" b="0" c="0" d="0"/>
+            <roadMark sOffset="0" type="solid" weight="standard" color="standard" width="0.15" laneChange="none"/>
+          </lane>
+        </left>
+        <center>
+          <lane id="0" type="none" level="false">
+            <link/>
+            <roadMark sOffset="0" type="none" weight="standard" color="standard" width="0" laneChange="none"/>
+          </lane>
+        </center>
+        <right>
+          <lane id="-1" type="border" level="false">
+            <link/>
+            <width sOffset="0" a="0.5" b="0" c="0" d="0"/>
+            <roadMark sOffset="0" type="solid" weight="standard" color="standard" width="0.15" laneChange="none"/>
+          </lane>
+          <lane id="-2" type="driving" level="false">
+            <link/>
+            <width sOffset="0" a="3.5" b="0" c="0" d="0"/>
+            <roadMark sOffset="0" type="broken" weight="standard" color="standard" width="0.15" laneChange="both"/>
+          </lane>
+          <lane id="-3" type="driving" level="false">
+            <link/>
+            <width sOffset="0" a="3.5" b="0" c="0" d="0"/>
+            <roadMark sOffset="0" type="solid" weight="standard" color="standard" width="0.15" laneChange="none"/>
+          </lane>
+          <lane id="-4" type="shoulder" level="false">
+            <link/>
+            <width sOffset="0" a="2.5" b="0" c="0" d="0"/>
+            <roadMark sOffset="0" type="none" weight="standard" color="standard" width="0" laneChange="both"/>
+          </lane>
+        </right>
+      </laneSection>
+    </lanes>
+  </road>
+</OpenDRIVE>

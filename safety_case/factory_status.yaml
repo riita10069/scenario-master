@@ -1,0 +1,95 @@
+# Scenario Factory の既定状態（手で保守する。安全部門の承認対象）。
+# - 各シナリオ行の既定は design_only（esmini で実装できるがファミリーがない）か out_of_scope（esmini では証拠にならない）。
+# - groups はグループ単位の既定、rows は行単位の上書き。reason は reasons のキー。
+# - implemented はここに書かない: library/**/manifest.yaml の safety_case: から src/coverage/safety_case.py が導出する。
+# - planned もここに書かない: CATALOGUE.md §6.1 のバックログ（B-01〜B-20）が対象とする design_only 行を planned にする。
+# 根拠: CATALOGUE.md §5.2（シナリオ行 → 試験手段）、§6.3（esmini で扱えないケース）、§6.5（Factory では証明できないこと）。
+version: 1
+reasons:
+  traffic_level: >-
+    esmini の交通流レベル（知覚は理想、VVM の perfect perception の水準）で実装できる。証拠にはトラック相関が別途要る
+    （§6.3 S-HW Responder / Initiator ●；VVM-D08 Def.3–5；R157-01 Annex 4 §4.2）。
+  geometry_only: >-
+    幾何（遮蔽・物体の配置）は esmini で表現できるが、検知はセンサシミュレーション（DIVP 等）とトラックが要る
+    （§6.3 ◐；JAMA4 Annex F；JARI-2026 §3.2.2）。Factory が示すのは交通流の部分だけ。
+  odd_excluded: >-
+    A社案で ODD 外（ODD-23: intersection OUT）。シナリオ実行ではなく除外の論証（EX-03；UL4600 §2.2.2）で扱う。
+  road_attribute: >-
+    地図・道路属性の切替は esmini で表現できる（§6.3 S-OD ◐）。ODD exit の判定と TD は実路（R157-01 Annex 6；
+    R185 §8.3.3.4）で別途確認する。
+  general_road: >-
+    一般道は A社の ODD 外（ODD-06 OUT、§3.10 は後の拡張）。esmini の交通流レベルで将来実装できる。
+  ml_regression: >-
+    ビルドごとの回帰・ランダムサンプリング・反復評価はシナリオ実行で示せる（§5.2 S-ML: 仮想（交通流）●；
+    R185 §8.3.2.3.3；R156 §7.1.1.9(b)）。学習型 SUT の接続が前提。
+  sensor_sim: >-
+    センサシミュレーション（JAMA4 Annex F の再現要件）、トラック、実路が要る。esmini は知覚が理想で、
+    センサの物理モデルの有無は【未確認】（§6.3 S-PD 全般 —；§7.1 #42）。
+  vehicle_dynamics: >-
+    車両運動モデル（R185 §7.2.1.14(b)）とトラックが要る。esmini の車両運動の忠実度は【未確認】
+    （§6.3 S-VM 全般 ◐；§7.1 #42、#43）。
+  odd_exclusion: >-
+    ODD から除外する極端条件（冠水、災害級の暴風雨）。シナリオ実行ではなく除外の論証（UL4600 §2.2.2；JAMA4 §3.3.3）で扱う。
+  hil_fault_injection: >-
+    HIL・故障注入とトラックが要る（§6.3 S-FL 全般 —；R157-01 Annex 4 §4.1.2；R185 §6.1.4）。
+    esmini の故障注入の機能は【未確認】（§7.1 #42）。
+  driver_hmi: >-
+    運転者・HMI のモデルが要る: トラック、ドライビングシミュレータ、Annex 3 の根拠文書
+    （§6.3 S-HM 全般 —；R171-01 Annex 4 §4.2.2, Annex 3 §4.3）。esmini に運転者モデルはない。
+  regulation_process: >-
+    解析・監査・規制手続き（FTA、侵入試験、更新試験、取扱説明の確認、R156/R155 の適合証明など）で示す。
+    シナリオ実行の対象外（§5.2 監査・解析；§6.5）。
+  ml_process: >-
+    データセット・学習プロセスの論証（ISO8800 §11, §14, §15；UL4600 §2.2.1(c)）。シナリオ実行の対象外（§6.5）。
+  ml_closed_loop: >-
+    学習型 SUT の閉ループ評価とセンサシミュレーションが要る（§6.3 S-ML-16 —；ISO8800 §12.5.5；VVM-D09）。
+    デモの SUT は ALKS_R157SM_Controller のモック。
+groups:
+  S-HW: {status: design_only, reason: traffic_level}
+  S-PD: {status: out_of_scope, reason: sensor_sim}
+  S-VM: {status: out_of_scope, reason: vehicle_dynamics}
+  S-FL: {status: out_of_scope, reason: hil_fault_injection}
+  S-HM: {status: out_of_scope, reason: driver_hmi}
+  S-OD: {status: design_only, reason: road_attribute}
+  S-GR: {status: design_only, reason: general_road}
+  S-ML: {status: out_of_scope, reason: ml_process}
+rows:
+  # S-HW: §6.3 の ◐ 行、知覚が主体の行、ODD 外の行
+  S-HW-27: {status: design_only, reason: geometry_only}        # 遮蔽を伴うカットアウト
+  S-HW-33: {status: design_only, reason: geometry_only}        # 通過可能物での誤制動
+  S-HW-35: {status: design_only, reason: geometry_only}        # 落下中・飛来中の物体
+  S-HW-53: {status: out_of_scope, reason: sensor_sim}          # トンネル（GNSS と自然光の喪失）
+  S-HW-55: {status: design_only, reason: odd_excluded}         # 交差点（interceptor）
+  # S-VM
+  S-VM-20: {status: out_of_scope, reason: odd_exclusion}       # 冠水、災害級の暴風雨
+  # S-FL: 試験手段が解析・侵入試験・更新試験・監査の行
+  S-FL-23: {status: out_of_scope, reason: regulation_process}  # 多重同時故障（FTA）
+  S-FL-24: {status: out_of_scope, reason: regulation_process}  # 潜在故障（解析）
+  S-FL-26: {status: out_of_scope, reason: regulation_process}  # サイバー攻撃（侵入試験）
+  S-FL-27: {status: out_of_scope, reason: regulation_process}  # OTA 更新の失敗（更新試験）
+  S-FL-28: {status: out_of_scope, reason: regulation_process}  # 不正改造（監査）
+  # S-HM
+  S-HM-14: {status: out_of_scope, reason: regulation_process}  # 取扱説明の確認
+  S-HM-30: {status: out_of_scope, reason: regulation_process}  # 意図的な改造・改ざん
+  # S-OD: 天候・照明・知覚・運転者が主体の行
+  S-OD-02: {status: out_of_scope, reason: driver_hmi}          # ODD 外での起動の試み
+  S-OD-03: {status: out_of_scope, reason: sensor_sim}          # 天候の急変
+  S-OD-04: {status: out_of_scope, reason: sensor_sim}          # 路面状態の変化
+  S-OD-05: {status: out_of_scope, reason: sensor_sim}          # 照明条件の変化
+  S-OD-08: {status: out_of_scope, reason: sensor_sim}          # 区画線の消失・摩耗・隠れ
+  S-OD-10: {status: out_of_scope, reason: hil_fault_injection} # 地図・GNSS・交通データが得られない
+  S-OD-11: {status: out_of_scope, reason: sensor_sim}          # センサ性能の低下
+  S-OD-14: {status: out_of_scope, reason: driver_hmi}          # 頻繁な起動と解除
+  S-OD-16: {status: out_of_scope, reason: sensor_sim}          # 短い区画線の途切れ
+  S-OD-17: {status: out_of_scope, reason: sensor_sim}          # 依存条件（凍結時の減速）
+  S-OD-18: {status: out_of_scope, reason: driver_hmi}          # ODD 出入り前後の利用者インタラクション
+  S-OD-21: {status: out_of_scope, reason: regulation_process}  # expected operating conditions と ODD の差（解析）
+  # S-ML: シナリオ実行で示せる行と閉ループが要る行
+  S-ML-05: {status: design_only, reason: ml_regression}        # 再訓練による回帰
+  S-ML-06: {status: design_only, reason: ml_regression}        # 既知の試験ケースへの最適化
+  S-ML-07: {status: design_only, reason: ml_regression}        # 非決定性
+  S-ML-12: {status: out_of_scope, reason: ml_closed_loop}      # 学習型の予測・計画の誤り
+  S-ML-13: {status: out_of_scope, reason: ml_closed_loop}      # 意味のない入力変化への頑健性
+  S-ML-14: {status: out_of_scope, reason: ml_closed_loop}      # 外部からの制御可能性
+  S-ML-16: {status: out_of_scope, reason: ml_closed_loop}      # 仮想環境での学習モデル評価の妥当性
+  S-ML-20: {status: out_of_scope, reason: ml_closed_loop}      # 学習型の制御と規則のトリガ条件

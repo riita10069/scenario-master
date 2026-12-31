@@ -1,0 +1,2270 @@
+[
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "t=3.85s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "passive min TTC=-0.72s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "割り込み後 6.9s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "t=4.65s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "passive min TTC=-0.66s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "割り込み後 7.2s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "t=5.35s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "passive min TTC=-0.85s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "割り込み後 7.3s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "t=4.40s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "passive min TTC=-1.47s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "割り込み後 7.0s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "t=5.45s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "passive min TTC=-1.75s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "割り込み後 8.0s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "t=4.55s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "passive min TTC=-0.74s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "割り込み後 7.3s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "t=3.55s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "passive min TTC=-0.43s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "割り込み後 6.6s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "t=3.70s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "passive min TTC=-0.54s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "割り込み後 7.5s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "t=4.05s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "passive min TTC=-0.85s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "割り込み後 6.9s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "t=4.40s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "passive min TTC=-0.80s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "割り込み後 7.0s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "t=5.00s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "passive min TTC=-1.27s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "割り込み後 8.2s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "t=3.90s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "passive min TTC=-0.94s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "割り込み後 7.0s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "t=3.85s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "passive min TTC=-0.42s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "割り込み後 6.9s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "t=4.20s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "passive min TTC=-0.59s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "割り込み後 7.5s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "t=5.55s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "passive min TTC=-0.81s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "割り込み後 7.5s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "t=4.40s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "passive min TTC=-0.65s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "割り込み後 6.8s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "t=4.40s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "passive min TTC=-0.50s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "割り込み後 6.7s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "t=5.00s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "passive min TTC=-0.71s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "割り込み後 7.1s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "t=3.40s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "passive min TTC=-0.62s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "割り込み後 7.0s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "t=4.40s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "passive min TTC=-0.61s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "割り込み後 6.8s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "t=3.35s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "passive min TTC=-0.57s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "割り込み後 7.2s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "t=5.50s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "passive min TTC=-1.26s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "割り込み後 7.7s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "t=3.45s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "passive min TTC=-0.60s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "割り込み後 6.6s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "t=4.50s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "passive min TTC=-0.66s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "割り込み後 7.0s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "t=4.20s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "passive min TTC=-0.61s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "割り込み後 6.8s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "t=3.25s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "passive min TTC=-0.53s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "割り込み後 7.2s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b033",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b033",
+    "detail": "t=3.70s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b033",
+    "detail": "passive min TTC=-0.56s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b033",
+    "detail": "割り込み後 6.5s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b033",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b033",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b034",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b034",
+    "detail": "t=4.60s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b034",
+    "detail": "passive min TTC=-0.48s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b034",
+    "detail": "割り込み後 8.2s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b034",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b034",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b035",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b035",
+    "detail": "t=4.95s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b035",
+    "detail": "passive min TTC=-0.56s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b035",
+    "detail": "割り込み後 6.9s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b035",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b035",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b036",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b036",
+    "detail": "t=4.45s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b036",
+    "detail": "passive min TTC=-0.54s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b036",
+    "detail": "割り込み後 6.7s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b036",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b036",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b037",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b037",
+    "detail": "t=3.30s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b037",
+    "detail": "passive min TTC=-0.68s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b037",
+    "detail": "割り込み後 7.0s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b037",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b037",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b038",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b038",
+    "detail": "t=4.15s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b038",
+    "detail": "passive min TTC=-0.50s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b038",
+    "detail": "割り込み後 6.9s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b038",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b038",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b039",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b039",
+    "detail": "t=2.90s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b039",
+    "detail": "passive min TTC=-0.51s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b039",
+    "detail": "割り込み後 6.5s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b039",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b039",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b040",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b040",
+    "detail": "t=5.35s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b040",
+    "detail": "passive min TTC=-0.42s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b040",
+    "detail": "割り込み後 7.3s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b040",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b040",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b041",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b041",
+    "detail": "t=4.40s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b041",
+    "detail": "passive min TTC=-0.70s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b041",
+    "detail": "割り込み後 6.5s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b041",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b041",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b042",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b042",
+    "detail": "t=3.25s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b042",
+    "detail": "passive min TTC=-0.63s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b042",
+    "detail": "割り込み後 6.7s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b042",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b042",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b043",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b043",
+    "detail": "t=3.80s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b043",
+    "detail": "passive min TTC=-0.64s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b043",
+    "detail": "割り込み後 7.0s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b043",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b043",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b044",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b044",
+    "detail": "t=3.80s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b044",
+    "detail": "passive min TTC=-0.56s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b044",
+    "detail": "割り込み後 6.8s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b044",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b044",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b045",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b045",
+    "detail": "t=3.95s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b045",
+    "detail": "passive min TTC=-0.64s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b045",
+    "detail": "割り込み後 7.9s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b045",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b045",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b046",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b046",
+    "detail": "t=3.40s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b046",
+    "detail": "passive min TTC=-0.65s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b046",
+    "detail": "割り込み後 6.7s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b046",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b046",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b047",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b047",
+    "detail": "t=5.30s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b047",
+    "detail": "passive min TTC=-0.78s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b047",
+    "detail": "割り込み後 8.2s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b047",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b047",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  },
+  {
+    "check": "F11:simulator_artefact",
+    "concrete_id": "cut_in_lht-b048",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 5 §3.4.8.2.1(b); R157 Annex 5 §1.1 Correctness",
+    "verdict": "pass"
+  },
+  {
+    "check": "F1:cut_in_ahead",
+    "concrete_id": "cut_in_lht-b048",
+    "detail": "t=4.65s に Ego の前方で Ego 車線へ進入",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 §3.4.2.1(a)",
+    "verdict": "pass"
+  },
+  {
+    "check": "F2:passive_conflict",
+    "concrete_id": "cut_in_lht-b048",
+    "detail": "passive min TTC=-0.45s（閾値 4s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R157 Annex 3 Fig.2 note; JAMA §6.3.1",
+    "verdict": "pass"
+  },
+  {
+    "check": "F6:observation_after_cut_in",
+    "concrete_id": "cut_in_lht-b048",
+    "detail": "割り込み後 6.9s 観測（≥ 3s）",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.2",
+    "verdict": "pass"
+  },
+  {
+    "check": "F7:road_continuity",
+    "concrete_id": "cut_in_lht-b048",
+    "detail": "道路終端なし・常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "JAMA Ver4.0 road geometry classes",
+    "verdict": "pass"
+  },
+  {
+    "check": "F9:final_lane",
+    "concrete_id": "cut_in_lht-b048",
+    "detail": "終了時 Target lane 3 / Ego lane 3, 車線中央からの横偏差 0.00 m (≤ 0.2)",
+    "level": "L3",
+    "passed": true,
+    "source": "R171 Annex 4 §4.2.5.2.6.1.1-.3",
+    "verdict": "pass"
+  }
+]

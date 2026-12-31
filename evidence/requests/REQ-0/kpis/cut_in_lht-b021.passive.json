@@ -1,0 +1,52 @@
+{
+  "aeb": false,
+  "artefact": null,
+  "collision": true,
+  "criteria": {
+    "critical_ttc": 4.0,
+    "danger_thw": 0.5,
+    "danger_ttc": 2.0,
+    "r157_decel": 6.0
+  },
+  "cut_in_time_s": 5.55,
+  "final_lane_error_m": 0.0,
+  "impact_speed_mps": 5.83,
+  "max_decel_mps2": 0.0,
+  "min_gap_m": -4.75,
+  "min_thw_s": -0.2,
+  "min_ttc_s": -0.81,
+  "recorded": [
+    {
+      "name": "min_ttc",
+      "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+      "unit": "s",
+      "value": -0.81
+    },
+    {
+      "name": "min_gap",
+      "text": "最小車間（バンパー間）",
+      "unit": "m",
+      "value": -4.75
+    },
+    {
+      "name": "min_thw",
+      "text": "最小車間時間（車間 / 自車速度）",
+      "unit": "s",
+      "value": -0.2
+    },
+    {
+      "name": "max_decel",
+      "text": "自車の最大減速度",
+      "unit": "mpsps",
+      "value": 0.0
+    },
+    {
+      "name": "collision",
+      "text": "衝突の有無（バウンディングボックスの重なり）",
+      "unit": null,
+      "value": true
+    }
+  ],
+  "road_end_reached": false,
+  "speed_jump": false
+}

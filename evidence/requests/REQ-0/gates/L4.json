@@ -1,0 +1,380 @@
+[
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b033",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b034",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b035",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b036",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b037",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b038",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b039",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b040",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b041",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b042",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b043",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b044",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b045",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b046",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b047",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-b048",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  }
+]

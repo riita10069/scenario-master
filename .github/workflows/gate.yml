@@ -9,28 +9,31 @@ jobs:
   gate:
     name: gate
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
-      # Factory code comes from the BASE branch so a PR cannot change its own judge.
-      - uses: actions/checkout@v4
+      # The judge (src/, scripts/) comes from the BASE branch so a PR cannot change its own gate;
+      # the data (library/, coverage/, evidence/) comes from the PR head.
+      - uses: actions/checkout@v5
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: base
-      - uses: actions/checkout@v4
+          persist-credentials: false
+      - uses: actions/checkout@v5
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           path: head
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+          persist-credentials: false
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Download esmini (Linux)
-        run: |
-          curl -fsSL -o /tmp/esmini.zip https://github.com/esmini/esmini/releases/download/v3.13.0/esmini-bin_Linux.zip
-          unzip -q /tmp/esmini.zip -d /tmp/esmini
-          mkdir -p .esmini && mv /tmp/esmini/esmini/bin .esmini/bin
-      - name: Verify changed requests with base factory
+      - name: Bootstrap (base scripts; esmini + pinned XSDs + requirements)
+        run: base/scripts/bootstrap.sh
+      - name: Share base tool caches with the head checkout
+        run: ln -s "$GITHUB_WORKSPACE/base/.esmini" head/.esmini && ln -s "$GITHUB_WORKSPACE/base/.cache" head/.cache
+      - name: Verify changed requests (base src against head data)
         working-directory: head
         env:
           PYTHONPATH: ${{ github.workspace }}/base
-          ESMINI_BIN: ${{ github.workspace }}/.esmini/bin
-        run: python -m factory verify --all-changed
+          BASE_REF: origin/${{ github.event.pull_request.base.ref }}
+        run: python -m src verify --all-changed --base "$BASE_REF"

@@ -1,16 +1,25 @@
-"""Start or continue a Scenario Factory agent session (OpenAI Agents API).
+"""Start or continue the Steward session for a GitHub event (runs in GitHub Actions).
 
-  python agent/launch.py start --issue N [--dry-run]
-  python agent/launch.py review --pr N [--dry-run]
-  python agent/launch.py mint-token          # local only; Actions uses create-github-app-token
+  python agent/launch.py issue  --number N [--dry-run]
+  python agent/launch.py review --pr N     [--dry-run]
+  python agent/launch.py merged --pr N [--release URL] [--dry-run]
 
-The sandbox never holds a GitHub token. The agent mirrors its outputs into
-/workspace/outputs/REQ-N/; after the turn this script downloads those artifacts into the local
-checkout, re-runs `factory verify`, and runs `factory publish` with GITHUB_TOKEN from the runner.
+One session per request: request_id = "<owner/repo>#issue-<n>". It is resolved by
+sessions.list(metadata={"request_id": ...}) across all pages; when absent, a session is created from the
+saved Steward agent (SF_STEWARD_AGENT_ID) with the vault (SF_VAULT_ID). Each event is sent as a new turn
+and streamed to the log.
 
-Env: GITHUB_TOKEN (App installation token), GITHUB_REPOSITORY (owner/repo),
-OPENAI_API_KEY (or ~/.config/openai/key locally), ESMINI_BIN.
+Runner fallback: sandbox env-var credentials are snapshotted at sandbox creation (Day-0 verified), so a
+long-lived session's GITHUB_TOKEN goes stale after rotation and `python -m src publish` exits 5 inside the
+sandbox. The turn's final JSON then reports publish exit 5; this script downloads the change set the
+publisher mirrored to /workspace/outputs/REQ-n/, re-runs `python -m src verify REQ-n` and publishes with the
+runner's fresh App token.
+
+Env: GITHUB_TOKEN (App installation token), GITHUB_REPOSITORY, OPENAI_API_KEY (or ~/.config/openai/key),
+SF_STEWARD_AGENT_ID, SF_VAULT_ID (repo variables written by agent/deploy.py).
 """
+from __future__ import annotations
+
 import argparse
 import json
 import os
@@ -19,20 +28,21 @@ import subprocess
 import sys
 import time
 import urllib.request
-import uuid
 from pathlib import Path, PurePosixPath
+from typing import Any
+
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = os.environ.get("GITHUB_REPOSITORY", "riita10069/scenario-master-demo")
-MODEL = "gpt-6.3-astra"
-SPEND_LIMIT_CENTS = 300
-ESMINI_URL = "https://github.com/esmini/esmini/releases/download/v3.13.0/esmini-bin_Linux.zip"
-OUTPUTS = "/workspace/outputs"
-SESSION_MARKER = re.compile(r"<!--\s*session:\s*(sess_[A-Za-z0-9_-]+)\s*-->")
-REQ_IN_BRANCH = re.compile(r"^factory/(REQ-\d+)$")
+sys.path.insert(0, str(ROOT))
+from src.common.exits import CREDENTIAL_STALE  # noqa: E402
 
-# Data-class rule: only the issue text leaves GitHub, after replacing SUT/product names.
-# Keys are matched case-sensitively as whole words; see README "仮名化".
+OUTPUTS = "/workspace/outputs"
+CHANGED_LIST = "changed_files.txt"
+REQ_IN_BRANCH = re.compile(r"^factory/(REQ-(\d+))$")
+
+# Data-class rule: only issue/review text leaves GitHub, after replacing SUT and product names with
+# pseudonyms. Keys match case-sensitively as whole words; see README「仮名化」.
 PSEUDONYMS = {
     "E2E": "SUT-A",
     "ProPilot": "PRODUCT-X",
@@ -46,7 +56,14 @@ def pseudonymise(text: str) -> str:
     return text
 
 
-def gh(method: str, path: str, body: dict | None = None) -> dict:
+def load_config() -> dict:
+    return yaml.safe_load((ROOT / "agent" / "agents.yaml").read_text(encoding="utf-8"))
+
+
+REPO = os.environ.get("GITHUB_REPOSITORY") or load_config()["repo"]
+
+
+def gh(method: str, path: str, body: dict | None = None) -> Any:
     req = urllib.request.Request(
         f"https://api.github.com{path}",
         method=method,
@@ -61,187 +78,212 @@ def gh(method: str, path: str, body: dict | None = None) -> dict:
         return json.loads(r.read() or b"{}")
 
 
-def openai_client():
+def openai_client() -> Any:
     from openai import OpenAI
 
     key = os.environ.get("OPENAI_API_KEY") or Path("~/.config/openai/key").expanduser().read_text().strip()
     return OpenAI(api_key=key)
 
 
-def session_payload(issue: dict) -> dict:
-    n = issue["number"]
+def request_id(issue: int) -> str:
+    return f"{REPO}#issue-{issue}"
+
+
+def create_payload(issue: int) -> dict:
     return {
-        "agent": {
-            "model": MODEL,
-            "instructions": (ROOT / "agent" / "instructions.md").read_text(encoding="utf-8"),
-            "reasoning": {"effort": "medium"},
-        },
-        "environment": {
-            "type": "openai_hosted",
-            "container_size": "medium",
-            "network": {"access": "restricted", "allowed_domains": ["github.com", "release-assets.githubusercontent.com"]},
-            "setup_commands": [
-                {"command": f"git clone https://github.com/{REPO}.git repo"},
-                {
-                    "command": f"curl -fsSL -o /tmp/esmini.zip {ESMINI_URL} && unzip -q /tmp/esmini.zip -d /tmp/esmini"
-                    " && mkdir -p .esmini && mv /tmp/esmini/esmini/bin .esmini/bin",
-                    "cwd": "/workspace/repo",
-                },
-                {"command": "python3 -m factory --help", "cwd": "/workspace/repo"},
-            ],
-        },
-        "input": (
-            f"リポジトリ: {REPO}（/workspace/repo）\nIssue #{n}: {pseudonymise(issue['title'])}\n\n"
-            f"{pseudonymise(issue.get('body') or '')}\n\n"
-            f"このリクエストを REQ-{n} として処理し、成果物を {OUTPUTS}/REQ-{n}/ に出力してください。"
-        ),
-        "metadata": {"request_id": f"REQ-{n}-{uuid.uuid4().hex[:8]}", "issue": str(n), "repo": REPO},
-        "spend_control": {"limit": SPEND_LIMIT_CENTS},
+        "agent_id": os.environ.get("SF_STEWARD_AGENT_ID", "<SF_STEWARD_AGENT_ID>"),
+        "vault_ids": [os.environ.get("SF_VAULT_ID", "<SF_VAULT_ID>")],
+        "metadata": {"request_id": request_id(issue), "issue": str(issue), "repo": REPO},
+        "spend_control": {"limit": load_config()["launch"]["spend_limit"]},
     }
 
 
-def stream_turn(stream, t0: float, on_created=None):
+def resolve_session(client: Any, issue: int) -> tuple[str, bool]:
+    """(session_id, created). The newest session tagged with this request_id wins; all pages are scanned."""
+    rid = request_id(issue)
+    found = [s for s in client.beta.agents.sessions.list(metadata={"request_id": rid})
+             if (s.metadata or {}).get("request_id") == rid]
+    if found:
+        return max(found, key=lambda s: s.created_at).id, False
+    return client.beta.agents.sessions.create(**create_payload(issue)).id, True
+
+
+def header(req_id: str, session_id: str) -> str:
+    return (f"リポジトリ: {REPO}（/workspace/repo）\n依頼 ID: {req_id}\nセッション: {session_id}\n"
+            f"publish の前に `export AGENTS_SESSION_ID={session_id}` を設定してください。\n")
+
+
+def issue_input(issue: dict, session_id: str) -> str:
+    n = issue["number"]
+    labels = ", ".join(sorted(label["name"] for label in issue.get("labels", [])))
+    return (header(f"REQ-{n}", session_id)
+            + f"\n新しいシナリオ依頼です。agent/steward.md の Phase 0 から順に進め、publish してください。\n"
+              f"Issue #{n}: {pseudonymise(issue['title'])}\nラベル: {labels}\n\n{pseudonymise(issue.get('body') or '')}\n")
+
+
+def review_input(pr: dict, req_id: str, review: dict, comments: list[dict], session_id: str) -> str:
+    lines = [f"- `{c['path']}`: {pseudonymise(c['body'])}" for c in comments]
+    return (header(req_id, session_id)
+            + f"\nPR #{pr['number']}（{req_id}、ブランチ {pr['head']['ref']}）にレビュー（changes requested）が付きました。"
+              "agent/steward.md の「レビュー指摘」に従って対応し、run と publish をやり直してください。\n\n"
+              f"レビュー本文:\n{pseudonymise(review.get('body') or '')}\n\n" + ("行コメント:\n" + "\n".join(lines) if lines else ""))
+
+
+def merged_input(pr: dict, req_id: str, release: str, session_id: str) -> str:
+    return (header(req_id, session_id)
+            + f"\nPR #{pr['number']}（{req_id}）が main にマージされました。リリース: {release or '（なし）'}\n"
+              "agent/steward.md の「マージ後のクローズ」に従い、Issue にまとめのコメントを書いて Issue を閉じ、"
+              "他の open な scenario-request Issue への影響（重複・前提の変化）を確認してください。publish は不要です。\n")
+
+
+def stream_turn(client: Any, session_id: str, text: str) -> Any:
+    t0 = time.time()
+    stream = client.beta.agents.sessions.stream(session_id, input=text)
     with stream.with_result_collection():
         for ev in stream:
             t = getattr(ev, "type", "")
-            if t == "agent.session.created":
-                print(f"session: {ev.session.id}", flush=True)
-                if on_created:
-                    on_created(ev.session.id)
             if "delta" not in t:
                 print(f"[{time.time() - t0:6.1f}s] {t}", flush=True)
         result = stream.get_final_result()
     print("=== output_text\n" + (result.output_text or ""))
-    print(json.dumps({"session_id": result.session_id, "turn_id": result.turn_id, "elapsed_s": round(time.time() - t0, 1)}))
+    print(json.dumps({"session_id": result.session_id, "turn_id": result.turn_id,
+                      "elapsed_s": round(time.time() - t0, 1)}))
     return result
+
+
+def final_json(output_text: str) -> dict:
+    """The Steward's final JSON (agent/steward.md「最終返答」): the last JSON object with a `req_id`."""
+    text, decoder = output_text or "", json.JSONDecoder()
+    for start in reversed([i for i, ch in enumerate(text) if ch == "{"]):
+        try:
+            obj, _ = decoder.raw_decode(text[start:])
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict) and "req_id" in obj:
+            return obj
+    raise SystemExit("turn output has no final JSON with req_id")
 
 
 def allowed(rel: str, req_id: str) -> bool:
     p = PurePosixPath(rel)
-    if p.is_absolute() or ".." in p.parts:
+    if p.is_absolute() or ".." in p.parts or not p.parts:
         return False
-    return rel == "coverage.json" or p.parts[0] == "families" or p.parts[:2] == ("requests", req_id)
+    return (p.parts[:3] == ("evidence", "requests", req_id) or rel == "evidence/index.jsonl"
+            or p.parts[0] in ("library", "coverage"))
 
 
-def download_outputs(client, result, req_id: str) -> None:
-    """Copy this turn's artifacts under /workspace/outputs/REQ-n/ into the checkout at the same paths."""
+def download_outputs(client: Any, result: Any, req_id: str) -> None:
+    """Copy this turn's artifacts under /workspace/outputs/REQ-n/ into the checkout at the same paths, and
+    delete the paths changed_files.txt lists without an artifact (deleted in the sandbox)."""
     prefix = f"{OUTPUTS}/{req_id}/"
     arts = client.beta.agents.sessions.artifacts
-    got = []
+    got: dict[str, str] = {}
     for art in arts.list(result.session_id):
-        if art.turn_id != result.turn_id or not art.path.startswith(prefix):
-            continue
-        rel = art.path[len(prefix):]
-        if rel == "changed_files.txt":
-            continue
+        if art.turn_id == result.turn_id and art.path.startswith(prefix):
+            got[art.path[len(prefix):]] = art.id
+    if CHANGED_LIST not in got:
+        raise SystemExit(f"no {CHANGED_LIST} under {prefix} in turn {result.turn_id}")
+    for rel in sorted(got):
+        if rel != CHANGED_LIST and not allowed(rel, req_id):
+            raise SystemExit(f"artifact outside allowed paths: {rel}")
+    with arts.with_streaming_response.content(got[CHANGED_LIST], session_id=result.session_id) as resp:
+        listed = resp.read().decode("utf-8").split()
+    for rel in listed:
         if not allowed(rel, req_id):
-            sys.exit(f"artifact outside allowed paths: {rel}")
+            raise SystemExit(f"{CHANGED_LIST} lists a path outside allowed paths: {rel}")
         dest = ROOT / rel
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        with arts.with_streaming_response.content(art.id, session_id=result.session_id) as resp:
-            resp.stream_to_file(dest)
-        got.append(rel)
-    if not got:
-        sys.exit(f"no artifacts under {prefix} in turn {result.turn_id}")
-    print("downloaded:\n  " + "\n  ".join(sorted(got)))
+        if rel in got:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with arts.with_streaming_response.content(got[rel], session_id=result.session_id) as resp:
+                resp.stream_to_file(dest)
+        else:
+            dest.unlink(missing_ok=True)
+    print("downloaded:\n  " + "\n  ".join(sorted(listed)))
 
 
-def verify_and_publish(req_id: str, session_id: str, dry_run: bool) -> int:
-    report_path = ROOT / "requests" / req_id / "report.json"
-    # classify writes status needs_human on policy violations; no status means run never completed.
-    report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.exists() else {}
-    status = report.get("status", "missing")
-    if status != "ok":
-        # Nothing verifiable to publish; hand the request back to a human on the Issue.
-        body = (f"{req_id}: ファクトリーの結果が `{status}` のため PR は作成しません。人間の判断が必要です"
-                f"（needs_human）。session `{session_id}`")
-        print(body)
-        if not dry_run:
-            gh("POST", f"/repos/{REPO}/issues/{req_id.split('-')[1]}/comments", {"body": body})
-        return 2
-    env = {**os.environ, "AGENTS_SESSION_ID": session_id}
-    for cmd in (["verify", req_id], ["publish", req_id] + (["--dry-run"] if dry_run else [])):
-        print("$ python -m factory", " ".join(cmd), flush=True)
-        rc = subprocess.run([sys.executable, "-m", "factory", *cmd], cwd=ROOT, env=env).returncode
+def runner_publish(req_id: str, session_id: str) -> int:
+    env = {**os.environ, "SF_SESSION_ID": session_id}
+    env.pop("AGENTS_SESSION_ID", None)  # the runner is not the sandbox: no /workspace/outputs mirror
+    for cmd in (["verify", req_id], ["publish", req_id]):
+        print("$ python -m src", " ".join(cmd), flush=True)
+        rc = subprocess.run([sys.executable, "-m", "src", *cmd], cwd=ROOT, env=env).returncode
         if rc:
             return rc
     return 0
 
 
-def cmd_start(args) -> int:
-    if args.dry_run:
-        issue = {"number": args.issue, "title": "<issue title>", "body": "<issue body>"}
-        payload = session_payload(issue)
-        payload["agent"]["instructions"] = f"<agent/instructions.md: {len(payload['agent']['instructions'])} chars>"
-        print(json.dumps(payload, ensure_ascii=False, indent=2))
+def after_turn(client: Any, result: Any, req_id: str) -> int:
+    final = final_json(result.output_text)
+    publish_rc = (final.get("publish") or {}).get("exit_code")
+    if publish_rc == CREDENTIAL_STALE:
+        print(f"{req_id}: sandbox token is stale (publish exit 5) -> runner fallback", flush=True)
+        download_outputs(client, result, req_id)
+        return runner_publish(req_id, result.session_id)
+    return int(publish_rc or 0)  # needs_human / not published are normal outcomes reported on GitHub
+
+
+def run_event(issue_no: int, req_id: str, make_input: Any, dry_run: bool, publishes: bool) -> int:
+    if dry_run:
+        print(json.dumps({"resolve": {"metadata": {"request_id": request_id(issue_no)}},
+                          "create_if_absent": create_payload(issue_no),
+                          "turn_input": make_input("<session_id>")}, ensure_ascii=False, indent=2))
         return 0
-    issue = gh("GET", f"/repos/{REPO}/issues/{args.issue}")
     client = openai_client()
-
-    def acknowledge(session_id: str) -> None:
-        gh("POST", f"/repos/{REPO}/issues/{args.issue}/comments",
-           {"body": f"Agent が受け付けました / session `{session_id}`"})
-
-    result = stream_turn(client.beta.agents.sessions.create(**session_payload(issue), stream=True), time.time(),
-                         acknowledge)
-    req_id = f"REQ-{args.issue}"
-    download_outputs(client, result, req_id)
-    return verify_and_publish(req_id, result.session_id, False)
+    session_id, created = resolve_session(client, issue_no)
+    print(f"session: {session_id} ({'created' if created else 'resumed'})", flush=True)
+    if created:
+        gh("POST", f"/repos/{REPO}/issues/{issue_no}/comments",
+           {"body": f"Steward が受け付けました / session `{session_id}`"})
+    result = stream_turn(client, session_id, make_input(session_id))
+    return after_turn(client, result, req_id) if publishes else 0
 
 
-def cmd_review(args) -> int:
+def pr_request(pr_no: int, dry_run: bool) -> tuple[dict, str, int]:
+    pr = ({"number": pr_no, "head": {"ref": "factory/REQ-41"}} if dry_run
+          else gh("GET", f"/repos/{REPO}/pulls/{pr_no}"))
+    m = REQ_IN_BRANCH.match(pr["head"]["ref"])
+    if not m:
+        raise SystemExit(f"PR #{pr_no}: head branch is not factory/REQ-n")
+    return pr, m.group(1), int(m.group(2))
+
+
+def cmd_issue(args: argparse.Namespace) -> int:
+    issue = ({"number": args.number, "title": "<issue title>", "body": "<issue body>",
+              "labels": [{"name": "scenario-request"}]} if args.dry_run
+             else gh("GET", f"/repos/{REPO}/issues/{args.number}"))
+    return run_event(args.number, f"REQ-{args.number}", lambda sid: issue_input(issue, sid), args.dry_run, True)
+
+
+def cmd_review(args: argparse.Namespace) -> int:
+    pr, req_id, n = pr_request(args.pr, args.dry_run)
     if args.dry_run:
-        pr = {"body": "<!-- session: sess_example -->", "head": {"ref": "factory/REQ-41"}}
-        reviews = [{"state": "CHANGES_REQUESTED", "body": "<review body>"}]
+        review, comments = {"id": 0, "body": "<review body>"}, [{"path": "<path>", "body": "<comment>"}]
     else:
-        pr = gh("GET", f"/repos/{REPO}/pulls/{args.pr}")
         reviews = gh("GET", f"/repos/{REPO}/pulls/{args.pr}/reviews?per_page=100")
-    m = SESSION_MARKER.search(pr.get("body") or "")
-    b = REQ_IN_BRANCH.match(pr["head"]["ref"])
-    if not m or not b:
-        sys.exit(f"PR #{args.pr}: session marker or factory/REQ-n branch not found")
-    session_id, req_id = m.group(1), b.group(1)
-    review = [r for r in reviews if r["state"] == "CHANGES_REQUESTED"][-1]
-    text = (
-        f"PR #{args.pr}（{req_id}）にレビュー（changes requested）が付きました。指摘に対応して "
-        f"`python -m factory run {req_id}` を再実行し、main からの変更全体を {OUTPUTS}/{req_id}/ に出力し直してください。\n\n"
-        f"{pseudonymise(review['body'] or '')}"
-    )
-    if args.dry_run:
-        print(json.dumps({"session_id": session_id, "input": text}, ensure_ascii=False, indent=2))
-        return verify_and_publish(req_id, session_id, True) if args.with_publish else 0
-    client = openai_client()
-    result = stream_turn(client.beta.agents.sessions.stream(session_id, input=text), time.time())
-    download_outputs(client, result, req_id)
-    return verify_and_publish(req_id, session_id, False)
+        review = [r for r in reviews if r["state"] == "CHANGES_REQUESTED"][-1]
+        comments = gh("GET", f"/repos/{REPO}/pulls/{args.pr}/reviews/{review['id']}/comments?per_page=100")
+    return run_event(n, req_id, lambda sid: review_input(pr, req_id, review, comments, sid), args.dry_run, True)
 
 
-def cmd_mint_token(args) -> int:
-    import jwt  # PyJWT, local use only
-
-    pem = Path("~/.config/github/agent_app.pem").expanduser().read_text()
-    now = int(time.time())
-    app_jwt = jwt.encode({"iat": now - 60, "exp": now + 540, "iss": os.environ["APP_ID"]}, pem, algorithm="RS256")
-    os.environ["GITHUB_TOKEN"] = app_jwt
-    inst = gh("GET", f"/repos/{REPO}/installation")
-    tok = gh("POST", f"/app/installations/{inst['id']}/access_tokens")
-    print(tok["token"])  # intended for `export GITHUB_TOKEN=$(...)`
-    return 0
+def cmd_merged(args: argparse.Namespace) -> int:
+    pr, req_id, n = pr_request(args.pr, args.dry_run)
+    return run_event(n, req_id, lambda sid: merged_input(pr, req_id, args.release, sid), args.dry_run, False)
 
 
 def main() -> int:
-    p = argparse.ArgumentParser()
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("start")
-    s.add_argument("--issue", type=int, required=True)
-    s.add_argument("--dry-run", action="store_true")
+    i = sub.add_parser("issue")
+    i.add_argument("--number", type=int, required=True)
     r = sub.add_parser("review")
     r.add_argument("--pr", type=int, required=True)
-    r.add_argument("--dry-run", action="store_true")
-    r.add_argument("--with-publish", action="store_true", help="with --dry-run: also run publish --dry-run")
-    sub.add_parser("mint-token")
+    m = sub.add_parser("merged")
+    m.add_argument("--pr", type=int, required=True)
+    m.add_argument("--release", default="", help="release URL created by pr-closed.yml")
+    for s in (i, r, m):
+        s.add_argument("--dry-run", action="store_true")
     args = p.parse_args()
-    return {"start": cmd_start, "review": cmd_review, "mint-token": cmd_mint_token}[args.cmd](args)
+    return {"issue": cmd_issue, "review": cmd_review, "merged": cmd_merged}[args.cmd](args)
 
 
 if __name__ == "__main__":

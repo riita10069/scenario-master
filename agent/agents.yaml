@@ -1,0 +1,114 @@
+# Saved agents, vault and automations of Scenario Factory, applied by `python agent/deploy.py apply`.
+# Field names below `agent:`, `auth:` and `automation:` are passed verbatim to the Agents API
+# (POST /v1/agents, /v1/vaults/{id}/credentials, /v1/agents/automations). Tools come from agent/tools.json.
+# Secrets never appear here: `secret_env` names the runner env var that holds the value at deploy time.
+repo: riita10069/scenario-master
+model: gpt-6.3-astra
+
+vault:
+  name: scenario-factory
+  metadata: {app: scenario-factory}
+  credentials:
+    # Sandbox env var for `python -m src publish` (Git Data API). Snapshotted when the sandbox is created
+    # (Day-0 verified), so rotation reaches only new sandboxes; publish probes it and exits 5 when stale.
+    - name: GITHUB_TOKEN
+      secret_env: GITHUB_TOKEN
+      rotate: true
+      auth:
+        type: environment_variable
+        secret_name: GITHUB_TOKEN
+        networking: {type: limited, allowed_hosts: [api.github.com]}
+    # Responses API key for L5 inside esmini_mcp (passed via transport.env_vars). Not rotated.
+    - name: SF_OPENAI_KEY
+      secret_env: SF_OPENAI_KEY
+      rotate: false
+      auth:
+        type: environment_variable
+        secret_name: SF_OPENAI_KEY
+        networking: {type: limited, allowed_hosts: [api.openai.com]}
+    # GitHub remote MCP. static_bearer credentials rotate live in running sessions (Day-0 verified).
+    - name: github-mcp
+      secret_env: GITHUB_TOKEN
+      rotate: true
+      auth:
+        type: static_bearer
+        mcp_server_url: https://api.githubcopilot.com/mcp/
+
+agents:
+  steward:
+    instructions_file: agent/steward.md
+    tools: steward
+    agent:
+      name: scenario-factory-steward
+      metadata: {app: scenario-factory, role: steward}
+      reasoning: {effort: high}
+      multi_agent: {enabled: true, max_concurrent_subagents: 3}
+      default_environment:
+        type: openai_hosted
+        container_size: large
+        network: {access: enabled}   # stdio MCP on openai_hosted requires network enabled
+        env:
+          ESMINI_BIN: /workspace/repo/.esmini/bin   # where scripts/bootstrap.sh installs esmini
+        setup_commands:
+          - command: git clone https://github.com/riita10069/scenario-master.git /workspace/repo
+            cwd: /workspace
+          - command: scripts/bootstrap.sh --venv /workspace/venv
+            cwd: /workspace/repo
+  regwatch:
+    instructions_file: agent/regwatch.md
+    tools: regwatch
+    agent:
+      name: scenario-factory-regwatch
+      metadata: {app: scenario-factory, role: regwatch}
+      reasoning: {effort: high}
+      default_environment: {type: none}   # web_search + GitHub MCP only; no sandbox, no repo access
+
+# Per-session settings used by agent/launch.py.
+launch:
+  agent: steward
+  spend_limit: 300   # spend_control.limit per session
+
+automations:
+  - name: scenario-factory-regwatch-weekly
+    agent: regwatch
+    vault: true
+    automation:
+      type: periodic
+      expression: "0 7 * * MON"
+      timezone: Asia/Tokyo
+      metadata: {app: scenario-factory, job: regwatch}
+      target:
+        type: new_session
+        environment: {type: none}
+        metadata: {app: scenario-factory, job: regwatch}
+        input:
+          - role: user
+            content:
+              - type: input_text
+                text: |-
+                  定期実行（毎週月曜 07:00 JST）です。リポジトリ riita10069/scenario-master を対象に、
+                  前回実行（7 日前）以降に公開・改正された自動運転関連の規制・基準文書を agent/regwatch.md の手順で調べ、
+                  シナリオ評価に影響するものだけを scenario-request Issue（ラベル source:regulation）として起票してください。
+                  既存 Issue と重複するものは起票せず、最後に JSON で結果を返してください。
+  - name: scenario-factory-freshness-daily
+    agent: steward
+    vault: true
+    automation:
+      type: periodic
+      expression: "0 6 * * *"
+      timezone: Asia/Tokyo
+      metadata: {app: scenario-factory, job: freshness}
+      target:
+        type: new_session
+        environment: {type: openai_hosted}   # inherits the Steward default environment
+        metadata: {app: scenario-factory, job: freshness}
+        input:
+          - role: user
+            content:
+              - type: input_text
+                text: |-
+                  定期実行（毎日 06:00 JST）の鮮度点検です。agent/steward.md の「鮮度点検」に従ってください。
+                  /workspace/repo で `python -m src coverage freshness` を実行し、stale なセルのうち承認済み論理空間の
+                  範囲内のものを、ファミリーごとに 1 件の scenario-request Issue（ラベル scenario-request, source:freshness）
+                  として起票してください。既存の open Issue と重複するものは起票しません。
+                  このセッションでは request.yaml の作成・run・publish は行いません（起票された Issue は intake が処理します）。
