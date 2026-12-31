@@ -29,11 +29,17 @@ jobs:
           python-version: "3.12"
       - name: Bootstrap (base scripts; esmini + pinned XSDs + requirements)
         run: base/scripts/bootstrap.sh
+      # Copy (not symlink) the pinned schemas: run outputs live under head/.cache and must stay repo-relative,
+      # byte-identical to what the sandbox recorded. esmini binaries are referenced only through ESMINI_BIN.
       - name: Share base tool caches with the head checkout
-        run: ln -s "$GITHUB_WORKSPACE/base/.esmini" head/.esmini && ln -s "$GITHUB_WORKSPACE/base/.cache" head/.cache
+        run: mkdir -p head/.cache && cp -r base/.cache/schemas head/.cache/schemas
+      # `python -P` drops the working directory from sys.path, so `src` is imported from PYTHONPATH (= base):
+      # the judge cannot be changed by the PR under review. The import origin is asserted before running.
       - name: Verify changed requests (base src against head data)
         working-directory: head
         env:
           PYTHONPATH: ${{ github.workspace }}/base
           BASE_REF: origin/${{ github.event.pull_request.base.ref }}
-        run: python -m src verify --all-changed --base "$BASE_REF"
+        run: |
+          python -P -c 'import src, os, sys; p = os.path.dirname(os.path.dirname(src.__file__)); sys.exit(0 if p == os.environ["PYTHONPATH"] else f"src imported from {p}")'
+          python -P -m src verify --all-changed --base "$BASE_REF"
