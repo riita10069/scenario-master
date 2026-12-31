@@ -31,6 +31,8 @@ jobs:
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: ${{ github.event.repository.name }}
+          # Stored in the vault by deploy.py; must outlive the job (expires on its own after 1 h).
+          skip-token-revoke: true
       # Saved agents, vault and automations are matched by name/metadata and updated in place, so their IDs
       # (repo variables SF_*_ID, set once by the initial `deploy.py apply --gh-variables`) stay stable.
       - name: Apply vault, saved agents and automations

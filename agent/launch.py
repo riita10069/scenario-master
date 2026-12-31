@@ -99,10 +99,12 @@ def create_payload(issue: int) -> dict:
 
 
 def resolve_session(client: Any, issue: int) -> tuple[str, bool]:
-    """(session_id, created). The newest session tagged with this request_id wins; all pages are scanned."""
+    """(session_id, created). The newest live session tagged with this request_id wins; all pages are scanned.
+    Sessions in a terminal `failed` state cannot take new turns, so they are skipped (the evidence they left
+    stays retrievable by ID)."""
     rid = request_id(issue)
     found = [s for s in client.beta.agents.sessions.list(metadata={"request_id": rid})
-             if (s.metadata or {}).get("request_id") == rid]
+             if (s.metadata or {}).get("request_id") == rid and s.status != "failed"]
     if found:
         return max(found, key=lambda s: s.created_at).id, False
     return client.beta.agents.sessions.create(**create_payload(issue)).id, True
