@@ -10,7 +10,7 @@ A社向けのシナリオ V&V ファクトリーです。正本（source of trut
 |---|---|---|
 | AI（Steward） | 依頼の構造化、影響分析、DSL・request.yaml・rationale.md の起草。**esmini を走らせて鳥瞰図・KPI・軌跡を見て、試験として意味があるか（`validity.yaml`）と SUT の合否・回帰（`verdict.yaml`）を判断**。足りなければ DSL を直す | XML・concrete・カバレッジ・証拠を書く。SUT の結果を見た後に有効性を変える |
 | AI（独立審査） | Agents API outcome の評価モデルが、会話を見ずに証拠ファイルだけで Steward の判断を審査（pass / needs_revision） | 判定ファイルを書く |
-| 機械（`python -m src`） | **ファミリーによらない汎用部だけ**: L0 構文、L1 空間（地図への配置・到達可能性・重複）、具体化、L2 XML＋XSD、esmini 実行、L3 シミュレーションの健全性、L4 ライブラリ整合、カバレッジ、証拠、PR 作成、レビュー動画 | 意味や合否の判断 |
+| 機械（`python -m src`） | **ファミリーによらない汎用部だけ**: L0 構文、L1 空間（地図への配置・到達可能性・重複）、具体化、L2 XML＋XSD、esmini 実行、L3 シミュレーションの健全性、L4 ライブラリ整合（パラメータごとの出所を含む）、カバレッジ、証拠、PR 作成、レビュー動画 | 意味や合否の判断 |
 | 人間 | 鳥瞰図と esmini の実行動画を見て PR を承認・却下、needs_human の判断 | 生成物の手編集 |
 
 GitHub の権限（CODEOWNERS、ルールセット、App の権限）が人間の承認を強制します。LLM は XML を一切書きません。
@@ -122,6 +122,9 @@ flowchart LR
   （GitHub Actions, integration 15368）、バイパスなし。安全部門（デモでは @riita10069 が @a-sha/safety の代役）が
   `profile/`、論理シナリオ、manifest、テストケース、`safety_case/`、`src/`、`agent/`、`sut/`、`.github/` を所有します。
 - **ポリシー検査**: 範囲の縮小、主 cover の変更、試行上限、gates.yaml／テストケースの変更はファクトリーが exit 2 にします。
+- **範囲の出所**: 範囲を持つ独立パラメータはすべて `manifest.yaml` の `provenance` のどれかの項目（`parameters`）に載っていること
+  （L4）。範囲を変える依頼は、承認済みの版にない出所の項目（条項、または Issue と評価ログ）を足さないと exit 3
+  （classify・run・gate の verify）。条項と範囲の値が合っているかは人と独立審査が確かめます（`profile/PROFILE.md` §14）。
 - **判断の後出し防止**: `evaluate` が `validity.yaml` の sha256 を `sut_facts.json` に記録し、`finalize` は一致しなければ拒否します。
   SUT の結果を見た後で、都合の悪い試験を「意味なし」に変えることはできません。
 - **仮名化**: Agents API に送る Issue・レビュー本文は `agent/launch.py` の `PSEUDONYMS` で SUT・製品名を置換します。
