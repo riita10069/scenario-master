@@ -1,0 +1,14 @@
+id: REQ-14
+issue: 14
+source_type: ai_engineer
+family: highway/cut_in_lht
+kind: extend_space
+summary: "高速本線の右隣からの割り込みで初期車間10〜20 mを追加し、自車80〜120 km/h、速度差10〜30 km/hでSUT-A v3.3とv3.4を比較する"
+requested_cells:
+  - {initial_gap: [10, 20], ego_speed: [80, 120], rel_speed: [10, 30]}
+logical_changes:
+  - "initial_gap の下限を20 mから10 mに拡張し、既存の車間軸に10 m境界を追加する"
+  - "車線変更開始時の車間と侵入までの時間を導出し、受動走行で侵入基準点まで前方にいるための交差制約を追加する"
+safety_case: [S-HW-03]
+regression_check: {baseline: v3.3, candidate: v3.4}
+duplicates_of: [REQ-1, REQ-3, REQ-7]

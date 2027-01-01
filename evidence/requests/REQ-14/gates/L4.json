@@ -1,0 +1,56 @@
+[
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-REQ-14-c001",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-REQ-14-c002",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-REQ-14-c003",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-REQ-14-c004",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-REQ-14-c005",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  },
+  {
+    "check": "counterfactual:no_lane_change",
+    "concrete_id": "cut_in_lht-REQ-14-c006",
+    "detail": "割り込みなしでは Ego 車線に先行車がいない → 衝突の危険は割り込みに起因",
+    "level": "L4",
+    "passed": true,
+    "source": "反実仮想（車線変更なし）で passive min TTC ≥ 4 s なら衝突の恐れは割込みが原因: F2 の危険境界（R157-01 Annex 3 Fig.2 注; JAMA Ver4.0 §6.3.1）",
+    "verdict": "pass"
+  }
+]

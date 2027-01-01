@@ -1,0 +1,29 @@
+{
+  "agree": true,
+  "concrete_id": "cut_in_lht-REQ-14-c001",
+  "detail": "original",
+  "image_sha256": "f8eeb975ddf56764702e67eba585bd03932e7059288ab0442bc5a9650b689a34",
+  "l3": {
+    "actors_on_drivable_road": true,
+    "cut_in_visible": true,
+    "overlap_at_start": false,
+    "target_ahead_of_ego_at_lane_entry": true,
+    "target_ends_in_ego_lane": true,
+    "target_starts_adjacent_lane": true
+  },
+  "low_confidence": false,
+  "mismatches": [],
+  "model": "gpt-6.3-astra",
+  "prompt_sha256": "2c6ef53b46460633d2ab8fe2db16edc05174986b9800c24d3ddc84a3c0d2df80",
+  "verdict": {
+    "actors_on_drivable_road": true,
+    "anomalies": [],
+    "confidence": 0.99,
+    "cut_in_visible": true,
+    "overall": "consistent",
+    "overlap_at_start": false,
+    "target_ahead_of_ego_at_lane_entry": true,
+    "target_ends_in_ego_lane": true,
+    "target_starts_adjacent_lane": true
+  }
+}
