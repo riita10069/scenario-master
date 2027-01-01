@@ -1,16 +1,19 @@
 # Scenario Factory（scenario-master）
 
-A社向けの決定的なシナリオ V&V ファクトリーのデモです。正本は ASAM OpenSCENARIO DSL 2.2（A社プロファイル v0）。
-AI が曖昧な依頼を構造化して DSL を起草し、100 % 決定的なコード（`python -m src`）が パース・グラウンディング・具体化・
-変換・検証を行い、AI が MCP 経由で監査・自己修正し、人間が GitHub の権限のもとで承認します。LLM は XML を書きません。
-設計の全体は [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) を参照してください。
+A社向けのシナリオ V&V ファクトリーのデモです。正本は ASAM OpenSCENARIO DSL 2.2（A社プロファイル v0）。
+AI（Steward）が曖昧な依頼を構造化して DSL を起草し、esmini を MCP 経由で実際に走らせ、鳥瞰図と KPI を見て
+**試験として意味があるか**と **SUT の合否・回帰**を自分で判断します。機械（`python -m src`）が受け持つのは、ファミリーに
+よらない汎用ゲート（L0 構文、L1 空間、L2 XML＋XSD、L3 シミュレーションの健全性、L4 ライブラリ整合）と、再現できる成果物・
+証拠だけです。AI の判断は、会話を見ない別の評価モデル（Agents API outcome）が同じ証拠ファイルで審査し、最後に人が GitHub の
+権限のもとで承認します。LLM は XML を書きません。設計の全体は [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) を参照してください。
 
 ## 何が本物で、何がモックか
 | 要素 | 状態 |
 |---|---|
-| esmini 3.13.0 によるシミュレーション（受動 ego での妥当性判定、反実仮想、俯瞰図） | 本物 |
-| L0–L6 ゲート、カバレッジ、エビデンスのハッシュチェーン、OpenSCENARIO 1.3 XSD 検証 | 本物（決定的） |
-| L5 の画像監査（Responses API、構造化出力） | 本物（`SF_OPENAI_KEY` が無ければ `skipped:no_credentials`） |
+| esmini 3.13.0 によるシミュレーション（受動の自車・基準ドライバー・SUT、鳥瞰図） | 本物 |
+| 汎用ゲート L0–L4、カバレッジ、エビデンスのハッシュチェーン、OpenSCENARIO 1.3 XSD 検証 | 本物（決定的） |
+| 意味の判定・期待クラス・SUT の合否・回帰（`validity.yaml`、`verdict.yaml`） | 本物（Steward が画像と KPI を見て書く） |
+| 独立審査（Agents API outcome、`ai-review:*` ラベル） | 本物 |
 | OpenAI Agents API（保存済みエージェント、hosted sandbox、stdio MCP、vault、automations） | 本物 |
 | GitHub（Issue フォーム、Actions、App トークン、ruleset、CODEOWNERS、Release） | 本物 |
 | SUT（`sut/v3.3.yaml`, `sut/v3.4.yaml`） | **モック**: esmini `ALKS_R157SM_Controller` の `lateralTrigDistance` 違い（0.3 / 2.0） |
@@ -25,10 +28,14 @@ scripts/bootstrap.sh --venv .venv
 source .venv/bin/activate
 export ESMINI_BIN=/path/to/esmini/bin      # macOS などローカル esmini。Linux は ./.esmini/bin が既定
 
-# ローカル実行（Issue 41 の依頼を手で処理する例）
-python -m src classify REQ-41              # in_range / out_of_range とポリシー検査
-python -m src run REQ-41                   # exit 0 ok / 1 棄却あり / 2 needs_human / 3 入力エラー / 4 L3・L5 不一致
-python -m src verify REQ-41                # コミット済み入力からの決定的再実行とハッシュ比較
+# ローカル実行（Issue 41 の依頼を手で処理する例。AI の代わりに人が validity.yaml / verdict.yaml を書く）
+python -m src classify REQ-41              # in_range / out_of_range / new_family とポリシー検査
+python -m src run REQ-41                   # 生成・L0–L3・受動の自車と基準ドライバーの実行・鳥瞰図 → facts.json
+#   evidence/requests/REQ-41/validity.yaml を書く（各具体シナリオが試験として意味があるか、期待クラス）
+python -m src evaluate REQ-41              # 意味のある具体シナリオだけ SUT で実行 → sut_facts.json
+#   evidence/requests/REQ-41/verdict.yaml を書く（SUT ごとの合否、回帰）
+python -m src finalize REQ-41              # L4・ライブラリ・カバレッジ・レポート・証拠
+python -m src verify REQ-41                # 機械の全段階を、コミット済みの AI ファイルで再実行してハッシュ比較
 python -m src publish REQ-41 --dry-run     # GitHub API 呼び出し計画だけを表示（exit 5 = credential_stale）
 python -m pytest -q
 ```
@@ -37,10 +44,12 @@ python -m pytest -q
 | コマンド | 内容 |
 |---|---|
 | `l0 <path.osc>...` | L0（プロファイル＋ANTLR）を実行して JSON を表示 |
-| `classify REQ-n [--base REF]` | in_range/out_of_range、論理差分、ポリシー検査（違反は exit 2） |
-| `run REQ-n [--base REF] [--no-l5]` | 具体化 → L1 → L2 → L3 → L4 → L5 → L6 → SUT → 回帰 → カバレッジ → エビデンス → 報告 |
-| `verify REQ-n \| --all-changed [--base REF] [--no-l5]` | 決定的再実行、ハッシュ比較、L5 記録の確認、エビデンスチェーンの検証（exit 0/1。`--no-l5` はローカル専用で L5 記録の欠落を許容。CI では使わない） |
-| `baseline <family> [--no-l5]` | `manifest.yaml` の baseline から `evidence/requests/REQ-0/request.yaml`（`kind: new_family`）を書いて run |
+| `classify REQ-n [--base REF]` | in_range/out_of_range/new_family、論理差分、ポリシー検査（違反は exit 2） |
+| `run REQ-n [--base REF]` | 具体化 → L0–L3 → 受動の自車と基準ドライバーを esmini で実行 → 鳥瞰図 → `facts.json`（exit 0 / 1 汎用ゲートで空間が壊れている / 2 ポリシー / 3 入力） |
+| `evaluate REQ-n` | `validity.yaml` の形式と件数 → 意味のある具体シナリオを SUT で実行 → `sut_facts.json`（`validity.yaml` を凍結。exit 1 は件数不足） |
+| `finalize REQ-n` | `verdict.yaml` の形式、L4、ライブラリ・カバレッジ・レポート・証拠（exit 4 は AI が人の判断を求めた） |
+| `verify REQ-n \| --all-changed [--base REF]` | 機械の全段階の再実行、ハッシュ比較、AI ファイルの改変検出、エビデンスチェーンの検証（exit 0/1） |
+| `baseline <family> [--issue N]` | `kind: new_family` の request.yaml（`REQ-N`、無ければ manifest の baseline id）を書いて run |
 | `publish REQ-n [--dry-run]` | Git Data API で PR を作成・更新（トークンが古ければ何も書かずに exit 5） |
 | `coverage snapshot \| freshness \| holes` | カバレッジのスナップショット、鮮度、穴の一覧 |
 | `safety-case report` | `coverage/safety_case.md` |
@@ -58,14 +67,17 @@ python agent/launch.py merged --pr 7 --dry-run
 
 ## 流れ
 1. Issue フォーム（`scenario-request`）→ `intake.yml` → `agent/launch.py issue`。`metadata.request_id` でセッションを
-   全ページ検索し、無ければ保存済み Steward エージェントから作成してターンを送ります。
-2. Steward（`agent/steward.md`）が影響分析、request.yaml・rationale.md・DSL を起草し、`classify` / `run` を実行。
-   exit 1 は DSL の制約・パラメータ調整だけで自己修正、exit 2/4 は needs_human で停止。最後に `python -m src publish`。
-3. PR では `gate.yml` が base の `src/` で head のデータを `verify --all-changed`（必須チェック `gate`）。`python -P` で
+   全ページ検索し、無ければ保存済み Steward エージェントから作成します。ターンの前に outcome（独立審査の基準）を設定します。
+2. Steward（`agent/steward.md`）が影響分析、request.yaml・rationale.md・DSL を起草し、`run` → 鳥瞰図と KPI を見て
+   `validity.yaml` → `evaluate` → `verdict.yaml` → `finalize` → `python -m src publish`。意味のある具体シナリオが足りなければ
+   DSL に実現可能性の制約を足して `run` からやり直します（最大 3 回）。ポリシー違反は needs_human で停止します。
+3. ターンの後、outcome の評価モデルが証拠ファイルを見て pass / needs_revision を返し、needs_revision なら Steward が直します。
+   最終的な評価を PR にコメントし、`ai-review:pass` / `ai-review:needs-revision` ラベルを付けます。
+4. PR では `gate.yml` が base の `src/` で head のデータを `verify --all-changed`（必須チェック `gate`）。`python -P` で
    head の作業ディレクトリを import 経路から外し、`src` の読み込み元が base であることをアサートしてから実行します。
-4. changes requested → `review.yml` → 同じセッションに新しいターン。
-5. マージ → `pr-closed.yml` がスナップショットを再確認し、配布物の Release を作成して、同じセッションでクローズ処理。
-6. 定期実行: RegWatch（毎週月曜 07:00 JST、規制変更を `source:regulation` Issue に）、鮮度点検（毎日 06:00 JST、
+5. changes requested → `review.yml` → 同じセッションに新しいターン（再び独立審査）。
+6. マージ → `pr-closed.yml` がスナップショットを再確認し、配布物の Release を作成して、同じセッションでクローズ処理。
+7. 定期実行: RegWatch（毎週月曜 07:00 JST、規制変更を `source:regulation` Issue に）、鮮度点検（毎日 06:00 JST、
    stale なセルを `source:freshness` Issue に）。
 
 ## 仮名化（データ区分ルール）
@@ -81,9 +93,9 @@ Agents API に送る Issue・レビュー本文は、送信前に `agent/launch.
 バージョン番号（v3.3 / v3.4）は回帰比較に必要なため残します。
 
 ## リポジトリ設定
-1. `scripts/setup_repo.sh [owner/repo]`: ラベル（`scenario-request`、`source:*`、`in-range`、`out-of-range`、
-   `needs-safety-approval`、`needs-human`）と `main` のルールセット（PR 必須、1 承認、コードオーナーレビュー、
-   古い承認の破棄、必須チェック `gate`、バイパスなし）。
+1. `scripts/setup_repo.sh [owner/repo]`: ラベル（`scenario-request`、`source:*`、`in-range`、`out-of-range`、`new-family`、
+   `needs-safety-approval`、`needs-human`、`ai-review:pass`、`ai-review:needs-revision`）と `main` のルールセット（PR 必須、
+   1 承認、コードオーナーレビュー、古い承認の破棄、必須チェック `gate`、バイパスなし）。
 2. Actions secrets: `OPENAI_API_KEY`、`APP_ID`、`APP_PRIVATE_KEY`（GitHub App: Contents・Issues・Pull requests・
    Variables が write、Workflows なし）。
 3. `deploy-agents.yml`（`agent/**` の main への push、または手動）が `agent/deploy.py apply --gh-variables` を実行し、
@@ -91,13 +103,9 @@ Agents API に送る Issue・レビュー本文は、送信前に `agent/launch.
 4. `rotate-credentials.yml` が 30 分ごとに App トークンで vault の `GITHUB_TOKEN` と `github-mcp` を更新します
    （vault に入れるトークンはジョブ終了で失効しないよう `skip-token-revoke: true`）。GitHub の定期実行は遅延・間引きされるため、
    `intake`・`review`・`pr-closed` もセッションのターンを送る直前に同じ更新（`agent/deploy.py rotate`）を行います。
-5. デモの撮り直し: `BASELINE_TAG=sf-baseline scripts/reset_demo.sh`（過去の Release は残す。消すときだけ `DELETE_RELEASES=1`）。
+5. デモの撮り直し: `scripts/reset_demo.sh`（既定 `BASELINE_TAG=sf-baseline-v2`: 空のライブラリ。過去の Release は残す。
+   消すときだけ `DELETE_RELEASES=1`）。
 
-## E2E の実行結果（2026-12-31）
-Issue #7 → PR #8（範囲外）: Steward セッション 298.8 秒、試行 1 は exit 1（F1 で 6 件中 5 件棄却）、試行 2 で幾何の制約を
-追加して exit 0、FAIL v3.3 0 → v3.4 2（cc_driver）、L5 は 2 件が L3 と一致（0.99）、`gate` は 32 秒で合格。
-安全担当の差し戻しを同じセッションが 222.8 秒で直し（試行 3）、`gate` 38 秒 → 承認 → マージ → Release `scenarios-REQ-7`。
-Issue #9 → PR #10（範囲内）: 171.9 秒・試行 1 回、`gate` 30 秒 → 承認 → マージ → Release `scenarios-REQ-9` →
-Agent が同じセッションで要約を書いて Issue を閉じた（重み付きカバレッジ 94.8% → 100.0%）。
-実機で見つかって直した 7 件の課題（トークン失効、gate の import 経路、`.cache` の symlink、libGL、failed セッション、
-費用上限での close-out 失敗、RegWatch の vault）は [docs/ARCHITECTURE.md §8](docs/ARCHITECTURE.md#8-github-上の-e2e2026-12-31) を参照してください。
+## 実行結果
+v1（2026-12-31、割り込みの判定をコードで書いた版）の記録: Issue #7 → PR #8、Issue #9 → PR #10、Issue #14 → PR #15。
+実機で見つかって直した課題は [docs/ARCHITECTURE.md §8](docs/ARCHITECTURE.md#8-github-上の-e2e) を参照してください。

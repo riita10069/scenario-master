@@ -315,6 +315,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("baseline")
     p.add_argument("family")
     p.add_argument("--issue", type=int, help="Issue that asked for the baseline (request id REQ-<issue>)")
+    p = sub.add_parser("videos")
+    p.add_argument("req")
     p = sub.add_parser("publish")
     p.add_argument("req")
     p.add_argument("--dry-run", action="store_true")
@@ -351,6 +353,11 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_verify(args.req, args.all_changed, args.base)
         if args.cmd == "baseline":
             return cmd_baseline(args.family, args.issue)
+        if args.cmd == "videos":
+            from src.publish.review_video import render
+            out = render(args.req)
+            _print(out)
+            return exits.OK if not out["failed"] else exits.GATE_REJECTED
         if args.cmd == "publish":
             from src.publish.github import publish
             return publish(args.req, args.dry_run)

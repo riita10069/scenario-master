@@ -8,6 +8,7 @@ Nothing here decides whether a run is a meaningful test; the AI reads these fact
 from __future__ import annotations
 
 import csv
+import math
 from pathlib import Path
 from typing import Any
 
@@ -64,12 +65,30 @@ def conflict(geo: Geometry, ego: list[Row], tgt: list[Row]) -> list[tuple[float,
             for e, g in zip(ego, tgt) if g["lane"] == e["lane"] and g["s"] > e["s"]]
 
 
+def footprint(row: Row, box: dict[str, float]) -> list[tuple[float, float]]:
+    """World corners of an actor's bounding box at one frame (x, y, heading h from the trajectory)."""
+    c, s = math.cos(row["h"]), math.sin(row["h"])
+    hw = box["width"] / 2
+    local = ((box["front"], hw), (box["front"], -hw), (-box["rear"], -hw), (-box["rear"], hw))
+    return [(row["x"] + lx * c - ly * s, row["y"] + lx * s + ly * c) for lx, ly in local]
+
+
+def _overlap(a: list[tuple[float, float]], b: list[tuple[float, float]]) -> bool:
+    """Separating-axis test of two convex quadrilaterals (oriented boxes): True iff they intersect."""
+    for poly in (a, b):
+        for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
+            nx, ny = y0 - y1, x1 - x0
+            pa = [nx * x + ny * y for x, y in a]
+            pb = [nx * x + ny * y for x, y in b]
+            if max(pa) < min(pb) or max(pb) < min(pa):
+                return False
+    return True
+
+
 def first_contact(geo: Geometry, ego: list[Row], tgt: list[Row]) -> tuple[Row, Row] | None:
-    """First frame whose bounding boxes overlap (longitudinal and lateral), or None."""
-    half_w = (geo["Ego"]["width"] + geo["Target"]["width"]) / 2
+    """First frame whose oriented bounding boxes intersect (heading included, as esmini's collision check), or None."""
     for e, g in zip(ego, tgt):
-        if abs(g["lat"] - e["lat"]) < half_w and g["s"] - geo["Target"]["rear"] < e["s"] + geo["Ego"]["front"] \
-                and g["s"] + geo["Target"]["front"] > e["s"] - geo["Ego"]["rear"]:
+        if _overlap(footprint(e, geo["Ego"]), footprint(g, geo["Target"])):
             return e, g
     return None
 

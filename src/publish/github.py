@@ -174,22 +174,36 @@ def summary_block(report: dict) -> str:
     return "| 項目 | 内容 |\n|---|---|\n" + "\n".join(f"| {k} | {v} |" for k, v in rows)
 
 
+def _review_block(c: dict, report: dict, req_dir: Path, raw: str, blob: str) -> str:
+    """One evaluated concrete: the AI's calls, the esmini viewer video (inline GIF, MP4 link) and the birdseye images."""
+    reg = report["regression"]
+    sut = {s: report["sut"][s][c["id"]] for s in (reg["baseline"], reg["candidate"])}
+    calls = "／".join(f"{s}: **{'合格' if r['result'] == 'pass' else '不合格'}**（{r['reason']}）" for s, r in sut.items())
+    lines = [f"#### {c['id']}（{c['cell']}、期待 `{c['class']}`）", calls]
+    gif, mp4 = req_dir / "video" / f"{c['id']}.gif", req_dir / "video" / f"{c['id']}.mp4"
+    if gif.exists():
+        lines.append(f"![{c['id']} esmini]({raw}/video/{gif.name})")
+    if mp4.exists():
+        lines.append(f"[MP4（高画質）]({blob}/video/{mp4.name})")
+    pics = " ".join(f"![{c['id']} {v}]({raw}/birdseye/{c['id']}.{v}.png)"
+                    for v in ("passive", reg["baseline"], reg["candidate"]) if (req_dir / "birdseye" / f"{c['id']}.{v}.png").exists())
+    if pics:
+        lines.append(f"<details><summary>鳥瞰図（受動の自車 / {reg['baseline']} / {reg['candidate']}）</summary>\n\n{pics}\n\n</details>")
+    return "\n\n".join(lines)
+
+
 def pr_body(req_id: str, report: dict, req_dir: Path, repo: str, commit_sha: str) -> str:
     rationale = _read(req_dir / "rationale.md").strip()
     report_md = _read(req_dir / "report.md").strip()
     raw = f"https://raw.githubusercontent.com/{repo}/{commit_sha}/{req_dir.as_posix()}"
-    reg = report["regression"]
-    shots = []
-    for c in report["concretes"]:
-        pics = " ".join(f"![{c['id']} {v}]({raw}/birdseye/{c['id']}.{v}.png)"
-                        for v in ("passive", reg["baseline"], reg["candidate"]) if (req_dir / "birdseye" / f"{c['id']}.{v}.png").exists())
-        shots.append(f"**{c['id']}**（{c['cell']}、期待 `{c['class']}`）\n\n{pics}")
+    blob = f"https://github.com/{repo}/blob/{commit_sha}/{req_dir.as_posix()}"
+    blocks = [_review_block(c, report, req_dir, raw, blob) for c in report["concretes"]]
     parts = [f"## 要約 {req_id}", summary_block(report),
              "意味のある試験かどうかと SUT の合否は、エージェントが esmini の実行結果（鳥瞰図・KPI）を見て判断しました"
              "（`validity.yaml`、`verdict.yaml`）。機械が確認したのはファミリーによらない汎用ゲート（L0–L4）と再現性です。"
              "最終判断は承認者が行います。",
-             "## 鳥瞰図（受動の自車 / 基準 SUT / 候補 SUT）",
-             f"<details><summary>{len(shots)} 件を表示</summary>\n\n" + "\n\n".join(shots) + "\n\n</details>" if shots else "（なし）",
+             "## esmini の実行動画と鳥瞰図（上から 受動の自車 / 基準 SUT / 候補 SUT）",
+             "\n\n".join(blocks) if blocks else "（SUT で評価した具体シナリオなし）",
              "## 判断根拠（rationale.md）", rationale or "（なし）",
              "## ファクトリー報告（report.md）",
              f"<details><summary>report.md を表示</summary>\n\n{report_md}\n\n</details>",

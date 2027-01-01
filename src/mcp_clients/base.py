@@ -41,3 +41,7 @@ class SimulatorClient(ABC):
     @abstractmethod
     def render_birdseye(self, trajectory_csv: str, xodr_path: str, out_png: str, title: str) -> dict[str, Any]:
         """{png, sha256}"""
+
+    @abstractmethod
+    def record_video(self, xosc_path: str, out_mp4: str) -> dict[str, Any]:
+        """{ok, mp4, frames, detail}: the simulator's own viewer, screen-captured (review material, not evidence)"""

@@ -111,3 +111,6 @@ class EsminiClient(SimulatorClient):
         return self._mcp.call("render_birdseye_png", {"trajectory_csv": str(trajectory_csv),
                                                       "xodr_path": str(xodr_path), "out_png": str(out_png),
                                                       "title": title})
+
+    def record_video(self, xosc_path: str, out_mp4: str) -> dict[str, Any]:
+        return self._mcp.call("record_video", {"xosc_path": str(xosc_path), "out_mp4": str(out_mp4)})

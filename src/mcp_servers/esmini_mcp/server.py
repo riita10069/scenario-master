@@ -72,5 +72,13 @@ def sample_trajectory(trajectory_csv: str, times_s: list[float]) -> dict[str, An
                                    times_s)}
 
 
+@server.tool()
+@_reported
+def record_video(xosc_path: str, out_mp4: str) -> dict[str, Any]:
+    """Replay a scenario in esmini's 3D viewer (top camera, info text) and save the screen capture as MP4.
+    For human review only (pixels depend on the GPU). Returns {ok, mp4, frames, detail}."""
+    return runner.record_video(xosc_path, out_mp4)
+
+
 def main() -> None:
     server.run("stdio")

@@ -22,6 +22,8 @@ from src.mcp_servers.esmini_mcp.kpis import SCENARIO_FILE, load_trajectory
 DEFAULT_TIMESTEP_S = 0.05      # old factory DT; fixed step = deterministic trajectories
 STDOUT_TAIL_LINES = 20
 ADAPTER = "xosc_esmini"
+VIDEO_WINDOW = (1280, 240)     # esmini viewer window (top camera): the carriageway plus the info text line
+XVFB_SCREEN = "1600x900x24"
 
 
 def esmini_bin() -> Path:
@@ -104,3 +106,38 @@ def run_counterfactual(ir_json_path: Path | str, out_dir: Path | str, interventi
     xosc = out / SCENARIO_FILE
     xosc.write_bytes(get_adapter(ADAPTER).emit(ir))
     return {**run_scenario(xosc, out, fixed_timestep), "xosc_path": rel(xosc), "intervention": intervention}
+
+
+def _viewer_cmd() -> list[str]:
+    """esmini's viewer needs a display: on a headless Linux (sandbox, CI) run it inside a virtual X server."""
+    if os.name == "posix" and os.uname().sysname == "Linux" and not os.environ.get("DISPLAY"):
+        return ["xvfb-run", "-a", "-s", f"-screen 0 {XVFB_SCREEN}"]
+    return []
+
+
+def record_video(xosc_path: Path | str, out_mp4: Path | str, fixed_timestep: float = DEFAULT_TIMESTEP_S) -> dict[str, Any]:
+    """Re-run a scenario in esmini's own 3D viewer (top camera, info text on) with screen capture and encode
+    the frames as H.264 MP4. This is a picture of the run for human reviewers, not evidence: the trajectory
+    comes from the same fixed-step simulation, but the pixels depend on the GPU/driver."""
+    src, mp4 = resolve_path(xosc_path), resolve_path(out_mp4)
+    mp4.parent.mkdir(parents=True, exist_ok=True)
+    w, h = VIDEO_WINDOW
+    with tempfile.TemporaryDirectory(prefix="esmini-video-") as tmp:
+        cmd = [*_viewer_cmd(), str(esmini_bin() / "esmini"), "--window", "0", "0", str(w), str(h), "--osc", str(src),
+               "--path", str(ROOT), "--fixed_timestep", repr(float(fixed_timestep)), "--capture_screen",
+               "--camera_mode", "top", "--logfile_path", str(Path(tmp) / "log.txt"), "--disable_stdout"]
+        try:
+            sim = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=300)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            return {"ok": False, "mp4": None, "frames": 0, "detail": f"esmini viewer not runnable: {e}"}
+        frames = sorted(Path(tmp).glob("screen_shot_*"))
+        if sim.returncode != 0 or not frames:
+            log = (Path(tmp) / "log.txt").read_text(errors="replace") if (Path(tmp) / "log.txt").exists() else ""
+            return {"ok": False, "mp4": None, "frames": len(frames), "detail": _tail(sim.stdout + sim.stderr + log)}
+        enc = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(round(1 / fixed_timestep)),
+                              "-i", str(Path(tmp) / f"screen_shot_%05d{frames[0].suffix}"), "-vf", "format=yuv420p",
+                              "-c:v", "libx264", "-crf", "23", "-movflags", "+faststart", str(mp4)],
+                             capture_output=True, text=True)
+        if enc.returncode != 0:
+            return {"ok": False, "mp4": None, "frames": len(frames), "detail": _tail(enc.stderr)}
+    return {"ok": True, "mp4": rel(mp4), "frames": len(frames), "detail": ""}

@@ -8,6 +8,7 @@ from src.common.paths import ROOT, rel, request_dir
 
 MANIFEST = "manifest.json"
 LLM_FILES = ("request.yaml", "rationale.md", "validity.yaml", "verdict.yaml")  # written by the AI: inputs
+REVIEW_DIRS = ("video",)  # review material for humans (GPU-rendered viewer captures), not evidence
 
 
 def factory_git_sha() -> str:
@@ -27,7 +28,7 @@ def request_outputs(request_id: str) -> list[Path]:
     """Every generated file of the request directory (not the manifest itself, not the LLM-written inputs)."""
     d = request_dir(request_id)
     return sorted(p for p in d.rglob("*") if p.is_file() and p.name != MANIFEST
-                  and p.relative_to(d).as_posix() not in LLM_FILES)
+                  and p.relative_to(d).as_posix() not in LLM_FILES and p.relative_to(d).parts[0] not in REVIEW_DIRS)
 
 
 def build(request_id: str, meta: dict, inputs: list[Path], outputs: list[Path]) -> dict:
