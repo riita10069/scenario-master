@@ -7,7 +7,7 @@ from src.common.hashing import sha256_file
 from src.common.paths import ROOT, rel, request_dir
 
 MANIFEST = "manifest.json"
-LLM_FILES = ("request.yaml", "rationale.md")
+LLM_FILES = ("request.yaml", "rationale.md", "validity.yaml", "verdict.yaml")  # written by the AI: inputs
 
 
 def factory_git_sha() -> str:

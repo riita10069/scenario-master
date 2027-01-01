@@ -21,14 +21,6 @@ vaults:
           type: environment_variable
           secret_name: GITHUB_TOKEN
           networking: {type: limited, allowed_hosts: [api.github.com]}
-      # Responses API key for L5 inside esmini_mcp (passed via transport.env_vars). Not rotated.
-      - name: SF_OPENAI_KEY
-        secret_env: SF_OPENAI_KEY
-        rotate: false
-        auth:
-          type: environment_variable
-          secret_name: SF_OPENAI_KEY
-          networking: {type: limited, allowed_hosts: [api.openai.com]}
       # GitHub remote MCP. static_bearer credentials rotate live in running sessions (Day-0 verified).
       - name: github-mcp
         secret_env: GITHUB_TOKEN
@@ -81,11 +73,18 @@ agents:
 # Per-session settings used by agent/launch.py.
 launch:
   agent: steward
-  # spend_control.limit per session, USD cents. Measured 2026-12-31: an out-of-range request with one review
-  # round (bootstrap, 3 factory runs, 2 L5 audits) used the whole 300; 800 leaves room for the close-out turn.
+  # spend_control.limit per session, USD cents (the session's subagents included; the outcome evaluator
+  # is billed separately). Measured 2026-12-31: an out-of-range request with one review round used 300 of
+  # 300; 800 leaves room for viewing every birdseye image, a revision round and the close-out turn.
   spend_limit: 800
+  # Independent review of the AI's judgement (Agents API outcomes): a separate evaluator model reads the
+  # evidence files in the workspace after each successful turn; needs_revision sends the agent back.
+  outcome:
+    model: gpt-6.3-astra
+    max_iterations: 2
   busy_wait_s: 600   # wait for a running turn before sending the next event
   busy_poll_s: 10
+  review_wait_s: 2400  # follow outcome evaluations and revision turns at most this long
 
 automations:
   - name: scenario-factory-regwatch-weekly

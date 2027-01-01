@@ -87,5 +87,5 @@ def test_attempt_cap_is_needs_human(tmp_path, monkeypatch, capsys):
     cap = cli.gate(cli.engine.load_gates(), "policy.max_attempts")
     hist = [{"attempt": i + 1, "exit_code": 1} for i in range(cap)]
     (tmp_path / "REQ-7" / "attempts.json").write_text(json.dumps(hist), encoding="utf-8")
-    assert cli.cmd_run("REQ-7", None, True) == exits.NEEDS_HUMAN
+    assert cli.cmd_run("REQ-7", None) == exits.NEEDS_HUMAN
     assert "試行上限" in capsys.readouterr().out

@@ -9,6 +9,12 @@ sessions.list(metadata={"request_id": ...}) across all pages; when absent, a ses
 saved Steward agent (SF_STEWARD_AGENT_ID) with the vault (SF_VAULT_ID). Each event is sent as a new turn
 and streamed to the log.
 
+Independent review (Agents API outcomes): before an issue/review turn an outcome is set on the session, so a
+separate evaluator model checks the agent's judgement files (validity.yaml, verdict.yaml) against the
+evidence in the workspace after the turn. On needs_revision the agent revises in follow-up turns (at most
+launch.outcome.max_iterations evaluations). The final evaluation is posted on the PR and labelled
+`ai-review:pass` / `ai-review:needs-revision`. The merge close-out turn clears the outcome first.
+
 Runner fallback: sandbox env-var credentials are snapshotted at sandbox creation (Day-0 verified), so a
 long-lived session's GITHUB_TOKEN goes stale after rotation and `python -m src publish` exits 5 inside the
 sandbox. The turn's final JSON then reports publish exit 5; this script downloads the change set the
@@ -27,8 +33,10 @@ import re
 import subprocess
 import sys
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path, PurePosixPath
+from types import SimpleNamespace
 from typing import Any
 
 import yaml
@@ -108,6 +116,108 @@ def resolve_session(client: Any, issue: int) -> tuple[str, bool]:
     if found:
         return max(found, key=lambda s: s.created_at).id, False
     return client.beta.agents.sessions.create(**create_payload(issue)).id, True
+
+
+def outcome_criteria(req_id: str) -> str:
+    d = f"/workspace/repo/evidence/requests/{req_id}"
+    return (
+        f"あなたは Scenario Factory の独立審査役です。{d}/ の証拠ファイルと /workspace/repo のファミリー定義だけを見て、"
+        "エージェントの判定を審査してください（会話は見えません）。\n"
+        "1. facts.json の健全な具体シナリオすべてについて、validity.yaml の meaningful が、鳥瞰図 birdseye/<id>.passive.png"
+        "（画像を実際に開いて見る）と kpis/<id>.passive.json の事実に合っているか。library/<family>/functional.md の外乱と"
+        "危険が実際に起きているものだけが meaningful: true か。\n"
+        "2. expectation（期待クラス）が基準ドライバーの結果 kpis/<id>.reference.json と profile/gates.yaml の coverage.classes の"
+        "basis に合っているか。\n"
+        "3. verdict.yaml の各 SUT の pass/fail が sut_facts.json、kpis/<id>.<sut>.json、birdseye/<id>.<sut>.png と期待クラスに"
+        "照らして正しいか。regression の判定が個々の判定から導けるか。\n"
+        "4. reason が見た事実（時刻、車間、衝突の有無）を具体的に書いているか。\n"
+        "validity.yaml や verdict.yaml が無い（ポリシー違反や入力エラーで止まった）場合は、facts.json / sut_facts.json から"
+        "その停止が妥当かだけを確かめ、妥当なら pass としてください。\n"
+        "問題があれば needs_revision とし、どの具体シナリオのどの判定が、どの証拠のどの値と矛盾するかを具体的に書いてください。"
+    )
+
+
+def set_outcome(client: Any, session_id: str, req_id: str) -> None:
+    cfg = load_config()["launch"]["outcome"]
+    client.beta.agents.sessions.events.create(session_id, events=[{
+        "type": "agent.session.input.set_outcome",
+        "outcome": {"model": cfg["model"], "input": outcome_criteria(req_id), "max_iterations": cfg["max_iterations"]}}])
+
+
+def clear_outcome(client: Any, session_id: str) -> None:
+    if client.beta.agents.sessions.retrieve(session_id).outcome is not None:
+        client.beta.agents.sessions.events.create(session_id, events=[{"type": "agent.session.input.clear_outcome"}])
+
+
+ROOT_TURN_DONE = {"completed", "failed", "cancelled"}
+EVAL_DONE = {"completed", "failed", "interrupted"}
+
+
+def _next_root_turn(client: Any, session_id: str, after: int, deadline: float, poll: float) -> Any | None:
+    """The first root turn created after `after` (unix s) once it has finished, or None at the deadline."""
+    while time.time() < deadline:
+        turns = [t for t in client.beta.agents.sessions.turns.list(session_id)
+                 if t.subagent_id is None and t.created_at > after]
+        done = sorted((t for t in turns if t.status in ROOT_TURN_DONE), key=lambda t: t.created_at)
+        if done:
+            return done[0]
+        time.sleep(poll)
+    return None
+
+
+def await_review(client: Any, session_id: str, turn_id: str) -> tuple[str, Any | None]:
+    """Follow the outcome evaluations from `turn_id` through any revision turns: (final turn id, final evaluation)."""
+    cfg = load_config()["launch"]
+    S = client.beta.agents.sessions
+    outcome = S.retrieve(session_id).outcome
+    if outcome is None:
+        return turn_id, None
+    deadline = time.time() + cfg["review_wait_s"]
+    turn = S.turns.retrieve(turn_id, session_id=session_id)
+    while time.time() < deadline:
+        ev = next((e for e in S.outcome_evaluations.list(outcome.id, session_id=session_id, order="asc", limit=100)
+                   if e.turn_id == turn.id), None)
+        if ev is None or ev.status not in EVAL_DONE:
+            time.sleep(cfg["busy_poll_s"])
+            continue
+        print(f"outcome evaluation {ev.iteration}: {ev.status} {ev.verdict}\n{ev.feedback or ''}", flush=True)
+        if ev.status == "completed" and ev.verdict == "needs_revision" and ev.iteration < outcome.max_iterations:
+            nxt = _next_root_turn(client, session_id, turn.created_at, deadline, cfg["busy_poll_s"])
+            if nxt is None:
+                return turn.id, ev
+            print(f"revision turn {nxt.id}: {nxt.status}", flush=True)
+            turn = nxt
+            continue
+        return turn.id, ev
+    return turn.id, None
+
+
+def turn_output(client: Any, session_id: str, turn_id: str) -> str:
+    """Text of the last assistant message of a turn (items are listed newest first)."""
+    for it in client.beta.agents.sessions.items.list(session_id):
+        d = it.model_dump()
+        if d["type"] == "message" and d.get("role") == "assistant" and d.get("turn_id") == turn_id:
+            return "".join(c.get("text", "") for c in d.get("content") or [])
+    return ""
+
+
+def report_review(req_id: str, issue_no: int, evaluation: Any | None) -> None:
+    """Post the independent evaluator's verdict on the request's PR (or its Issue when no PR exists)."""
+    verdict = evaluation.verdict if evaluation is not None and evaluation.status == "completed" else None
+    label = {"pass": "ai-review:pass", "needs_revision": "ai-review:needs-revision"}.get(verdict)
+    text = ("独立 AI 審査（Agents API outcome、会話を見ない別の評価モデルが証拠ファイルだけを見て審査）: "
+            + (f"**{verdict}**（{evaluation.iteration} 回目）\n\n{evaluation.feedback or ''}" if verdict else
+               "審査結果を取得できませんでした（人が証拠を確認してください）"))
+    owner = REPO.split("/")[0]
+    prs = gh("GET", f"/repos/{REPO}/pulls?head={owner}:factory/{req_id}&state=open")
+    target = prs[0]["number"] if prs else issue_no
+    gh("POST", f"/repos/{REPO}/issues/{target}/comments", {"body": text})
+    if label and prs:
+        stale = {"ai-review:pass", "ai-review:needs-revision"} - {label}
+        for name in stale:
+            if any(lb["name"] == name for lb in prs[0].get("labels", [])):
+                gh("DELETE", f"/repos/{REPO}/issues/{target}/labels/{urllib.parse.quote(name)}")
+        gh("POST", f"/repos/{REPO}/issues/{target}/labels", {"labels": [label]})
 
 
 def header(req_id: str, session_id: str) -> str:
@@ -215,6 +325,7 @@ def runner_publish(req_id: str, session_id: str) -> int:
 
 
 def after_turn(client: Any, result: Any, req_id: str) -> int:
+    """result: {session_id, turn_id, output_text} of the final turn (after any revision turns)."""
     final = final_json(result.output_text)
     publish_rc = (final.get("publish") or {}).get("exit_code")
     if publish_rc == CREDENTIAL_STALE:
@@ -270,8 +381,25 @@ def run_event(issue_no: int, req_id: str, make_input: Any, dry_run: bool, publis
         if status != "idle":
             print(f"session status: {status}", flush=True)
             return unavailable(issue_no, session_id, status, close_out)
+    if publishes:
+        set_outcome(client, session_id, req_id)   # a fresh outcome per event: the evaluator reviews this work
+    else:
+        clear_outcome(client, session_id)         # the close-out turn is not reviewed
     result = stream_turn(client, session_id, make_input(session_id))
-    return after_turn(client, result, req_id) if publishes else 0
+    if not publishes:
+        return 0
+    final_turn, evaluation = await_review(client, session_id, result.turn_id)
+    done = result
+    if final_turn != result.turn_id:  # the agent revised after the evaluator's feedback; use its last report
+        text = turn_output(client, session_id, final_turn)
+        try:
+            final_json(text)
+            done = SimpleNamespace(session_id=session_id, turn_id=final_turn, output_text=text)
+        except SystemExit:
+            print(f"revision turn {final_turn} has no final JSON; using turn {result.turn_id}", flush=True)
+    rc = after_turn(client, done, req_id)
+    report_review(req_id, issue_no, evaluation)
+    return rc
 
 
 def pr_request(pr_no: int, dry_run: bool) -> tuple[dict, str, int]:

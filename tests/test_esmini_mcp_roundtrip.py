@@ -18,13 +18,10 @@ pytestmark = pytest.mark.skipif(not (esmini_bin() / "esmini").exists(), reason="
 
 TESTCASE = "library/highway/cut_in_lht/tests/acc_safety.osc"
 XODR = "maps/highway_lht_2lane.xodr"
-# demo-baseline (git tag) passive run of families/cut_in_lht/concrete/cut_in_lht-b001.osc via factory.esmini
-# (old template on e6mini-lht.xodr, lane_offset 3.575 m): min_ttc_s=-0.92, min_gap_m=-4.83, first frame of the
-# Target in the Ego lane t=4.80 s, collision=True (the passive Ego is a ghost observer and drives through).
-# The new map has 3.5 m lanes (lane_change_time 3.547 s vs 3.623 s), so frame-level timing may shift by one
-# 0.05 s step; tolerances are set to that.
-BASELINE_B001 = {"min_ttc_s": -0.92, "min_gap_m": -4.83, "cut_in_time_s": 4.80, "collision": True}
-TTC_TOL_S, GAP_TOL_M, TIME_TOL_S = 0.05, 0.1, 0.1
+# Passive run of the fixture concrete (cut_in_lht-b001 of the demo baseline) on the LHT map: the Target enters
+# the Ego lane ahead of the Ego at t≈4.75 s and, with the passive Ego (constant speed, no controller), the boxes
+# touch later. Conflict measures are taken before the first contact, so TTC and gap are small but positive.
+LEAD_ENTRY_S, TIME_TOL_S = 4.75, 0.1
 
 
 @pytest.fixture(scope="module")
@@ -39,18 +36,19 @@ def _xosc(ir: ScenarioIR, d: Path) -> str:
     return str(d / "in.xosc")
 
 
-def test_passive_run_kpis_match_demo_baseline(sim: SimulatorClient, tmp_path: Path) -> None:
+def test_passive_run_kpis_and_health_facts(sim: SimulatorClient, tmp_path: Path) -> None:
     ir, _ = make_ir()
     run = sim.run_scenario(_xosc(ir, tmp_path), str(tmp_path / "run"))
     assert run["ok"] and run["esmini_version"] == "v3.13.0"
     assert run["sim_time_s"] == pytest.approx(ir.stop_time_s, abs=0.05)
     k = sim.extract_kpis(run["trajectory_csv"], TESTCASE, XODR)
-    assert k["min_ttc_s"] == pytest.approx(BASELINE_B001["min_ttc_s"], abs=TTC_TOL_S)
-    assert k["min_gap_m"] == pytest.approx(BASELINE_B001["min_gap_m"], abs=GAP_TOL_M)
-    assert k["cut_in_time_s"] == pytest.approx(BASELINE_B001["cut_in_time_s"], abs=TIME_TOL_S)
-    assert k["collision"] is BASELINE_B001["collision"]
+    assert k["collision"] is True and k["contact_time_s"] > k["lead_entry_time_s"]
+    assert k["lead_entry_time_s"] == pytest.approx(LEAD_ENTRY_S, abs=TIME_TOL_S)
+    assert 0.0 <= k["min_ttc_s"] < 0.5 and 0.0 <= k["min_gap_m"] < 1.0
+    assert k["lane_events"]["Target"][0]["to"] == k["lane_events"]["Target"][0]["from"] + 1
+    assert k["lane_events"]["Ego"] == []
     assert (k["max_decel_mps2"], k["aeb"], k["speed_jump"], k["road_end_reached"]) == (0.0, False, False, False)
-    assert k["final_lane_error_m"] == pytest.approx(0.0, abs=0.01)
+    assert (k["overlap_at_start"], k["off_road"]) == (False, None)
     assert k["criteria"]["danger_ttc"] == 2.0
     assert {r["name"]: r["value"] for r in k["recorded"]}["min_ttc"] == k["min_ttc_s"]
 
@@ -63,7 +61,7 @@ def test_counterfactual_target_stays_in_start_lane(sim: SimulatorClient, tmp_pat
     rows = load_trajectory(run["trajectory_csv"])
     assert {r["lane"] for r in rows["Target"]} == {g["lanes"]["target_start"]}
     k = sim.extract_kpis(run["trajectory_csv"], TESTCASE, XODR)
-    assert k["cut_in_time_s"] is None and k["min_ttc_s"] is None and k["collision"] is False
+    assert k["lead_entry_time_s"] is None and k["min_ttc_s"] is None and k["collision"] is False
 
 
 def test_sut_run_brakes_and_concurrent_calls_share_one_server(sim: SimulatorClient, tmp_path: Path) -> None:

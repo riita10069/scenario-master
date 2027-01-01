@@ -1,4 +1,4 @@
-# 論理シナリオ LS-HWY-CUTIN-LHT のマニフェスト（L6 で検証）。変更は @a-sha/safety の承認が必要（CODEOWNERS）。
+# 論理シナリオ LS-HWY-CUTIN-LHT のマニフェスト（L4 で検証）。変更は @a-sha/safety の承認が必要（CODEOWNERS）。
 id: LS-HWY-CUTIN-LHT
 version: 1
 family: highway/cut_in_lht

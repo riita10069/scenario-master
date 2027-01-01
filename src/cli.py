@@ -1,7 +1,8 @@
 """`python -m src <cmd>` from the repository root (contract: CLI).
 
-Exit codes (src/common/exits.py): 0 ok, 1 gate rejected / verify problems, 2 needs_human (policy),
-3 input error (not counted as an attempt), 4 L3/L5 disagreement, 5 publish credential stale.
+Stages of one request: run -> (AI writes validity.yaml) -> evaluate -> (AI writes verdict.yaml) -> finalize
+-> publish. Exit codes (src/common/exits.py): 0 ok, 1 rejected / verify problems, 2 needs_human (policy),
+3 input error (not counted as an attempt), 4 the AI escalated its verdict, 5 publish credential stale.
 """
 import argparse
 import json
@@ -16,15 +17,16 @@ from src.common import exits
 from src.common.hashing import sha256_bytes, sha256_file, sha256_json
 from src.common.paths import ROOT, concrete_dir, logical_path, manifest_path, rel, request_dir
 from src.common.yamlio import dump, gate, load
-from src.gates import engine, l5_visual, policy
+from src.gates import engine, judgement, policy
 from src.gates.policy import InputError
 from src.parser.profile import ProfileError
 
 BASE_ENV = "SF_BASE_REF"
 DEFAULT_BASE = "origin/main"
-COMPARED_GATES = ("L0", "L1", "L2", "L3", "L4", "L6")
-COMPARED_REPORT_KEYS = ("class", "exit_code", "counts", "concretes", "regression", "verdict", "policy_violations",
-                        "generated_ids")
+AI_FILES = (judgement.VALIDITY, judgement.VERDICT)
+REPLAYED_FILES = (engine.FACTS, engine.SUT_FACTS, *(f"gates/{lv}.json" for lv in engine.LEVELS))
+COMPARED_REPORT_KEYS = ("class", "exit_code", "counts", "judgements", "concretes", "sut", "regression", "verdict",
+                        "policy_violations", "generated_ids")
 
 
 def _print(obj: object) -> None:
@@ -41,12 +43,15 @@ def _history(req_id: str) -> list[dict]:
 
 
 def _base_and_protected(req: dict, ref: str) -> tuple[str | None, list[str]]:
+    """The approved logical text at `ref` and the safety-owned paths the request changed. A new family (and its
+    baseline) has no approved base yet: its whole space is what the safety approver reviews in the PR."""
+    if req["kind"] == "new_family":
+        return None, []
     text = policy.base_text(req["family"], ref)
-    protected = [] if req["kind"] == "new_family" or text is None else policy.protected_changes(req["family"], ref)
-    return text, protected
+    return text, [] if text is None else policy.protected_changes(req["family"], ref)
 
 
-# --- l0 / classify / run ------------------------------------------------------------------------------
+# --- l0 / classify / run / evaluate / finalize -----------------------------------------------------------
 def cmd_l0(paths: list[str]) -> int:
     from src.parser.l0 import run_l0
     rows = run_l0([Path(p) for p in paths])
@@ -65,36 +70,58 @@ def cmd_classify(req_id: str, base: str | None) -> int:
     bad += [f"{p} は安全チームの管理対象で、要求からは変更できません" for p in protected]
     if req["kind"] in policy.FROZEN_LOGICAL_KINDS and cls != "in_range":
         bad.append(f"kind: {req['kind']} では論理シナリオを変更できません")
-    _print({"id": req_id, "class": cls, "diff": diff, "policy_violations": bad})
+    _print({"id": req_id, "class": "new_family" if req["kind"] == "new_family" else cls, "diff": diff,
+            "policy_violations": bad})
     return exits.NEEDS_HUMAN if bad else exits.OK
 
 
-def cmd_run(req_id: str, base: str | None, no_l5: bool) -> int:
+def cmd_run(req_id: str, base: str | None) -> int:
     history = _history(req_id)
-    gates = engine.load_gates()
-    cap = gate(gates, "policy.max_attempts")
+    cap = gate(engine.load_gates(), "policy.max_attempts")
     if len(history) >= cap:
         _print({"id": req_id, "status": "needs_human", "exit_code": int(exits.NEEDS_HUMAN),
                 "reason": f"試行上限 {cap} 回に達しました。人間の判断を仰いでください。"})
         return exits.NEEDS_HUMAN
     req = policy.load_request(req_id)
     text, protected = _base_and_protected(req, _base_ref(base))
-    result = engine.execute(req_id, base_text=text, protected=protected, history=history, out=request_dir(req_id),
-                            write_library=True, l5_factory=None if no_l5 else l5_visual.openai_client)
+    for name in AI_FILES:  # a new attempt is judged afresh
+        (request_dir(req_id) / name).unlink(missing_ok=True)
+    facts = engine.run_stage(req_id, base_text=text, protected=protected, history=history, out=request_dir(req_id))
+    c = facts["concretes"]
+    _print({"id": req_id, "status": facts["status"], "exit_code": facts["exit_code"], "class": facts["class"],
+            "concretes": len(c), "healthy": sum(x["healthy"] for x in c), "policy_violations": facts["policy_violations"],
+            "gate_failures": len(facts["gate_failures"]), "facts": rel(request_dir(req_id) / engine.FACTS),
+            "next": facts["next"]})
+    return facts["exit_code"]
+
+
+def cmd_evaluate(req_id: str, base: str | None) -> int:
+    req = policy.load_request(req_id)
+    text, _ = _base_and_protected(req, _base_ref(base))
+    sf = engine.evaluate_stage(req_id, base_text=text, out=request_dir(req_id))
+    _print({"id": req_id, "status": sf["status"], "exit_code": sf["exit_code"], "evaluated": sf["evaluated"],
+            "shortfall": sf["shortfall"], "sut_facts": rel(request_dir(req_id) / engine.SUT_FACTS), "next": sf["next"]})
+    return sf["exit_code"]
+
+
+def cmd_finalize(req_id: str, base: str | None) -> int:
+    req = policy.load_request(req_id)
+    text, _ = _base_and_protected(req, _base_ref(base))
+    result = engine.finalize_stage(req_id, base_text=text, out=request_dir(req_id), write_library=True)
     engine.write_evidence(req_id, result, text)
     rep = result["report"]
     _print({"id": req_id, "status": rep["status"], "exit_code": rep["exit_code"], "class": rep["class"],
-            "counts": rep["counts"], "verdict": rep["verdict"], "policy_violations": rep["policy_violations"],
-            "l5": rep["l5"]["status"], "weighted_coverage": [rep["coverage"]["weighted_before"],
-                                                             rep["coverage"]["weighted_after"]],
-            "report": rel(request_dir(req_id) / "report.md"), "timing_s": result["timing"]})
+            "counts": rep["counts"], "verdict": rep["verdict"], "confidence": rep["ai"]["confidence"],
+            "weighted_coverage": [rep["coverage"]["weighted_before"], rep["coverage"]["weighted_after"]],
+            "report": rel(request_dir(req_id) / "report.md")})
     return rep["exit_code"]
 
 
-def cmd_baseline(family: str, no_l5: bool) -> int:
-    """Generate the family baseline as request `manifest.baseline.request_id` (kind new_family)."""
+def cmd_baseline(family: str, issue: int | None) -> int:
+    """Write the request of the family baseline (kind new_family) and run it: REQ-<issue> when an Issue asked
+    for it, else `manifest.baseline.request_id`."""
     manifest = load(manifest_path(family))
-    req_id = manifest["baseline"]["request_id"]
+    req_id = f"REQ-{issue}" if issue else manifest["baseline"]["request_id"]
     from src.coverage.engine import grid
     from src.coverage.freshness import registry
     from src.parser.profile import load_logical
@@ -102,7 +129,7 @@ def cmd_baseline(family: str, no_l5: bool) -> int:
     g = grid(sc)
     reg = registry()
     builds = [b["id"] for b in reg["builds"]]
-    req = {"id": req_id, "issue": 0, "source_type": "safety_analysis", "family": family, "kind": "new_family",
+    req = {"id": req_id, "issue": issue or 0, "source_type": "safety_analysis", "family": family, "kind": "new_family",
            "summary": f"{manifest['title']} のベースライン（各主セル目標 {g['target']} 件、意図的な穴を含む）",
            "requested_cells": [{d["name"]: [d["edges"][0], d["edges"][-1]] for d in g["dims"]}],
            "logical_changes": [], "safety_case": manifest["safety_case"],
@@ -113,45 +140,36 @@ def cmd_baseline(family: str, no_l5: bool) -> int:
     d.mkdir(parents=True)
     (d / "request.yaml").write_text("# generated by `python -m src baseline` (not LLM-written)\n" + dump(req),
                                     encoding="utf-8")
-    return cmd_run(req_id, None, no_l5)
+    return cmd_run(req_id, None)
 
 
 # --- verify ---------------------------------------------------------------------------------------------
-def _l5_problems(rep: dict, regenerated: dict | None, allow_missing: bool) -> list[str]:
-    """L5 records exist and match the audited images (and the re-executed L3 booleans when replayed)."""
-    l5, out = rep["l5"], []
-    if l5["status"] != "done":
-        if rep["class"] == "out_of_range" and not allow_missing:
-            out.append(f"L5 記録がありません（{l5['status']}）: out_of_range の要求には L5 が必須です")
-        return out
-    d = request_dir(rep["id"])
-    for cid in l5["selected"]:
-        rec_p, png = d / "l5" / f"{cid}.json", d / "birdseye" / f"{cid}.png"
-        if not rec_p.exists() or not png.exists():
-            out.append(f"L5 記録 {cid} がありません")
-            continue
-        rec = json.loads(rec_p.read_text(encoding="utf-8"))
-        if rec["image_sha256"] != sha256_file(png):
-            out.append(f"L5 {cid}: 監査した画像の sha256 が birdseye/{cid}.png と一致しません")
-        if regenerated is not None and rec["l3"] != regenerated["l5"]["booleans"].get(cid):
-            out.append(f"L5 {cid}: 記録された L3 判定が再実行と一致しません")
-        if not rec["agree"]:
-            out.append(f"L5 {cid}: L3/L5 不一致のまま")
-    return out
+def _same_tree(a: Path, b: Path, sub: str) -> list[str]:
+    old = {p.relative_to(a).as_posix(): sha256_file(p) for p in (a / sub).glob("*") if p.is_file()}
+    new = {p.relative_to(b).as_posix(): sha256_file(p) for p in (b / sub).glob("*") if p.is_file()}
+    return [f"{k} が再実行と一致しません" for k in sorted(set(old) | set(new)) if old.get(k) != new.get(k)]
 
 
-def verify_one(req_id: str, base: str | None, allow_missing_l5: bool, replay_required: bool) -> tuple[list[str], list[str]]:
-    """(problems, notes). Replays the run when its inputs are unchanged; a request whose inputs were superseded
-    by later merges (e.g. the logical file) is checked for integrity only, unless replay_required (CI)."""
-    from src.evidence import bundle, ledger
+def verify_one(req_id: str, base: str | None, replay_required: bool) -> tuple[list[str], list[str]]:
+    """(problems, notes). Replays run, evaluate and finalize with the committed AI files when the inputs are
+    unchanged; a request whose inputs were superseded by later merges is checked for integrity only, unless
+    replay_required (CI). The AI's decisions are not replayed: their files are hashed inputs."""
+    from src.evidence import ledger
+    from src.evidence import bundle
     d = request_dir(req_id)
     if not (d / "manifest.json").exists():
-        return [f"{rel(d / 'manifest.json')} がありません"]
+        return [f"{rel(d / 'manifest.json')} がありません"], []
     man = bundle.load(req_id)
     rep = json.loads((d / "report.json").read_text(encoding="utf-8"))
     problems = bundle.verify_files(man, ("outputs",))
     if rep["status"] != "ok":
         problems.append(f"report.json の状態が ok ではありません（{rep['status']}）")
+    for name in AI_FILES:
+        digest = man["inputs"].get(rel(d / name))
+        if digest is None:
+            problems.append(f"{name} が manifest の inputs にありません（AI の判定がない）")
+        elif not (d / name).exists() or sha256_file(d / name) != digest:
+            problems.append(f"{name} が manifest と一致しません（AI の判定が後から変更された）")
     rec = ledger.latest_records().get(req_id)
     if rec is None or rec["manifest_sha256"] != sha256_file(d / "manifest.json"):
         problems.append("evidence/index.jsonl に現在の manifest.json の記録がありません")
@@ -159,8 +177,7 @@ def verify_one(req_id: str, base: str | None, allow_missing_l5: bool, replay_req
     if changed:
         if replay_required:
             return problems + [f"実行後に入力が変更されています（再実行が必要）: {changed}"], []
-        return problems + _l5_problems(rep, None, allow_missing_l5), [
-            f"入力が実行後に更新されたため再実行比較を省略（完全性・台帳・L5 記録のみ検証）: {changed}"]
+        return problems, [f"入力が実行後に更新されたため再実行比較を省略（完全性・台帳のみ検証）: {changed}"]
     req = policy.load_request(req_id)
     if base:
         text, protected = _base_and_protected(req, base)
@@ -168,11 +185,14 @@ def verify_one(req_id: str, base: str | None, allow_missing_l5: bool, replay_req
         text, protected = (d / "base_logical.osc").read_text(encoding="utf-8"), []
         if req["kind"] == "new_family":
             text = None
-    history = _history(req_id)[:-1]
     tmp = Path(tempfile.mkdtemp(prefix=f"verify-{req_id}-", dir=ROOT / ".cache"))
     try:
-        result = engine.execute(req_id, base_text=text, protected=protected, history=history, out=tmp,
-                                write_library=False, l5_factory=None, approved_ids=set(rep["approved"]))
+        engine.run_stage(req_id, base_text=text, protected=protected, history=_history(req_id)[:-1], out=tmp,
+                         approved_ids=set(rep["approved"]))
+        for name in AI_FILES:
+            shutil.copyfile(d / name, tmp / name)
+        engine.evaluate_stage(req_id, base_text=text, out=tmp)
+        result = engine.finalize_stage(req_id, base_text=text, out=tmp, write_library=False)
         new = result["report"]
         for key in COMPARED_REPORT_KEYS:
             if sha256_json(new[key]) != sha256_json(rep[key]):
@@ -184,14 +204,10 @@ def verify_one(req_id: str, base: str | None, allow_missing_l5: bool, replay_req
             p = concrete_dir(rep["family"]) / f"{cid}.osc"
             if not p.exists() or p.read_text(encoding="utf-8") != result["concretes"].get(cid):
                 problems.append(f"{rel(p)}: 再生成した具体シナリオと一致しません")
-        for lv in COMPARED_GATES:
-            a, b = d / "gates" / f"{lv}.json", tmp / "gates" / f"{lv}.json"
-            if not a.exists() or sha256_file(a) != sha256_file(b):
-                problems.append(f"gates/{lv}.json が再実行と一致しません")
-        old_k = {p.name: sha256_file(p) for p in (d / "kpis").glob("*.json")}
-        new_k = {p.name: sha256_file(p) for p in (tmp / "kpis").glob("*.json")}
-        problems += [f"kpis/{k} が再実行と一致しません" for k in sorted(set(old_k) | set(new_k)) if old_k.get(k) != new_k.get(k)]
-        problems += _l5_problems(rep, new, allow_missing_l5)
+        for name in REPLAYED_FILES:
+            if not (d / name).exists() or sha256_file(d / name) != sha256_file(tmp / name):
+                problems.append(f"{name} が再実行と一致しません")
+        problems += _same_tree(d, tmp, "kpis") + _same_tree(d, tmp, "birdseye")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return problems, []
@@ -205,7 +221,7 @@ def changed_requests(ref: str) -> tuple[list[str], list[str]]:
     return reqs, concretes
 
 
-def cmd_verify(req_id: str | None, all_changed: bool, base: str | None, allow_missing_l5: bool) -> int:
+def cmd_verify(req_id: str | None, all_changed: bool, base: str | None) -> int:
     from src.evidence import ledger
     chain = ledger.verify_chain()
     if all_changed:
@@ -215,9 +231,9 @@ def cmd_verify(req_id: str | None, all_changed: bool, base: str | None, allow_mi
             return exits.GATE_REJECTED
     else:
         reqs = [req_id]
-    results = {r: verify_one(r, base, allow_missing_l5, all_changed) for r in reqs}
+    results = {r: verify_one(r, base, all_changed) for r in reqs}
     ok = not chain and not any(p for p, _ in results.values())
-    _print({"ok": ok, "chain_problems": chain, "l5_missing_allowed": allow_missing_l5,
+    _print({"ok": ok, "chain_problems": chain,
             "requests": {r: {"ok": not p, "problems": p, "notes": n} for r, (p, n) in results.items()}})
     return exits.OK if ok else exits.GATE_REJECTED
 
@@ -290,18 +306,15 @@ def build_parser() -> argparse.ArgumentParser:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("l0")
     p.add_argument("paths", nargs="+")
-    for name in ("classify", "run", "verify"):
+    for name in ("classify", "run", "evaluate", "finalize", "verify"):
         p = sub.add_parser(name)
         p.add_argument("req", nargs="?" if name == "verify" else None)
         p.add_argument("--base", help=f"git ref of the approved base (default ${BASE_ENV} or {DEFAULT_BASE})")
-        if name == "run":
-            p.add_argument("--no-l5", action="store_true", help="skip the L5 visual audit (recorded in the report)")
         if name == "verify":
             p.add_argument("--all-changed", action="store_true")
-            p.add_argument("--no-l5", action="store_true", help="local only: accept a missing L5 record")
     p = sub.add_parser("baseline")
     p.add_argument("family")
-    p.add_argument("--no-l5", action="store_true")
+    p.add_argument("--issue", type=int, help="Issue that asked for the baseline (request id REQ-<issue>)")
     p = sub.add_parser("publish")
     p.add_argument("req")
     p.add_argument("--dry-run", action="store_true")
@@ -329,11 +342,15 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "classify":
             return cmd_classify(args.req, args.base)
         if args.cmd == "run":
-            return cmd_run(args.req, args.base, args.no_l5)
+            return cmd_run(args.req, args.base)
+        if args.cmd == "evaluate":
+            return cmd_evaluate(args.req, args.base)
+        if args.cmd == "finalize":
+            return cmd_finalize(args.req, args.base)
         if args.cmd == "verify":
-            return cmd_verify(args.req, args.all_changed, args.base, args.no_l5)
+            return cmd_verify(args.req, args.all_changed, args.base)
         if args.cmd == "baseline":
-            return cmd_baseline(args.family, args.no_l5)
+            return cmd_baseline(args.family, args.issue)
         if args.cmd == "publish":
             from src.publish.github import publish
             return publish(args.req, args.dry_run)

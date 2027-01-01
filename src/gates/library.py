@@ -1,9 +1,9 @@
-"""L6: library consistency of a family after the run.
+"""L4 (family-independent): library consistency of a family after the run.
 
 - manifest.yaml: required fields, referenced files exist, provenance entries complete, tags/ODD values exist in
   taxonomy/, safety_case ids exist in safety_case/cases.yaml, gates_profile exists in gates.yaml profiles;
 - duplicates: equal quantised parameter key (src.grounding.l1.quantised) anywhere in the library -> fail;
-- near-duplicates: normalised L∞ distance < l6.near_duplicate_eps between a new concrete and any other -> warning;
+- near-duplicates: normalised L∞ distance < l4.near_duplicate_eps between a new concrete and any other -> warning;
 - coverage diff vs base: a cell that met its target before may not drop below it, unless the logical space
   changed and the request is out_of_range (then a warning; the safety approver sees it in the PR).
 """
@@ -24,7 +24,7 @@ SRC_COVERAGE = "ISO 34505 (coverage); no-narrowing policy (profile/PROFILE.md)"
 
 def _row(check: str, cid: str | None, passed: bool, detail: str, source: str, warning: bool = False) -> dict:
     verdict = "pass" if passed and not warning else ("warning" if passed else "fail")
-    return {"level": "L6", "check": check, "concrete_id": cid, "passed": passed, "verdict": verdict,
+    return {"level": "L4", "check": check, "concrete_id": cid, "passed": passed, "verdict": verdict,
             "detail": detail, "source": source}
 
 
@@ -69,14 +69,14 @@ def manifest_rows(family: str, manifest: dict, gates: dict, case_ids: set[str]) 
 
 def duplicate_rows(sc: dict, concretes: list[dict], new_ids: set[str], keys: dict[str, tuple], gates: dict) -> list[dict]:
     """concretes: the whole library after the run [{id, values}]; keys: id -> quantised key."""
-    eps = gate(gates, "l6.near_duplicate_eps")
+    eps = gate(gates, "l4.near_duplicate_eps")
     spans = {n: sc["parameters"][n]["max_si"] - sc["parameters"][n]["min_si"] for n in independent(sc)}
     rows, seen = [], {}
     for c in sorted(concretes, key=lambda c: c["id"]):
         k = keys[c["id"]]
         if k in seen:
             rows.append(_row("duplicate", c["id"], False, f"量子化パラメータが {seen[k]} と同一",
-                             gates["l6"]["near_duplicate_eps"]["source"]))
+                             gates["l4"]["near_duplicate_eps"]["source"]))
         seen.setdefault(k, c["id"])
     for a, b in combinations(sorted(concretes, key=lambda c: c["id"]), 2):
         if not ({a["id"], b["id"]} & new_ids) or keys[a["id"]] == keys[b["id"]]:
@@ -86,7 +86,7 @@ def duplicate_rows(sc: dict, concretes: list[dict], new_ids: set[str], keys: dic
             new = a["id"] if a["id"] in new_ids else b["id"]
             other = b["id"] if new == a["id"] else a["id"]
             rows.append(_row("near_duplicate", new, True, f"{other} と正規化 L∞ 距離 {dist:.4f}（< {eps:g}）",
-                             gates["l6"]["near_duplicate_eps"]["source"], warning=True))
+                             gates["l4"]["near_duplicate_eps"]["source"], warning=True))
     if not rows:
         rows.append(_row("duplicate", None, True, f"ライブラリ {len(concretes)} 件に重複なし", SRC_COVERAGE))
     return rows

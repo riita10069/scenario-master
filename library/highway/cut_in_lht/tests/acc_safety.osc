@@ -11,7 +11,7 @@ extend cut_in_lht:
     # danger zone: time headway < 0.5 s (A-sha assumption; cf. JAMA Ver4.0 §6.3.3 C&C driver follows at THW 2.0 s)
     danger_thw: time with:
         keep(it == 0.5s)
-    # criticality boundary of the family: passive TTC at completion <= 4 s (R157-01 Annex 3 Fig.2 note; gate F2)
+    # criticality boundary of the family: passive TTC at completion <= 4 s (R157-01 Annex 3 Fig.2 note)
     critical_ttc: time with:
         keep(it == 4s)
     # R157 §5.2.5.2(c) braking assumption of the preventable boundary: 6 m/s^2

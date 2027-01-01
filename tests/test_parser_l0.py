@@ -41,11 +41,10 @@ def _leaves(node, prefix=""):
 def test_gates_yaml_every_entry_has_source():
     gates = load(ROOT / "profile" / "gates.yaml")
     leaves = [(k, v) for k, v in _leaves({k: v for k, v in gates.items() if k not in ("version", "profiles")})]
-    assert len(leaves) > 40
+    assert len(leaves) > 15
     for key, entry in leaves:
         assert set(entry) == {"value", "unit", "source", "owner"}, key
         assert entry["source"].strip() and entry["owner"] == "@a-sha/safety", key
-    assert gate(gates, "l4.min_ttc_without_cut_in_s") == 4.0
+    assert set(gate(gates, "coverage.classes")) == {"preventable_r157", "cc_driver", "unpreventable"}
     assert gate(gates, "policy.max_attempts") == 3
     assert gate(gates, "freshness.max_age_days") == 7
-    assert gate(gates, "l5.detail") == "original"
