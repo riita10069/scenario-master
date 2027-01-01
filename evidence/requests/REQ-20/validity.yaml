@@ -1,0 +1,187 @@
+concretes:
+  cut_in_lht-b001:
+    meaningful: false
+    reason: "右隣からの進入時（3.1 s）に車間 -4.22 m で既に並走。3.2 s に側面接触し、車線3へ移る 3.7 s には車間 -9.41 m で相手車が後方。前方への割り込みが成立しない。"
+    looked_at: [birdseye/cut_in_lht-b001.passive.png, kpis/cut_in_lht-b001.passive.json, kpis/cut_in_lht-b001.reference.json]
+  cut_in_lht-b002:
+    meaningful: true
+    reason: "右隣の低速車が 3.40 s に前方 9.30 m で進入。車線2から3へ移る 3.85 s に車間 6.28 m。受動自車が追い付き 4.80 s に衝突（最小TTC 0.04 s）。"
+    looked_at: [birdseye/cut_in_lht-b002.passive.png, kpis/cut_in_lht-b002.passive.json, kpis/cut_in_lht-b002.reference.json]
+    expectation: cc_driver
+    expectation_reason: "PM1 は最小車間 8.87 m で回避。R157 §5.2.5.2 (b) 可視 0.70 s ＜ 0.72 s のため §5.2.7 に基づき回避を求める。"
+  cut_in_lht-b003:
+    meaningful: true
+    reason: "相手車が右隣から横移動し、4.55 s に後端の自車側の角が自車の進路内で前端より0.28 m前方にある。定速自車が追い付き4.60 s に接触。車線ID切替は4.65 s で同一車線TTCは未定義だが、前方の相手車後端との衝突が成立する。"
+    looked_at: [birdseye/cut_in_lht-b003.passive.png, kpis/cut_in_lht-b003.passive.json, kpis/cut_in_lht-b003.reference.json]
+    expectation: cc_driver
+    expectation_reason: "PM1 は最小車間 2.85 m で回避。R157 §5.2.5.2 (c) 侵入時TTC 0.447 s ≤ 0.975 s のため §5.2.7 に基づき回避を求める。"
+  cut_in_lht-b004:
+    meaningful: true
+    reason: "相手車が右隣から横移動し、5.25 s に後端の自車側の角が自車の進路内で前端より0.24 m前方にある。定速自車が追い付き5.30 s に接触。車線ID切替は5.35 s で同一車線TTCは未定義だが、斜めに入った相手車後端との衝突が成立する。"
+    looked_at: [birdseye/cut_in_lht-b004.passive.png, kpis/cut_in_lht-b004.passive.json, kpis/cut_in_lht-b004.reference.json]
+    expectation: cc_driver
+    expectation_reason: "PM1 は最小車間 3.80 m で回避。R157 §5.2.5.2 (c) 侵入時TTC 0.506 s ≤ 0.813 s のため §5.2.7 に基づき回避を求める。"
+  cut_in_lht-b005:
+    meaningful: true
+    reason: "右隣の低速車が 3.90 s に前方 15.48 m で進入。車線2から3へ移る 4.40 s に車間 13.79 m。受動自車が追い付き 8.55 s に衝突（最小TTC 0.03 s）。"
+    looked_at: [birdseye/cut_in_lht-b005.passive.png, kpis/cut_in_lht-b005.passive.json, kpis/cut_in_lht-b005.reference.json]
+    expectation: preventable_r157
+    expectation_reason: "PM1 は最小車間 17.30 m で回避。R157 §5.2.5.2 (a) 速度差 12kph の定速車、(b) 可視 0.75 s ≥ 0.72 s、(c) 侵入時TTC 4.644 s ＞ 0.628 s が成立し、衝突回避を求める。"
+  cut_in_lht-b006:
+    meaningful: true
+    reason: "右隣の低速車が 4.70 s に前方 16.43 m で進入。車線2から3へ移る 5.45 s に車間 14.33 m。受動自車が追い付き 10.65 s に衝突（最小TTC 0.00 s）。"
+    looked_at: [birdseye/cut_in_lht-b006.passive.png, kpis/cut_in_lht-b006.passive.json, kpis/cut_in_lht-b006.reference.json]
+    expectation: preventable_r157
+    expectation_reason: "PM1 は最小車間 21.36 m で回避。R157 §5.2.5.2 (a) 速度差 10kph の定速車、(b) 可視 1.05 s ≥ 0.72 s、(c) 侵入時TTC 5.915 s ＞ 0.581 s が成立し、衝突回避を求める。"
+  cut_in_lht-b007:
+    meaningful: true
+    reason: "右隣の低速車が 3.10 s に前方 7.13 m で進入。車線2から3へ移る 3.45 s に車間 4.19 m。受動自車が追い付き 3.95 s に衝突（最小TTC 0.05 s）。"
+    looked_at: [birdseye/cut_in_lht-b007.passive.png, kpis/cut_in_lht-b007.passive.json, kpis/cut_in_lht-b007.reference.json]
+    expectation: cc_driver
+    expectation_reason: "PM1 は最小車間 4.01 m で回避。R157 §5.2.5.2 (b) 可視 0.55 s ＜ 0.72 s のため §5.2.7 に基づき回避を求める。"
+  cut_in_lht-b008:
+    meaningful: true
+    reason: "右隣の低速車が 3.20 s に前方 9.98 m で進入。車線2から3へ移る 3.60 s に車間 6.96 m。受動自車が追い付き 4.55 s に衝突（最小TTC 0.02 s）。"
+    looked_at: [birdseye/cut_in_lht-b008.passive.png, kpis/cut_in_lht-b008.passive.json, kpis/cut_in_lht-b008.reference.json]
+    expectation: cc_driver
+    expectation_reason: "PM1 は最小車間 7.95 m で回避。R157 §5.2.5.2 (b) 可視 0.60 s ＜ 0.72 s のため §5.2.7 に基づき回避を求める。"
+  cut_in_lht-b009:
+    meaningful: true
+    reason: "右隣の低速車が 3.50 s に前方 11.10 m で進入。車線2から3へ移る 4.25 s に車間 6.50 m。受動自車が追い付き 5.35 s に衝突（最小TTC 0.01 s）。"
+    looked_at: [birdseye/cut_in_lht-b009.passive.png, kpis/cut_in_lht-b009.passive.json, kpis/cut_in_lht-b009.reference.json]
+    expectation: preventable_r157
+    expectation_reason: "PM1 は最小車間 13.53 m で回避。R157 §5.2.5.2 (a) 速度差 22kph の定速車、(b) 可視 1.05 s ≥ 0.72 s、(c) 侵入時TTC 1.816 s ＞ 0.859 s が成立し、衝突回避を求める。"
+  cut_in_lht-b010:
+    meaningful: false
+    reason: "右隣からの進入時（4.15 s）に車間 -3.8 m で既に並走。4.3 s に側面接触し、車線3へ移る 4.65 s には車間 -7.7 m で相手車が後方。前方への割り込みが成立しない。"
+    looked_at: [birdseye/cut_in_lht-b010.passive.png, kpis/cut_in_lht-b010.passive.json, kpis/cut_in_lht-b010.reference.json]
+  cut_in_lht-b011:
+    meaningful: false
+    reason: "3.35 s に縦車間 −1.90 m で側面接触。相手車の後端は自車の進路に届いておらず、車線2から3への切替は接触後の3.55 s。受動走行の先行車進入時刻・最小車間・最小TTCはすべて未定義。前方割り込み後に追い付く状況が成立しないため除外する。"
+    looked_at: [birdseye/cut_in_lht-b011.passive.png, kpis/cut_in_lht-b011.passive.json, kpis/cut_in_lht-b011.reference.json]
+  cut_in_lht-b012:
+    meaningful: true
+    reason: "右隣の低速車が 3.10 s に前方 9.92 m で進入。車線2から3へ移る 3.70 s に車間 4.57 m。受動自車が追い付き 4.25 s に衝突（最小TTC 0.01 s）。"
+    looked_at: [birdseye/cut_in_lht-b012.passive.png, kpis/cut_in_lht-b012.passive.json, kpis/cut_in_lht-b012.reference.json]
+    expectation: preventable_r157
+    expectation_reason: "PM1 は最小車間 8.68 m で回避。R157 §5.2.5.2 (a) 速度差 32kph の定速車、(b) 可視 0.90 s ≥ 0.72 s、(c) 侵入時TTC 1.116 s ＞ 1.091 s が成立し、衝突回避を求める。"
+  cut_in_lht-b013:
+    meaningful: true
+    reason: "右隣の低速車が 3.65 s に前方 22.67 m で進入。車線2から3へ移る 4.05 s に車間 20.32 m。受動自車が追い付き 7.55 s に衝突（最小TTC 0.02 s）。"
+    looked_at: [birdseye/cut_in_lht-b013.passive.png, kpis/cut_in_lht-b013.passive.json, kpis/cut_in_lht-b013.reference.json]
+    expectation: cc_driver
+    expectation_reason: "PM1 は最小車間 22.61 m で回避。R157 §5.2.5.2 (b) 可視 0.65 s ＜ 0.72 s のため §5.2.7 に基づき回避を求める。"
+  cut_in_lht-b014:
+    meaningful: true
+    reason: "右隣の低速車が 3.95 s に前方 20.34 m で進入。車線2から3へ移る 4.40 s に車間 17.56 m。受動自車が追い付き 7.30 s に衝突（最小TTC 0.02 s）。"
+    looked_at: [birdseye/cut_in_lht-b014.passive.png, kpis/cut_in_lht-b014.passive.json, kpis/cut_in_lht-b014.reference.json]
+    expectation: cc_driver
+    expectation_reason: "PM1 は最小車間 20.37 m で回避。R157 §5.2.5.2 (b) 可視 0.70 s ＜ 0.72 s のため §5.2.7 に基づき回避を求める。"
+  cut_in_lht-b015:
+    meaningful: true
+    reason: "右隣の低速車が 3.75 s に前方 11.18 m で進入。車線2から3へ移る 4.15 s に車間 7.71 m。受動自車が追い付き 5.05 s に衝突（最小TTC 0.04 s）。"
+    looked_at: [birdseye/cut_in_lht-b015.passive.png, kpis/cut_in_lht-b015.passive.json, kpis/cut_in_lht-b015.reference.json]
+    expectation: cc_driver
+    expectation_reason: "PM1 は最小車間 8.08 m で回避。R157 §5.2.5.2 (b) 可視 0.65 s ＜ 0.72 s のため §5.2.7 に基づき回避を求める。"
+  cut_in_lht-b016:
+    meaningful: true
+    reason: "右隣の低速車が 4.25 s に前方 30.46 m で進入。車線2から3へ移る 5.00 s に車間 27.53 m。受動自車が追い付き 12.10 s に衝突（最小TTC 0.02 s）。"
+    looked_at: [birdseye/cut_in_lht-b016.passive.png, kpis/cut_in_lht-b016.passive.json, kpis/cut_in_lht-b016.reference.json]
+    expectation: preventable_r157
+    expectation_reason: "PM1 は最小車間 34.63 m で回避。R157 §5.2.5.2 (a) 速度差 14kph の定速車、(b) 可視 1.10 s ≥ 0.72 s、(c) 侵入時TTC 7.833 s ＞ 0.674 s が成立し、衝突回避を求める。"
+  cut_in_lht-b017:
+    meaningful: true
+    reason: "右隣の低速車が 3.45 s に前方 32.76 m で進入。車線2から3へ移る 3.90 s に車間 30.37 m。受動自車が追い付き 9.65 s に衝突（最小TTC 0.05 s）。"
+    looked_at: [birdseye/cut_in_lht-b017.passive.png, kpis/cut_in_lht-b017.passive.json, kpis/cut_in_lht-b017.reference.json]
+    expectation: cc_driver
+    expectation_reason: "PM1 は最小車間 33.35 m で回避。R157 §5.2.5.2 (b) 可視 0.70 s ＜ 0.72 s のため §5.2.7 に基づき回避を求める。"
+  cut_in_lht-b018:
+    meaningful: true
+    reason: "右隣の低速車が 3.65 s に前方 9.98 m で進入。車線2から3へ移る 4.10 s に車間 5.58 m。受動自車が追い付き 4.70 s に衝突（最小TTC 0.02 s）。"
+    looked_at: [birdseye/cut_in_lht-b018.passive.png, kpis/cut_in_lht-b018.passive.json, kpis/cut_in_lht-b018.reference.json]
+    expectation: cc_driver
+    expectation_reason: "PM1 は最小車間 5.61 m で回避。R157 §5.2.5.2 (b) 可視 0.70 s ＜ 0.72 s のため §5.2.7 に基づき回避を求める。"
+  cut_in_lht-b019:
+    meaningful: true
+    reason: "右隣の低速車が 2.80 s に前方 18.64 m で進入。車線2から3へ移る 3.20 s に車間 15.28 m。受動自車が追い付き 5.05 s に衝突（最小TTC 0.03 s）。"
+    looked_at: [birdseye/cut_in_lht-b019.passive.png, kpis/cut_in_lht-b019.passive.json, kpis/cut_in_lht-b019.reference.json]
+    expectation: cc_driver
+    expectation_reason: "PM1 は最小車間 15.51 m で回避。R157 §5.2.5.2 (b) 可視 0.60 s ＜ 0.72 s のため §5.2.7 に基づき回避を求める。"
+  cut_in_lht-b020:
+    meaningful: true
+    reason: "右隣の低速車が 3.45 s に前方 20.63 m で進入。車線2から3へ移る 3.85 s に車間 16.16 m。受動自車が追い付き 5.30 s に衝突（最小TTC 0.05 s）。"
+    looked_at: [birdseye/cut_in_lht-b020.passive.png, kpis/cut_in_lht-b020.passive.json, kpis/cut_in_lht-b020.reference.json]
+    expectation: cc_driver
+    expectation_reason: "PM1 は最小車間 12.05 m で回避。R157 §5.2.5.2 (b) 可視 0.55 s ＜ 0.72 s のため §5.2.7 に基づき回避を求める。"
+  cut_in_lht-b021:
+    meaningful: true
+    reason: "右隣の低速車が 3.40 s に前方 35.63 m で進入。車線2から3へ移る 3.85 s に車間 30.72 m。受動自車が追い付き 6.70 s に衝突（最小TTC 0.03 s）。"
+    looked_at: [birdseye/cut_in_lht-b021.passive.png, kpis/cut_in_lht-b021.passive.json, kpis/cut_in_lht-b021.reference.json]
+    expectation: cc_driver
+    expectation_reason: "PM1 は最小車間 29.10 m で回避。R157 §5.2.5.2 (b) 可視 0.70 s ＜ 0.72 s のため §5.2.7 に基づき回避を求める。"
+  cut_in_lht-b022:
+    meaningful: true
+    reason: "右隣の低速車が 3.60 s に前方 30.97 m で進入。車線2から3へ移る 4.20 s に車間 25.95 m。受動自車が追い付き 7.35 s に衝突（最小TTC 0.01 s）。"
+    looked_at: [birdseye/cut_in_lht-b022.passive.png, kpis/cut_in_lht-b022.passive.json, kpis/cut_in_lht-b022.reference.json]
+    expectation: preventable_r157
+    expectation_reason: "PM1 は最小車間 30.35 m で回避。R157 §5.2.5.2 (a) 速度差 30kph の定速車、(b) 可視 0.90 s ≥ 0.72 s、(c) 侵入時TTC 3.716 s ＞ 1.044 s が成立し、衝突回避を求める。"
+  cut_in_lht-b023:
+    meaningful: true
+    reason: "右隣の低速車が 4.00 s に前方 41.47 m で進入。車線2から3へ移る 4.40 s に車間 38.44 m。受動自車が追い付き 9.55 s に衝突（最小TTC 0.02 s）。"
+    looked_at: [birdseye/cut_in_lht-b023.passive.png, kpis/cut_in_lht-b023.passive.json, kpis/cut_in_lht-b023.reference.json]
+    expectation: cc_driver
+    expectation_reason: "PM1 は最小車間 38.14 m で回避。R157 §5.2.5.2 (b) 可視 0.65 s ＜ 0.72 s のため §5.2.7 に基づき回避を求める。"
+  cut_in_lht-b024:
+    meaningful: true
+    reason: "右隣の低速車が 4.00 s に前方 28.79 m で進入。車線2から3へ移る 4.40 s に車間 25.09 m。受動自車が追い付き 7.15 s に衝突（最小TTC 0.03 s）。"
+    looked_at: [birdseye/cut_in_lht-b024.passive.png, kpis/cut_in_lht-b024.passive.json, kpis/cut_in_lht-b024.reference.json]
+    expectation: cc_driver
+    expectation_reason: "PM1 は最小車間 24.37 m で回避。R157 §5.2.5.2 (b) 可視 0.60 s ＜ 0.72 s のため §5.2.7 に基づき回避を求める。"
+  cut_in_lht-b025:
+    meaningful: true
+    reason: "右隣の低速車が 4.50 s に前方 32.97 m で進入。車線2から3へ移る 5.00 s に車間 29.62 m。受動自車が追い付き 9.45 s に衝突（最小TTC 0.04 s）。"
+    looked_at: [birdseye/cut_in_lht-b025.passive.png, kpis/cut_in_lht-b025.passive.json, kpis/cut_in_lht-b025.reference.json]
+    expectation: preventable_r157
+    expectation_reason: "PM1 は最小車間 32.88 m で回避。R157 §5.2.5.2 (a) 速度差 24kph の定速車、(b) 可視 0.75 s ≥ 0.72 s、(c) 侵入時TTC 4.946 s ＞ 0.906 s が成立し、衝突回避を求める。"
+  cut_in_lht-b026:
+    meaningful: true
+    reason: "右隣の低速車が 4.00 s に前方 29.25 m で進入。車線2から3へ移る 4.40 s に車間 26.00 m。受動自車が追い付き 7.65 s に衝突（最小TTC 0.02 s）。"
+    looked_at: [birdseye/cut_in_lht-b026.passive.png, kpis/cut_in_lht-b026.passive.json, kpis/cut_in_lht-b026.reference.json]
+    expectation: cc_driver
+    expectation_reason: "PM1 は最小車間 26.90 m で回避。R157 §5.2.5.2 (b) 可視 0.65 s ＜ 0.72 s のため §5.2.7 に基づき回避を求める。"
+  cut_in_lht-b027:
+    meaningful: true
+    reason: "右隣の低速車が 2.85 s に前方 45.73 m で進入。車線2から3へ移る 3.35 s に車間 41.54 m。受動自車が追い付き 8.35 s に衝突（最小TTC 0.03 s）。"
+    looked_at: [birdseye/cut_in_lht-b027.passive.png, kpis/cut_in_lht-b027.passive.json, kpis/cut_in_lht-b027.reference.json]
+    expectation: preventable_r157
+    expectation_reason: "PM1 は最小車間 42.00 m で回避。R157 §5.2.5.2 (a) 速度差 30kph の定速車、(b) 可視 0.80 s ≥ 0.72 s、(c) 侵入時TTC 5.488 s ＞ 1.044 s が成立し、衝突回避を求める。"
+  cut_in_lht-b028:
+    meaningful: true
+    reason: "右隣の低速車が 4.05 s に前方 43.60 m で進入。車線2から3へ移る 4.50 s に車間 40.21 m。受動自車が追い付き 9.90 s に衝突（最小TTC 0.01 s）。"
+    looked_at: [birdseye/cut_in_lht-b028.passive.png, kpis/cut_in_lht-b028.passive.json, kpis/cut_in_lht-b028.reference.json]
+    expectation: cc_driver
+    expectation_reason: "PM1 は最小車間 42.35 m で回避。R157 §5.2.5.2 (b) 可視 0.70 s ＜ 0.72 s のため §5.2.7 に基づき回避を求める。"
+  cut_in_lht-b029:
+    meaningful: true
+    reason: "右隣の低速車が 3.50 s に前方 32.05 m で進入。車線2から3へ移る 3.90 s に車間 27.69 m。受動自車が追い付き 6.45 s に衝突（最小TTC 0.05 s）。"
+    looked_at: [birdseye/cut_in_lht-b029.passive.png, kpis/cut_in_lht-b029.passive.json, kpis/cut_in_lht-b029.reference.json]
+    expectation: cc_driver
+    expectation_reason: "PM1 は最小車間 24.06 m で回避。R157 §5.2.5.2 (b) 可視 0.55 s ＜ 0.72 s のため §5.2.7 に基づき回避を求める。"
+  cut_in_lht-b030:
+    meaningful: true
+    reason: "右隣の低速車が 5.00 s に前方 42.54 m で進入。車線2から3へ移る 5.60 s に車間 38.69 m。受動自車が追い付き 11.70 s に衝突（最小TTC 0.00 s）。"
+    looked_at: [birdseye/cut_in_lht-b030.passive.png, kpis/cut_in_lht-b030.passive.json, kpis/cut_in_lht-b030.reference.json]
+    expectation: preventable_r157
+    expectation_reason: "PM1 は最小車間 43.65 m で回避。R157 §5.2.5.2 (a) 速度差 23kph の定速車、(b) 可視 0.90 s ≥ 0.72 s、(c) 侵入時TTC 6.658 s ＞ 0.882 s が成立し、衝突回避を求める。"
+  cut_in_lht-b031:
+    meaningful: true
+    reason: "右隣の低速車が 3.30 s に前方 48.15 m で進入。車線2から3へ移る 3.85 s に車間 43.24 m。受動自車が追い付き 8.75 s に衝突（最小TTC 0.01 s）。"
+    looked_at: [birdseye/cut_in_lht-b031.passive.png, kpis/cut_in_lht-b031.passive.json, kpis/cut_in_lht-b031.reference.json]
+    expectation: preventable_r157
+    expectation_reason: "PM1 は最小車間 45.43 m で回避。R157 §5.2.5.2 (a) 速度差 32kph の定速車、(b) 可視 0.80 s ≥ 0.72 s、(c) 侵入時TTC 5.417 s ＞ 1.091 s が成立し、衝突回避を求める。"
+  cut_in_lht-b032:
+    meaningful: true
+    reason: "右隣の低速車が 3.60 s に前方 40.48 m で進入。車線2から3へ移る 4.20 s に車間 35.97 m。受動自車が追い付き 9.00 s に衝突（最小TTC 0.04 s）。"
+    looked_at: [birdseye/cut_in_lht-b032.passive.png, kpis/cut_in_lht-b032.passive.json, kpis/cut_in_lht-b032.reference.json]
+    expectation: preventable_r157
+    expectation_reason: "PM1 は最小車間 41.12 m で回避。R157 §5.2.5.2 (a) 速度差 27kph の定速車、(b) 可視 0.95 s ≥ 0.72 s、(c) 侵入時TTC 5.397 s ＞ 0.975 s が成立し、衝突回避を求める。"

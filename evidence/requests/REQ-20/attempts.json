@@ -1,0 +1,26 @@
+[
+  {
+    "attempt": 1,
+    "exit_code": 0,
+    "logical_sha256": "8be2ea3eb739bb3b0220da96adbe040144eb82eb1f7b06e8fa942f8d8c3805d1",
+    "requested_cells_sha256": "3dcb9dc7f5fa77f22c7894997c54fde49d8552ab98b65266f22944c8c4a1fdaf",
+    "stage": "finalize",
+    "status": "ok"
+  },
+  {
+    "attempt": 2,
+    "exit_code": 0,
+    "logical_sha256": "8be2ea3eb739bb3b0220da96adbe040144eb82eb1f7b06e8fa942f8d8c3805d1",
+    "requested_cells_sha256": "3dcb9dc7f5fa77f22c7894997c54fde49d8552ab98b65266f22944c8c4a1fdaf",
+    "stage": "finalize",
+    "status": "ok"
+  },
+  {
+    "attempt": 3,
+    "exit_code": 0,
+    "logical_sha256": "8be2ea3eb739bb3b0220da96adbe040144eb82eb1f7b06e8fa942f8d8c3805d1",
+    "requested_cells_sha256": "3dcb9dc7f5fa77f22c7894997c54fde49d8552ab98b65266f22944c8c4a1fdaf",
+    "stage": "finalize",
+    "status": "ok"
+  }
+]

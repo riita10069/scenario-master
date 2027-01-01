@@ -1,0 +1,65 @@
+{
+  "aeb": false,
+  "artefact": null,
+  "collision": true,
+  "contact_time_s": 10.65,
+  "criteria": {
+    "critical_ttc": 4.0,
+    "danger_thw": 0.5,
+    "danger_ttc": 2.0,
+    "r157_decel": 6.0
+  },
+  "duration_s": 13.45,
+  "impact_speed_mps": 2.78,
+  "lane_events": {
+    "Ego": [],
+    "Target": [
+      {
+        "from": 2,
+        "t": 5.45,
+        "to": 3
+      }
+    ]
+  },
+  "lead_entry_time_s": 5.45,
+  "max_decel_mps2": 0.0,
+  "min_gap_m": 0.0,
+  "min_thw_s": 0.0,
+  "min_ttc_s": 0.0,
+  "off_road": null,
+  "overlap_at_start": false,
+  "recorded": [
+    {
+      "name": "min_ttc",
+      "text": "最小 TTC（自車線内の先行車、接近時のみ）",
+      "unit": "s",
+      "value": 0.0
+    },
+    {
+      "name": "min_gap",
+      "text": "最小車間（バンパー間）",
+      "unit": "m",
+      "value": 0.0
+    },
+    {
+      "name": "min_thw",
+      "text": "最小車間時間（車間 / 自車速度）",
+      "unit": "s",
+      "value": 0.0
+    },
+    {
+      "name": "max_decel",
+      "text": "自車の最大減速度",
+      "unit": "mpsps",
+      "value": 0.0
+    },
+    {
+      "name": "collision",
+      "text": "衝突の有無（バウンディングボックスの重なり）",
+      "unit": null,
+      "value": true
+    }
+  ],
+  "road_end_reached": false,
+  "speed_jump": false
+}
