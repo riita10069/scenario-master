@@ -89,8 +89,9 @@ Agents API に送る Issue・レビュー本文は、送信前に `agent/launch.
 3. `deploy-agents.yml`（`agent/**` の main への push、または手動）が `agent/deploy.py apply --gh-variables` を実行し、
    repo variables `SF_VAULT_ID`、`SF_STEWARD_AGENT_ID`、`SF_REGWATCH_AGENT_ID` を書きます。
 4. `rotate-credentials.yml` が 30 分ごとに App トークンで vault の `GITHUB_TOKEN` と `github-mcp` を更新します
-   （vault に入れるトークンはジョブ終了で失効しないよう `skip-token-revoke: true`）。
-5. デモの撮り直し: `BASELINE_TAG=sf-baseline scripts/reset_demo.sh`。
+   （vault に入れるトークンはジョブ終了で失効しないよう `skip-token-revoke: true`）。GitHub の定期実行は遅延・間引きされるため、
+   `intake`・`review`・`pr-closed` もセッションのターンを送る直前に同じ更新（`agent/deploy.py rotate`）を行います。
+5. デモの撮り直し: `BASELINE_TAG=sf-baseline scripts/reset_demo.sh`（過去の Release は残す。消すときだけ `DELETE_RELEASES=1`）。
 
 ## E2E の実行結果（2026-12-31）
 Issue #7 → PR #8（範囲外）: Steward セッション 298.8 秒、試行 1 は exit 1（F1 で 6 件中 5 件棄却）、試行 2 で幾何の制約を

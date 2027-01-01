@@ -40,6 +40,14 @@ jobs:
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: ${{ github.event.repository.name }}
+          # Handed to the vault below and must outlive this job; it expires on its own after 1 h.
+          skip-token-revoke: true
+      # Scheduled rotation is best-effort; refresh before the close-out turn (it comments and closes via GitHub MCP).
+      - name: Refresh vault credentials
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python agent/deploy.py rotate
       - name: GitHub Release (bundle + manifest)
         id: release
         env:
