@@ -26,8 +26,8 @@ from matplotlib.patches import Polygon  # noqa: E402
 from src.common import yamlio  # noqa: E402
 from src.common.hashing import sha256_file  # noqa: E402
 from src.common.paths import rel  # noqa: E402
-from src.mcp_servers.esmini_mcp.kpis import (SCENARIO_FILE, Row, conflict, first_contact, gates, geometry,  # noqa: E402
-                                             load_trajectory)
+from src.mcp_servers.esmini_mcp.kpis import (SCENARIO_FILE, Row, conflict, first_contact, footprint, gates,  # noqa: E402
+                                             geometry, load_trajectory)
 from src.mcp_servers.esmini_mcp.runner import esmini_bin, resolve_path  # noqa: E402
 
 FIG_SIZE_IN = (16.0, 5.0)
@@ -59,10 +59,7 @@ def _road_lanes(xodr_path: Path) -> list[tuple[int, int, str, np.ndarray]]:
 
 
 def _footprint(row: Row, box: dict[str, float]) -> np.ndarray:
-    c, s = np.cos(row["h"]), np.sin(row["h"])
-    hw = box["width"] / 2
-    local = np.array([[box["front"], hw], [box["front"], -hw], [-box["rear"], -hw], [-box["rear"], hw]])
-    return np.column_stack([row["x"] + local[:, 0] * c - local[:, 1] * s, row["y"] + local[:, 0] * s + local[:, 1] * c])
+    return np.array(footprint(row, box))
 
 
 def key_frames(rows: dict[str, list[Row]], geo: dict[str, dict[str, float]], lat_eps: float) -> dict[str, int]:

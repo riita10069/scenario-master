@@ -143,6 +143,10 @@
   - **0**: publish へ。 **4**: あなたが人の判断を求めた。publish すると draft PR になる。
   - **1**: L4 不合格（manifest、重複、カバレッジの低下）。内容を読んで直す。 **3**: verdict.yaml の不足を直す。
 - 試行（run の回数）は 1 依頼あたり `profile/gates.yaml` の上限まで。上限に達するとファクトリーが exit 2 にします。
+- finalize が exit 0 または 4 なら、`python -m src videos REQ-<n>` でレビュー用の動画（esmini のビューアを録画し、
+  受動の自車 / 基準 SUT / 候補 SUT を縦に並べた MP4。SUT が不合格か両者の結果が違う具体シナリオは GIF も）を作ります。
+  人の承認者は鳥瞰図とこの動画を見て判断します。動画の作成に失敗しても証拠には影響しないので、失敗内容を rationale.md に
+  書いて publish へ進みます。
 
 ## publish
 1. `export AGENTS_SESSION_ID=<セッション>` を設定し、`python -m src publish REQ-<n>` を実行します。

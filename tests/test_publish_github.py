@@ -25,6 +25,8 @@ def _report(status: str = "ok", cls: str = "in_range") -> dict:
             "regression": {"baseline": "v3.3", "candidate": "v3.4", "verdict": "NO_REGRESSION", "reason": "差なし",
                            "cells": [{"cell": "c1", "n": 2, "baseline": {"fail": 0}, "candidate": {"fail": 0},
                                       "ai": {"verdict": "NO_REGRESSION", "reason": "差なし"}}]},
+            "sut": {"v3.3": {"REQ-41-c001": {"result": "pass", "reason": "回避"}},
+                    "v3.4": {"REQ-41-c001": {"result": "fail", "reason": "衝突"}}},
             "ai": {"confidence": "high", "needs_human": False},
             "coverage": {"before": [{"label": "c1", "hits": 0, "target": 2}],
                          "after": [{"label": "c1", "hits": 2, "target": 2}], "requested": ["c1"],
@@ -54,6 +56,9 @@ def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     (req / "report.md").write_text("# レポート\n", encoding="utf-8")
     (req / "rationale.md").write_text("根拠\n", encoding="utf-8")
     (req / "birdseye/REQ-41-c001.passive.png").write_bytes(PNG)
+    (req / "video").mkdir()
+    (req / "video/REQ-41-c001.gif").write_bytes(b"GIF89a")
+    (req / "video/REQ-41-c001.mp4").write_bytes(b"mp4")
     (fam / "concrete/REQ-41-c001.osc").write_text("new\n", encoding="utf-8")
     (fam / "concrete/OLD.osc").unlink()
     (tmp_path / "library/other/x.osc").write_text("changed outside the family\n", encoding="utf-8")
@@ -108,6 +113,9 @@ def test_dry_run_flow_and_body(repo: Path, capsys: pytest.CaptureFixture) -> Non
     body = github.pr_body(REQ, _report(), Path("evidence/requests") / REQ, "o/r", "abc")
     assert f"https://raw.githubusercontent.com/o/r/abc/evidence/requests/{REQ}/birdseye/REQ-41-c001.passive.png" in body
     assert "<details>" in body
+    assert f"https://raw.githubusercontent.com/o/r/abc/evidence/requests/{REQ}/video/REQ-41-c001.gif" in body
+    assert f"https://github.com/o/r/blob/abc/evidence/requests/{REQ}/video/REQ-41-c001.mp4" in body
+    assert "v3.4: **不合格**（衝突）" in body
     assert "POST /repos/riita10069/scenario-master/issues/41/comments" in out
 
 
