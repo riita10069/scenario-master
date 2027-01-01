@@ -1,17 +1,21 @@
 """Generic gates (L3 simulator health, L4 library) and the completeness contract of the AI's judgement files."""
+import copy
 from pathlib import Path
 
 import pytest
 
-from src.common.paths import ROOT
+from src.common.paths import ROOT, logical_path, manifest_path
 from src.common.yamlio import load
 from src.gates import judgement
 from src.gates.engine import class_names, health_rows
 from src.gates.library import coverage_rows, duplicate_rows, manifest_rows
 from src.gates.policy import case_ids
+from src.parser.profile import load_logical
 
 GATES = load(ROOT / "profile" / "gates.yaml")
 CLASSES = class_names(GATES)
+FAMILY = "highway/cut_in_lht"
+SC = load_logical(logical_path(FAMILY))[1]
 
 
 def _kpis(**over) -> dict:
@@ -36,9 +40,9 @@ def test_l3_health_failed_run():
 
 
 def test_l4_manifest_duplicates_and_coverage_drop():
-    manifest = load(ROOT / "library" / "highway" / "cut_in_lht" / "manifest.yaml")
-    assert all(r["passed"] for r in manifest_rows("highway/cut_in_lht", manifest, GATES, case_ids()))
-    bad = manifest_rows("highway/cut_in_lht", {**manifest, "tags": ["no.such.tag"]}, GATES, case_ids())
+    manifest = load(manifest_path(FAMILY))
+    assert all(r["passed"] for r in manifest_rows(FAMILY, manifest, GATES, case_ids(), SC))
+    bad = manifest_rows(FAMILY, {**manifest, "tags": ["no.such.tag"]}, GATES, case_ids(), SC)
     assert not next(r for r in bad if r["check"] == "taxonomy:tags")["passed"]
     sc = {"parameters": {"x": {"min_si": 0.0, "max_si": 100.0}}, "derived": {}}
     lib = [{"id": "a", "values": {"x": 10.0}}, {"id": "b", "values": {"x": 11.0}}, {"id": "c", "values": {"x": 10.0}}]
@@ -49,6 +53,25 @@ def test_l4_manifest_duplicates_and_coverage_drop():
     after = [{"label": "L", "hits": 2, "target": 3, "in_space": True}]
     assert not coverage_rows(before, after, logical_changed=False)[0]["passed"]
     assert coverage_rows(before, after, logical_changed=True)[0]["verdict"] == "warning"
+
+
+def _parameter_row(manifest: dict) -> dict:
+    return next(r for r in manifest_rows(FAMILY, manifest, GATES, case_ids(), SC)
+                if r["check"] == "manifest:parameter_provenance")
+
+
+def test_l4_every_independent_parameter_is_named_by_a_provenance_entry():
+    manifest = load(manifest_path(FAMILY))
+    assert _parameter_row(manifest)["passed"]
+    unsourced = copy.deepcopy(manifest)
+    for p in unsourced["provenance"]:
+        p["parameters"] = [n for n in p.get("parameters", []) if n != "cut_in_start"]
+    row = _parameter_row(unsourced)
+    assert not row["passed"] and "cut_in_start" in row["detail"]
+    stale = copy.deepcopy(manifest)
+    stale["provenance"][0]["parameters"].append("initial_gapp")
+    row = _parameter_row(stale)
+    assert not row["passed"] and "initial_gapp" in row["detail"]
 
 
 @pytest.fixture

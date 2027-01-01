@@ -8,15 +8,17 @@ Port of demo-baseline factory/cli.py (load_request, classify_models, requested_c
   a new cover() may not carry `target:`);
 - attempts cap: policy.max_attempts runs per request;
 - the request may not edit profile/gates.yaml or the family's testcases (library/<family>/tests/);
-- requested_cells are frozen after the first attempt; fill_coverage/refresh may not change the logical file.
+- requested_cells are frozen after the first attempt; fill_coverage/refresh may not change the logical file;
+- range provenance (input error, exit 3): a changed or new independent-parameter range needs a provenance entry in
+  manifest.yaml that the approved manifest does not have (kind, ref, clause) and that lists the parameter.
 """
 import subprocess
 import tempfile
 from pathlib import Path
 
-from src.common.paths import ROOT, library_dir, logical_path, request_dir, rel
+from src.common.paths import ROOT, library_dir, logical_path, manifest_path, request_dir, rel
 from src.common.units import UNITS
-from src.common.yamlio import load
+from src.common.yamlio import load, loads
 from src.parser.profile import EPS, independent, load_logical
 
 SOURCE_TYPES = ("ai_engineer", "regulation", "field_issue_ismr", "safety_analysis", "exploration", "freshness")
@@ -124,6 +126,16 @@ def protected_changes(family: str, ref: str) -> list[str]:
     return sorted(set(changed))
 
 
+def base_manifest(family: str, ref: str) -> dict | None:
+    """manifest.yaml at git `ref`, or None if the family does not exist there (new family)."""
+    try:
+        return loads(git("show", f"{ref}:{rel(manifest_path(family))}"))
+    except subprocess.CalledProcessError as e:
+        if "exists on disk, but not in" in e.stderr or "does not exist in" in e.stderr:
+            return None
+        raise InputError(f"承認済みの manifest.yaml を {ref} から取得できません（--base で指定可）: {e.stderr.strip()}") from None
+
+
 # --- classification ------------------------------------------------------------------------------
 def _do_shape(node: object) -> object:
     if isinstance(node, dict):
@@ -203,6 +215,32 @@ def narrowing(base: dict, sc: dict) -> list[str]:
         if n is None or "min_si" not in n or n["min_si"] > b["min_si"] + EPS or n["max_si"] < b["max_si"] - EPS:
             bad.append(f"{name} の範囲 {b['src']} -> {n.get('src') if n else '（削除）'} は承認済み空間の縮小です")
     return bad
+
+
+def changed_ranges(base: dict, sc: dict) -> list[str]:
+    """Independent parameters of the head space that are new or whose range differs from the approved base."""
+    return [n for n in independent(sc)
+            if n not in base["parameters"] or n in base["derived"]
+            or base["parameters"][n].get("src") != sc["parameters"][n].get("src")]
+
+
+def _basis(p: dict) -> tuple[str, str, str]:
+    return str(p.get("kind")), str(p.get("ref")), str(p.get("clause"))
+
+
+def unsourced_range_changes(base: dict, sc: dict, base_manifest: dict, manifest: dict) -> list[str]:
+    """Changed ranges that no NEW provenance entry names. The reason for a range change is recorded as a manifest
+    provenance entry whose (kind, ref, clause) the approved manifest does not have and whose `parameters` list it."""
+    known = {_basis(p) for p in base_manifest.get("provenance") or [] if isinstance(p, dict)}
+    named = {n for p in manifest.get("provenance") or [] if isinstance(p, dict) and _basis(p) not in known
+             for n in (p.get("parameters") if isinstance(p.get("parameters"), list) else [])}
+    return [n for n in changed_ranges(base, sc) if n not in named]
+
+
+def provenance_message(names: list[str]) -> str:
+    return (f"範囲を変えた独立パラメータ {names} の出所が manifest.yaml にありません。provenance に承認済みの版にない項目"
+            "（kind: regulation | industry | standard | field | assumption、ref、clause、parameters: [変えたパラメータ]）"
+            "を足し、変更の根拠（法規・標準の条項、または依頼の Issue と評価ログ）を書いてください")
 
 
 def requested_cells(req: dict, sc: dict, g: dict, cell_label) -> tuple[list[tuple[dict, str]], list[str], dict, dict]:

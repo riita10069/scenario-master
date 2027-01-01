@@ -51,6 +51,11 @@ def _base_and_protected(req: dict, ref: str) -> tuple[str | None, list[str]]:
     return text, [] if text is None else policy.protected_changes(req["family"], ref)
 
 
+def _base_manifest(req: dict, ref: str) -> dict | None:
+    """The approved manifest.yaml at `ref`. None for a new family: L4 checks its whole provenance table instead."""
+    return None if req["kind"] == "new_family" else policy.base_manifest(req["family"], ref)
+
+
 # --- l0 / classify / run / evaluate / finalize -----------------------------------------------------------
 def cmd_l0(paths: list[str]) -> int:
     from src.parser.l0 import run_l0
@@ -61,7 +66,8 @@ def cmd_l0(paths: list[str]) -> int:
 
 def cmd_classify(req_id: str, base: str | None) -> int:
     req = policy.load_request(req_id)
-    text, protected = _base_and_protected(req, _base_ref(base))
+    ref = _base_ref(base)
+    text, protected = _base_and_protected(req, ref)
     from src.parser.profile import load_logical
     _, sc = load_logical(logical_path(req["family"]))
     base_sc = policy.parse_text(text, req["family"]) if text is not None else sc
@@ -70,9 +76,13 @@ def cmd_classify(req_id: str, base: str | None) -> int:
     bad += [f"{p} は安全チームの管理対象で、要求からは変更できません" for p in protected]
     if req["kind"] in policy.FROZEN_LOGICAL_KINDS and cls != "in_range":
         bad.append(f"kind: {req['kind']} では論理シナリオを変更できません")
+    approved = _base_manifest(req, ref)
+    unsourced = [] if approved is None else policy.unsourced_range_changes(base_sc, sc, approved,
+                                                                            load(manifest_path(req["family"])))
     _print({"id": req_id, "class": "new_family" if req["kind"] == "new_family" else cls, "diff": diff,
-            "policy_violations": bad})
-    return exits.NEEDS_HUMAN if bad else exits.OK
+            "policy_violations": bad, "unsourced_ranges": unsourced,
+            **({"next": policy.provenance_message(unsourced)} if unsourced else {})})
+    return exits.NEEDS_HUMAN if bad else exits.INPUT_ERROR if unsourced else exits.OK
 
 
 def cmd_run(req_id: str, base: str | None) -> int:
@@ -83,10 +93,13 @@ def cmd_run(req_id: str, base: str | None) -> int:
                 "reason": f"試行上限 {cap} 回に達しました。人間の判断を仰いでください。"})
         return exits.NEEDS_HUMAN
     req = policy.load_request(req_id)
-    text, protected = _base_and_protected(req, _base_ref(base))
+    ref = _base_ref(base)
+    text, protected = _base_and_protected(req, ref)
+    approved = _base_manifest(req, ref)
     for name in AI_FILES:  # a new attempt is judged afresh
         (request_dir(req_id) / name).unlink(missing_ok=True)
-    facts = engine.run_stage(req_id, base_text=text, protected=protected, history=history, out=request_dir(req_id))
+    facts = engine.run_stage(req_id, base_text=text, protected=protected, history=history, out=request_dir(req_id),
+                             base_manifest=approved)
     c = facts["concretes"]
     _print({"id": req_id, "status": facts["status"], "exit_code": facts["exit_code"], "class": facts["class"],
             "concretes": len(c), "healthy": sum(x["healthy"] for x in c), "policy_violations": facts["policy_violations"],
@@ -181,14 +194,15 @@ def verify_one(req_id: str, base: str | None, replay_required: bool) -> tuple[li
     req = policy.load_request(req_id)
     if base:
         text, protected = _base_and_protected(req, base)
+        approved = _base_manifest(req, base)
     else:
-        text, protected = (d / "base_logical.osc").read_text(encoding="utf-8"), []
+        text, protected, approved = (d / "base_logical.osc").read_text(encoding="utf-8"), [], None
         if req["kind"] == "new_family":
             text = None
     tmp = Path(tempfile.mkdtemp(prefix=f"verify-{req_id}-", dir=ROOT / ".cache"))
     try:
         engine.run_stage(req_id, base_text=text, protected=protected, history=_history(req_id)[:-1], out=tmp,
-                         approved_ids=set(rep["approved"]))
+                         approved_ids=set(rep["approved"]), base_manifest=approved)
         for name in AI_FILES:
             shutil.copyfile(d / name, tmp / name)
         engine.evaluate_stage(req_id, base_text=text, out=tmp)
