@@ -6,7 +6,8 @@ import pytest
 
 from src import cli
 from src.common import exits
-from src.common.paths import ROOT, logical_path
+from src.common.paths import ROOT, logical_path, manifest_path
+from src.common.yamlio import load
 from src.coverage.engine import cell_label, grid
 from src.gates import policy
 from src.parser.profile import load_logical
@@ -36,6 +37,22 @@ def test_shrinking_a_range_is_narrowing(sc):
     head = copy.deepcopy(sc)
     head["parameters"]["ego_speed"].update(min_si=90 / 3.6, src="[90kph..120kph]")
     assert len(policy.narrowing(sc, head)) == 1
+
+
+def test_range_change_needs_a_new_provenance_entry(sc):
+    manifest = load(manifest_path(FAMILY))
+    head = copy.deepcopy(sc)
+    head["parameters"]["initial_gap"].update(min_si=10.0, src="[10m..80m]")
+    assert policy.unsourced_range_changes(sc, copy.deepcopy(sc), manifest, manifest) == []
+    assert policy.unsourced_range_changes(sc, head, manifest, manifest) == ["initial_gap"]
+    reworded = copy.deepcopy(manifest)
+    reworded["provenance"][0]["note"] = "注記だけを書き換えた"  # same (kind, ref, clause): not a new basis
+    assert policy.unsourced_range_changes(sc, head, manifest, reworded) == ["initial_gap"]
+    sourced = copy.deepcopy(manifest)
+    sourced["provenance"].append({"kind": "field", "ref": "Issue #14",
+                                  "clause": "評価ログ: 初期車間 12 m の割り込みで減速開始が遅い",
+                                  "parameters": ["initial_gap"]})
+    assert policy.unsourced_range_changes(sc, head, manifest, sourced) == []
 
 
 def test_cover_metric_belongs_to_safety_team(sc):

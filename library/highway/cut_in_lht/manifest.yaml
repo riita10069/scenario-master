@@ -12,11 +12,15 @@ owners:
   testcases: "@a-sha/safety"
   concretes: scenario-team
 gates_profile: a-sha-highway-v0
+# parameters: 論理シナリオのパラメータのうち、この出所に範囲の根拠があるもの。範囲を持つ独立パラメータは、
+# どれか 1 つ以上の項目に必ず載せる（L4 manifest:parameter_provenance）。範囲を変える依頼は、変更の根拠を
+# 新しい項目として足す（classify / run が確認、policy.unsourced_range_changes）。
 provenance:
   - kind: regulation
     ref: UN R157-01 (ALKS)
     clause: "§5.2.5.2 (a)(b)(c), §5.2.5.4, Annex 3 Table 2 / Fig.2, Annex 5 §4.4"
     note: カットインの予防可能境界、変数 Ve0・Vo0・dx0・Vy、危険境界 TTC
+    parameters: [rel_speed, initial_gap]
   - kind: regulation
     ref: UN R171-01 (DCAS)
     clause: "Annex 4 §4.2.5.2.6"
@@ -24,15 +28,22 @@ provenance:
   - kind: regulation
     ref: 道路交通法施行令 / 道路交通法
     clause: "施行令 §27, §27-3; 道交法 §22-1"
-    note: 自専道の最高・最低速度（ODD の速度範囲, F8）
+    note: 自専道の最高・最低速度（ODD の速度範囲）
+    parameters: [ego_speed, cut_in_speed]
   - kind: industry
     ref: JAMA 自動運転の安全性評価フレームワーク Ver4.0
     clause: "§3.4.1 図23 No.4, §5.2, §6.3.1, Fig.103"
     note: 交通外乱シナリオ No.4、抽出条件 dx0 ≤ 100 m、Vy 0.17–1.8 m/s、TTC 2.0 s
+    parameters: [initial_gap, lateral_speed]
   - kind: standard
     ref: ISO 34502:2022 / ISO 34504:2024 / ISO 34505
     clause: "ISO 34504 §4.4; ISO 34505（カバレッジ）"
     note: 3 外乱分類・タグ付け・カバレッジ
+  - kind: assumption
+    ref: A社の設計判断【仮定】
+    clause: "割り込み開始までの助走 1–3 s"
+    note: 両車が定速の状態から車線変更を始めるための余裕。規制・業界資料に根拠はない
+    parameters: [cut_in_start]
 requirements:
   # 【例示】要求 ID は説明用の架空のものです（A社の実要求ではありません）。
   - id: SYS-REQ-ALKS-041

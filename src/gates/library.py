@@ -1,7 +1,8 @@
 """L4 (family-independent): library consistency of a family after the run.
 
-- manifest.yaml: required fields, referenced files exist, provenance entries complete, tags/ODD values exist in
-  taxonomy/, safety_case ids exist in safety_case/cases.yaml, gates_profile exists in gates.yaml profiles;
+- manifest.yaml: required fields, referenced files exist, provenance entries complete, every independent parameter
+  of the logical scenario named by a provenance entry (`parameters`) and no unknown name there, tags/ODD values exist
+  in taxonomy/, safety_case ids exist in safety_case/cases.yaml, gates_profile exists in gates.yaml profiles;
 - duplicates: equal quantised parameter key (src.grounding.l1.quantised) anywhere in the library -> fail;
 - near-duplicates: normalised L∞ distance < l4.near_duplicate_eps between a new concrete and any other -> warning;
 - coverage diff vs base: a cell that met its target before may not drop below it, unless the logical space
@@ -15,7 +16,9 @@ from src.parser.profile import independent
 
 REQUIRED = ("id", "version", "family", "title", "functional", "logical", "tests", "owners", "gates_profile",
             "provenance", "tags", "odd", "exposure", "map_requirements", "safety_case")
-PROVENANCE_KINDS = ("regulation", "industry", "standard")
+# regulation / industry / standard: an external document; field: an in-service or development finding (the Issue and
+# its log); assumption: an A-sha design decision (【仮定】, the safety approver accepts it in the PR)
+PROVENANCE_KINDS = ("regulation", "industry", "standard", "field", "assumption")
 SRC_MANIFEST = "profile/PROFILE.md (library manifest schema)"
 SRC_TAXONOMY = "ISO 34504:2024 §4.4 (tags); ISO 34503:2023 (ODD)"
 SRC_SAFETY = "safety_case/cases.yaml"
@@ -28,7 +31,7 @@ def _row(check: str, cid: str | None, passed: bool, detail: str, source: str, wa
             "detail": detail, "source": source}
 
 
-def manifest_rows(family: str, manifest: dict, gates: dict, case_ids: set[str]) -> list[dict]:
+def manifest_rows(family: str, manifest: dict, gates: dict, case_ids: set[str], sc: dict) -> list[dict]:
     missing = [k for k in REQUIRED if manifest.get(k) in (None, "", [])]
     rows = [_row("manifest:required_fields", None, not missing,
                  f"必須項目がありません: {missing}" if missing else "必須項目あり", SRC_MANIFEST)]
@@ -39,12 +42,26 @@ def manifest_rows(family: str, manifest: dict, gates: dict, case_ids: set[str]) 
     absent = sorted(str(f) for f in files if not f or not (ROOT / f).exists())
     rows.append(_row("manifest:files_exist", None, not absent,
                      f"参照ファイルがありません: {absent}" if absent else "参照ファイルはすべて存在", SRC_MANIFEST))
-    bad_prov = [i for i, p in enumerate(manifest.get("provenance") or [])
-                if not isinstance(p, dict) or p.get("kind") not in PROVENANCE_KINDS or not p.get("ref") or not p.get("clause")]
+    prov = manifest.get("provenance") or []
+    bad_prov = [i for i, p in enumerate(prov)
+                if not isinstance(p, dict) or p.get("kind") not in PROVENANCE_KINDS or not p.get("ref") or not p.get("clause")
+                or not isinstance(p.get("parameters", []), list) or not all(isinstance(n, str) for n in p.get("parameters", []))]
     rows.append(_row("manifest:provenance", None, not bad_prov,
-                     f"provenance {bad_prov} 番目に kind ({'/'.join(PROVENANCE_KINDS)})・ref・clause がありません"
-                     if bad_prov else f"provenance {len(manifest.get('provenance') or [])} 件（kind・ref・clause あり）",
+                     f"provenance {bad_prov} 番目に kind ({'/'.join(PROVENANCE_KINDS)})・ref・clause がないか、"
+                     "parameters がパラメータ名のリストではありません"
+                     if bad_prov else f"provenance {len(prov)} 件（kind・ref・clause あり）",
                      SRC_MANIFEST))
+    named = {n for p in prov if isinstance(p, dict) and isinstance(p.get("parameters"), list)
+             for n in p["parameters"] if isinstance(n, str)}
+    unnamed = [n for n in independent(sc) if n not in named]
+    unknown = sorted(named - set(sc["parameters"]))
+    problems = []
+    if unnamed:
+        problems.append(f"どの provenance の parameters にもない独立パラメータ: {unnamed}")
+    if unknown:
+        problems.append(f"論理シナリオにないパラメータ名: {unknown}")
+    rows.append(_row("manifest:parameter_provenance", None, not problems,
+                     "; ".join(problems) or f"独立パラメータ {len(independent(sc))} 個すべてに出所あり", SRC_MANIFEST))
     tags = load(ROOT / "taxonomy" / "tags.yaml")["tags"]
     unknown_tags = sorted(t for t in manifest.get("tags") or [] if t not in tags)
     rows.append(_row("taxonomy:tags", None, not unknown_tags,

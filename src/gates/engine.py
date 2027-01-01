@@ -213,10 +213,15 @@ def _context(req_id: str, base_text: str | None) -> dict:
 
 # --- stage 1: run ------------------------------------------------------------------------------------
 def run_stage(req_id: str, *, base_text: str | None, protected: list[str], history: list[dict], out: Path,
-              approved_ids: set[str] | None = None) -> dict:
-    """Generate and simulate (passive + reference); write gates/L0–L3.json, kpis, birdseye and facts.json."""
+              approved_ids: set[str] | None = None, base_manifest: dict | None = None) -> dict:
+    """Generate and simulate (passive + reference); write gates/L0–L3.json, kpis, birdseye and facts.json.
+    With `base_manifest` (the approved manifest.yaml), a changed range without a new provenance entry is an input error."""
     ctx = _context(req_id, base_text)
     gates, req, family, manifest, sc, base = (ctx[k] for k in ("gates", "req", "family", "manifest", "sc", "base"))
+    if base_manifest is not None and req["kind"] != "new_family":
+        unsourced = policy.unsourced_range_changes(base, sc, base_manifest, manifest)
+        if unsourced:
+            raise policy.InputError(policy.provenance_message(unsourced))
     _clean(out, ("gates", "kpis", "birdseye", FACTS, SUT_FACTS))
     rows: dict[str, list[dict]] = {lv: [] for lv in LEVELS[:4]}
 
@@ -445,7 +450,7 @@ def finalize_stage(req_id: str, *, base_text: str | None, out: Path, write_libra
     kept = [i for i in evaluated if by_id[i]["source"] == "generated"]
     new = [{"id": i, "values": by_id[i]["values"], "cell": cov.cell_of(g, by_id[i]["values"])} for i in kept]
     library = inside + new
-    rows = manifest_rows(family, manifest, gates, policy.case_ids())
+    rows = manifest_rows(family, manifest, gates, policy.case_ids(), sc)
     rows += library_duplicates(sc, library, set(kept), {c["id"]: quantised(sc, c["values"], gates) for c in library}, gates)
     before_tab, after_tab = cov.table(g, approved, base), cov.table(g, library, sc)
     rows += coverage_rows(before_tab["cells"], after_tab["cells"], facts["class"] != "in_range")

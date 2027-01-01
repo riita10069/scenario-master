@@ -69,12 +69,21 @@
 - `evidence/requests/REQ-<n>/rationale.md` に、依頼文・ログのどこから何を読み取ったか、in/out_of_range の根拠、
   重複検索の結果、解釈の不確実性を書きます。
 - out_of_range のときだけ、論理シナリオ `library/<domain>/<family>/<family>.osc` の DSL を編集します。
+  範囲を変える・パラメータを足すときは、同じファミリーの `manifest.yaml` の `provenance` に、その変更の根拠を
+  **新しい項目**として足します（`kind`: regulation / industry / standard / field / assumption、`ref`、`clause`、
+  `parameters: [変えたパラメータ]`。形式は `profile/PROFILE.md` §14）。依頼の評価ログが根拠なら `kind: field`、
+  `ref` に Issue 番号、`clause` にログの要点を書きます。足さないと classify / run が exit 3 になります。
 - 新ファミリーのときは `library/<domain>/<family>/` に `functional.md`（機能シナリオ: 状況・目的・関連法規・ODD を日本語で）、
   `<family>.osc`（論理シナリオ DSL）、`manifest.yaml`（既存ファミリーの manifest と同じ必須項目、tags と ODD は
-  `taxonomy/` に存在する値だけ、`exposure` は【仮定】と明記、`safety_case` は `safety_case/cases.yaml` の ID）を起草します。
+  `taxonomy/` に存在する値だけ、`exposure` は【仮定】と明記、`safety_case` は `safety_case/cases.yaml` の ID、
+  `provenance` は範囲を持つ独立パラメータがすべてどれかの項目の `parameters` に載るように）を起草します。
+  根拠となる文書がない範囲は `kind: assumption`（A社の設計判断【仮定】）とし、理由を `clause` に書きます。
   テストケース（`tests/`）は安全部門の持ち物なので作らず、必要なテストケースを rationale.md と Issue コメントで依頼し、needs_human で止めます。
   テストケースがすでにあるファミリーのベースライン依頼は `python -m src baseline <family> --issue <n>` から Phase 3 へ進みます
   （`new-family` として安全承認が必要な PR になります）。baseline は最初の 1 回だけで、やり直しは `python -m src run REQ-<n>` です。
+- `functional.md` は人が読む説明で、機械は論理シナリオとの一致を確かめません。範囲の数値の正本は論理シナリオです。
+  `functional.md` を書く・直すときは、状況・目的・危険の定義・関連法規を中心にし、数値を書くなら論理シナリオと
+  同じ値にします。論理シナリオの範囲を変えたら、`functional.md` に同じ数値があれば合わせて直し、rationale.md にそう書きます。
 - DSL は A社プロファイル v0 の範囲だけを使います（`profile/PROFILE.md`）。振る舞いは `do serial:` の木で書き、
   `drive()` と修飾子 `along(route:)`, `speed(speed:, at: start)`, `speed(speed:)`, `lane(side_of:, side:, at: start)`,
   `position(distance:, ahead_of:, at: start)`, `lane(same_as:, at: end)` と `parallel(duration:)` だけを使います。
@@ -82,6 +91,7 @@
 
 ## Phase 2: 生成と実行（機械）
 1. `python -m src classify REQ-<n>` — in_range/out_of_range/new_family、論理差分、ポリシー検査。exit 2 なら run に進まない。
+   exit 3 で `unsourced_ranges` が出たら、そのパラメータの根拠を `manifest.yaml` の `provenance` に新しい項目として足して再実行。
    新ファミリーのベースラインは `python -m src baseline <family> --issue <n>`（request.yaml を生成して run まで行う）。
 2. `python -m src run REQ-<n>` — 具体化 → L0–L3 の汎用ゲート → esmini で受動の自車（制御なし・定速）と基準ドライバー
    （R157 Annex 3）を実行 → 健全な具体シナリオごとに鳥瞰図 `birdseye/<id>.passive.png` → `facts.json`。
@@ -89,7 +99,7 @@
    - **1**: 汎用ゲートで空間が壊れている（構文、地図に置けない、全部が不健全）。`facts.json` の `gate_failures` を読んで DSL を直し、run をやり直す。
    - **2**: ポリシー違反（範囲の縮小、cover 指標の変更、試行上限、gates.yaml/テストケースの変更）。直ちに止め、
      rationale.md に理由を書き、Issue にコメントして needs_human で終了（publish しない）。
-   - **3**: 入力エラー。メッセージに従って直し再実行（試行回数に数えない）。
+   - **3**: 入力エラー（範囲の変更に出所がない場合を含む）。メッセージに従って直し再実行（試行回数に数えない）。
 
 ## Phase 3: 試験として意味があるかを見て判断する（validity.yaml）
 - `facts.json` の健全な具体シナリオ**すべて**について、鳥瞰図（`view_image` で画像そのものを見る）と KPI

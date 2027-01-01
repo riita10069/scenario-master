@@ -170,3 +170,27 @@ L0 はプロファイル解析に加え、独立した 2 つの ANTLR 4.13.2 文
 数値閾値は `profile/gates.yaml` にのみ置き、各値に出典条項を付けます。コードは必ずここから読みます。
 L0 は閾値を持たず、L1–L4 の汎用ゲート、期待クラスの語彙（AI が選ぶ）、カバレッジ・鮮度の値を定義します。
 ファミリー固有の判定基準（割り込みが成立したか、SUT が合格か）はここに置きません。AI が実行結果を見て判断します。
+
+## 14. 範囲の出所（manifest.yaml の provenance）
+
+論理シナリオのパラメータ範囲の根拠は、ファミリーの `manifest.yaml` の `provenance` に置きます。DSL のコメントは解析前に
+捨てるため、根拠の記録には使いません（コメントは読み手向けの補足です）。
+
+```yaml
+provenance:
+  - kind: regulation            # regulation | industry | standard | field | assumption
+    ref: UN R157-01 (ALKS)
+    clause: "§5.2.5.2 (a)(b)(c), Annex 3 Table 2"
+    note: 任意の補足
+    parameters: [rel_speed, initial_gap]   # この出所に範囲の根拠があるパラメータ（任意）
+```
+
+- `kind`: `regulation`・`industry`・`standard` は外部の文書。`field` は市場・開発で見つかった不具合（ref に Issue、
+  clause に評価ログの要点）。`assumption` は A社の設計判断【仮定】で、安全承認者が PR で受け入れるもの。
+- **L4 `manifest:parameter_provenance`**（finalize）: 範囲を持つ独立パラメータはすべて、どれか 1 つ以上の項目の
+  `parameters` に載っていなければならない。論理シナリオにない名前が載っていても不合格（exit 1）。
+- **範囲を変えるとき**（classify / run / verify）: 承認済みの版から範囲が変わった、または新しく足した独立パラメータには、
+  承認済みの manifest にない `(kind, ref, clause)` を持ち、そのパラメータを `parameters` に載せた項目が要る。
+  無ければ入力エラー（exit 3、試行回数に数えない）。注記や `parameters` の書き換えだけでは新しい根拠になりません。
+  交差制約（`keep(式)`）の追加は実現可能性の調整なので対象外です。
+- 根拠の条項が範囲の値と合っているかは機械では確かめません。安全承認者と独立審査が PR で確かめます。
