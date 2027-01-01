@@ -1,0 +1,371 @@
+[
+  {
+    "check": "cell_reachable:initial_gap 20–40 m × ego_speed 100–120 kph",
+    "concrete_id": null,
+    "detail": "セル initial_gap 20–40 m × ego_speed 100–120 kph は DSL 制約の下で到達可能（never 制約なし）",
+    "level": "L1",
+    "passed": true,
+    "source": "profile/PROFILE.md (L1: cover cell reachability); ISO 34505 (coverage)",
+    "verdict": "reachable"
+  },
+  {
+    "check": "cell_reachable:initial_gap 20–40 m × ego_speed 80–100 kph",
+    "concrete_id": null,
+    "detail": "セル initial_gap 20–40 m × ego_speed 80–100 kph は DSL 制約の下で到達可能（never 制約なし）",
+    "level": "L1",
+    "passed": true,
+    "source": "profile/PROFILE.md (L1: cover cell reachability); ISO 34505 (coverage)",
+    "verdict": "reachable"
+  },
+  {
+    "check": "cell_reachable:initial_gap 40–60 m × ego_speed 100–120 kph",
+    "concrete_id": null,
+    "detail": "セル initial_gap 40–60 m × ego_speed 100–120 kph は DSL 制約の下で到達可能（never 制約なし）",
+    "level": "L1",
+    "passed": true,
+    "source": "profile/PROFILE.md (L1: cover cell reachability); ISO 34505 (coverage)",
+    "verdict": "reachable"
+  },
+  {
+    "check": "cell_reachable:initial_gap 40–60 m × ego_speed 80–100 kph",
+    "concrete_id": null,
+    "detail": "セル initial_gap 40–60 m × ego_speed 80–100 kph は DSL 制約の下で到達可能（never 制約なし）",
+    "level": "L1",
+    "passed": true,
+    "source": "profile/PROFILE.md (L1: cover cell reachability); ISO 34505 (coverage)",
+    "verdict": "reachable"
+  },
+  {
+    "check": "cell_reachable:initial_gap 60–80 m × ego_speed 100–120 kph",
+    "concrete_id": null,
+    "detail": "セル initial_gap 60–80 m × ego_speed 100–120 kph は DSL 制約の下で到達可能（never 制約なし）",
+    "level": "L1",
+    "passed": true,
+    "source": "profile/PROFILE.md (L1: cover cell reachability); ISO 34505 (coverage)",
+    "verdict": "reachable"
+  },
+  {
+    "check": "cell_reachable:initial_gap 60–80 m × ego_speed 80–100 kph",
+    "concrete_id": null,
+    "detail": "セル initial_gap 60–80 m × ego_speed 80–100 kph は DSL 制約の下で到達可能（never 制約なし）",
+    "level": "L1",
+    "passed": true,
+    "source": "profile/PROFILE.md (L1: cover cell reachability); ISO 34505 (coverage)",
+    "verdict": "reachable"
+  },
+  {
+    "check": "constraint:cut_in_speed >= 50kph",
+    "concrete_id": null,
+    "detail": "keep(cut_in_speed >= 50kph) は論理空間全体で条件付きで成立 (library/highway/cut_in_lht/cut_in_lht.osc:28)",
+    "level": "L1",
+    "passed": true,
+    "source": "profile/PROFILE.md (L1: interval arithmetic over keep())",
+    "verdict": "maybe"
+  },
+  {
+    "check": "constraint:initial_gap <= rel_speed * (cut_in_start + lane_change_time + 4s)",
+    "concrete_id": null,
+    "detail": "keep(initial_gap <= rel_speed * (cut_in_start + lane_change_time + 4s)) は論理空間全体で条件付きで成立 (library/highway/cut_in_lht/cut_in_lht.osc:45)",
+    "level": "L1",
+    "passed": true,
+    "source": "profile/PROFILE.md (L1: interval arithmetic over keep())",
+    "verdict": "maybe"
+  },
+  {
+    "check": "road_length_bound",
+    "concrete_id": null,
+    "detail": "必要道路長 s0 50 m + Ve0,max 120 km/h × t_end,max 14.87 s + 余裕 5 m = 551 m（走行可能区間 s≤3000 m）",
+    "level": "L1",
+    "passed": true,
+    "source": "profile/PROFILE.md (L1: road length bound on the OpenDRIVE map)",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b001",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b008",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b009",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b014",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b017",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b018",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  },
+  {
+    "check": "duplicate",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "重複なし",
+    "level": "L1",
+    "passed": true,
+    "source": "ISO 34505 (coverage, frequency): one concrete per quantised parameter key",
+    "verdict": "pass"
+  }
+]

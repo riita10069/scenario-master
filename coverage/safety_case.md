@@ -24,10 +24,10 @@
 
 | ID | 機能シナリオ | ファミリー | ゲート | 証拠 | 最新の実行記録 |
 |---|---|---|---|---|---|
-| S-HW-03 | 本線・LK・隣接車のカットイン | highway/cut_in_lht | a-sha-highway-v0: L0, L1, L2, L3, L4 | partial | — |
-| S-HW-11 | 合流部・LK・合流車のカットイン | highway/cut_in_lht | a-sha-highway-v0: L0, L1, L2, L3, L4 | partial | — |
-| S-HW-19 | 分岐部・LK・カットイン | highway/cut_in_lht | a-sha-highway-v0: L0, L1, L2, L3, L4 | partial | — |
-| S-HW-26 | 渋滞内の stop&go 追従と低速カットイン | highway/cut_in_lht | a-sha-highway-v0: L0, L1, L2, L3, L4 | partial | — |
+| S-HW-03 | 本線・LK・隣接車のカットイン | highway/cut_in_lht | a-sha-highway-v0: L0, L1, L2, L3, L4 | covered | REQ-17（seq 3、manifest 0d516a568084） |
+| S-HW-11 | 合流部・LK・合流車のカットイン | highway/cut_in_lht | a-sha-highway-v0: L0, L1, L2, L3, L4 | covered | REQ-17（seq 3、manifest 0d516a568084） |
+| S-HW-19 | 分岐部・LK・カットイン | highway/cut_in_lht | a-sha-highway-v0: L0, L1, L2, L3, L4 | covered | REQ-17（seq 3、manifest 0d516a568084） |
+| S-HW-26 | 渋滞内の stop&go 追従と低速カットイン | highway/cut_in_lht | a-sha-highway-v0: L0, L1, L2, L3, L4 | covered | REQ-17（seq 3、manifest 0d516a568084） |
 
 ## 3. 計画中の行（§6.1 バックログの優先度順）
 

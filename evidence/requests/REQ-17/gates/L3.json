@@ -1,0 +1,1442 @@
+[
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b001",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b001",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b001",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b001",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b001",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b002",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b003",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b004",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b005",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b006",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b007",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b008",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b008",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b008",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b008",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b008",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b009",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b009",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b009",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b009",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b009",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b010",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b011",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b012",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b013",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b014",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b014",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b014",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b014",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b014",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b015",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b016",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b017",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b017",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b017",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b017",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b017",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b018",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b018",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b018",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b018",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b018",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b019",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b020",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b021",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b022",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b023",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b024",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b025",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b026",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b027",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b028",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b029",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b030",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b031",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "artefact",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "速度・位置ジャンプなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "off_road",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "常に走行車線上",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "overlap_at_start",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "開始時の重なりなし",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "road_end",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "道路終端に未到達",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  },
+  {
+    "check": "simulator_run",
+    "concrete_id": "cut_in_lht-b032",
+    "detail": "esmini 実行成功",
+    "level": "L3",
+    "passed": true,
+    "source": "R171-01 Annex 5 §3.4.8.2.1(b); R157-01 Annex 5 §1.1 Correctness (simulator sanity)",
+    "verdict": "pass"
+  }
+]

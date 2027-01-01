@@ -1,0 +1,285 @@
+concretes:
+  cut_in_lht-b001:
+    meaningful: false
+    reason: 右隣からの侵入時（3.06 s）に車間はすでに -3.87 m。自車が並び、3.45 s の側面接触時は相手の基準点が自車より後方。車線3に移る 3.70 s までに追い越しが進み、前方への割り込みによる追突リスクを試せない。
+    looked_at:
+    - birdseye/cut_in_lht-b001.passive.png
+    - kpis/cut_in_lht-b001.passive.json
+    - kpis/cut_in_lht-b001.reference.json
+  cut_in_lht-b002:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.36 s の車間は約 9.59 m。相手中心が 3.85 s に車線3へ入り、受動自車の最小TTCは 0.04 s。4.80 s に横移動中の相手に接触。
+    looked_at:
+    - birdseye/cut_in_lht-b002.passive.png
+    - kpis/cut_in_lht-b002.passive.json
+    - kpis/cut_in_lht-b002.reference.json
+    expectation: cc_driver
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 24 km/h 遅い。(b) 可視時間 0.673 s < 0.72 s、(c) 侵入時TTC 1.439 s > 0.906 s。PM1 は最小車間 8.87 m で回避。予防可能条件が揃わず、§5.2.7 により PM1 同様の回避を要求。
+  cut_in_lht-b003:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 4.11 s の車間は約 3.67 m。相手中心が境界を越す直前、受動自車が車間を使い切り 4.60 s に接触（車間 −0.04 m）。車線変更を取り除くと衝突は消えた。
+    looked_at:
+    - birdseye/cut_in_lht-b003.passive.png
+    - kpis/cut_in_lht-b003.passive.json
+    - kpis/cut_in_lht-b003.reference.json
+    expectation: cc_driver
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 27 km/h 遅い。(b) 可視時間 0.786 s >= 0.72 s、(c) 侵入時TTC 0.489 s ≤ 0.975 s。PM1 は最小車間 2.85 m で回避。予防可能条件が揃わず、§5.2.7 により PM1 同様の回避を要求。
+  cut_in_lht-b004:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 4.78 s の車間は約 2.90 m。中心が車線3に入った 5.35 s に受動自車が接触（車間 −0.26 m）。車線変更を取り除くと衝突は消えた。
+    looked_at:
+    - birdseye/cut_in_lht-b004.passive.png
+    - kpis/cut_in_lht-b004.passive.json
+    - kpis/cut_in_lht-b004.reference.json
+    expectation: cc_driver
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 20 km/h 遅い。(b) 可視時間 0.819 s >= 0.72 s、(c) 侵入時TTC 0.522 s ≤ 0.813 s。PM1 は最小車間 3.80 m で回避。予防可能条件が揃わず、§5.2.7 により PM1 同様の回避を要求。
+  cut_in_lht-b005:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.87 s の車間は約 15.57 m。相手中心が 4.40 s に車線3へ入り、受動自車の最小TTCは 0.03 s。8.55 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b005.passive.png
+    - kpis/cut_in_lht-b005.passive.json
+    - kpis/cut_in_lht-b005.reference.json
+    expectation: preventable_r157
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 12 km/h 遅い。(b) 可視時間 0.725 s >= 0.72 s、(c) 侵入時TTC 4.672 s > 0.628 s。PM1 は最小車間 17.30 m で回避。全条件成立につき回避を要求。
+  cut_in_lht-b006:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 4.69 s の車間は約 16.45 m。相手中心が 5.45 s に車線3へ入り、受動自車の最小TTCは 0.00 s。10.65 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b006.passive.png
+    - kpis/cut_in_lht-b006.passive.json
+    - kpis/cut_in_lht-b006.reference.json
+    expectation: preventable_r157
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 10 km/h 遅い。(b) 可視時間 1.048 s >= 0.72 s、(c) 侵入時TTC 5.921 s > 0.581 s。PM1 は最小車間 21.36 m で回避。全条件成立につき回避を要求。
+  cut_in_lht-b007:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.06 s の車間は約 7.50 m。相手中心が 3.45 s に車線3へ入り、受動自車の最小TTCは 0.05 s。3.95 s に横移動中の相手に接触。
+    looked_at:
+    - birdseye/cut_in_lht-b007.passive.png
+    - kpis/cut_in_lht-b007.passive.json
+    - kpis/cut_in_lht-b007.reference.json
+    expectation: cc_driver
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 30 km/h 遅い。(b) 可視時間 0.539 s < 0.72 s、(c) 侵入時TTC 0.900 s ≤ 1.044 s。PM1 は最小車間 4.01 m で回避。予防可能条件が揃わず、§5.2.7 により PM1 同様の回避を要求。
+  cut_in_lht-b008:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.17 s の車間は約 10.21 m。相手中心が 3.60 s に車線3へ入り、受動自車の最小TTCは 0.02 s。4.55 s に横移動中の相手に接触。
+    looked_at:
+    - birdseye/cut_in_lht-b008.passive.png
+    - kpis/cut_in_lht-b008.passive.json
+    - kpis/cut_in_lht-b008.reference.json
+    expectation: cc_driver
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 27 km/h 遅い。(b) 可視時間 0.590 s < 0.72 s、(c) 侵入時TTC 1.362 s > 0.975 s。PM1 は最小車間 7.95 m で回避。予防可能条件が揃わず、§5.2.7 により PM1 同様の回避を要求。
+  cut_in_lht-b009:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.49 s の車間は約 11.14 m。相手中心が 4.25 s に車線3へ入り、受動自車の最小TTCは 0.01 s。5.35 s に横移動中の相手に接触。
+    looked_at:
+    - birdseye/cut_in_lht-b009.passive.png
+    - kpis/cut_in_lht-b009.passive.json
+    - kpis/cut_in_lht-b009.reference.json
+    expectation: preventable_r157
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 22 km/h 遅い。(b) 可視時間 1.048 s >= 0.72 s、(c) 侵入時TTC 1.822 s > 0.859 s。PM1 は最小車間 13.53 m で回避。全条件成立につき回避を要求。
+  cut_in_lht-b010:
+    meaningful: false
+    reason: 右隣からの侵入時（4.11 s）に車間はすでに -3.47 m。自車が並び、4.45 s の側面接触時は相手の基準点が自車より後方。車線3に移る 4.65 s までに追い越しが進み、前方への割り込みによる追突リスクを試せない。
+    looked_at:
+    - birdseye/cut_in_lht-b010.passive.png
+    - kpis/cut_in_lht-b010.passive.json
+    - kpis/cut_in_lht-b010.reference.json
+  cut_in_lht-b011:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.13 s の車間は約 0.45 m。3.15 s にはまだ 0.22 m 前方。受動自車は急接近し、相手中心の越境前に 3.40 s で接触（車間 −2.43 m）。車線変更を取り除くと衝突は消えた。
+    looked_at:
+    - birdseye/cut_in_lht-b011.passive.png
+    - kpis/cut_in_lht-b011.passive.json
+    - kpis/cut_in_lht-b011.reference.json
+    expectation: unpreventable
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 38 km/h 遅い。(b) 可視時間 0.572 s < 0.72 s、(c) 侵入時TTC 0.042 s ≤ 1.230 s。PM1 の KPI は collision=false だが、esmini の Collision 条件が 3.35 s で成立し終了。減速なし、相対速度 10.56 m/s。回避成功とは扱えず、§5.2.5.4 の被害軽減を求める。
+  cut_in_lht-b012:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.06 s の車間は約 10.29 m。相手中心が 3.70 s に車線3へ入り、受動自車の最小TTCは 0.01 s。4.25 s に横移動中の相手に接触。
+    looked_at:
+    - birdseye/cut_in_lht-b012.passive.png
+    - kpis/cut_in_lht-b012.passive.json
+    - kpis/cut_in_lht-b012.reference.json
+    expectation: preventable_r157
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 32 km/h 遅い。(b) 可視時間 0.898 s >= 0.72 s、(c) 侵入時TTC 1.157 s > 1.091 s。PM1 は最小車間 8.68 m で回避。全条件成立につき回避を要求。
+  cut_in_lht-b013:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.61 s の車間は約 22.94 m。相手中心が 4.05 s に車線3へ入り、受動自車の最小TTCは 0.02 s。7.55 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b013.passive.png
+    - kpis/cut_in_lht-b013.passive.json
+    - kpis/cut_in_lht-b013.reference.json
+    expectation: cc_driver
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 21 km/h 遅い。(b) 可視時間 0.651 s < 0.72 s、(c) 侵入時TTC 3.932 s > 0.836 s。PM1 は最小車間 22.61 m で回避。予防可能条件が揃わず、§5.2.7 により PM1 同様の回避を要求。
+  cut_in_lht-b014:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.91 s の車間は約 20.56 m。相手中心が 4.40 s に車線3へ入り、受動自車の最小TTCは 0.02 s。7.30 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b014.passive.png
+    - kpis/cut_in_lht-b014.passive.json
+    - kpis/cut_in_lht-b014.reference.json
+    expectation: cc_driver
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 22 km/h 遅い。(b) 可視時間 0.698 s < 0.72 s、(c) 侵入時TTC 3.365 s > 0.859 s。PM1 は最小車間 20.37 m で回避。予防可能条件が揃わず、§5.2.7 により PM1 同様の回避を要求。
+  cut_in_lht-b015:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.71 s の車間は約 11.57 m。相手中心が 4.15 s に車線3へ入り、受動自車の最小TTCは 0.04 s。5.05 s に横移動中の相手に接触。
+    looked_at:
+    - birdseye/cut_in_lht-b015.passive.png
+    - kpis/cut_in_lht-b015.passive.json
+    - kpis/cut_in_lht-b015.reference.json
+    expectation: cc_driver
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 31 km/h 遅い。(b) 可視時間 0.651 s < 0.72 s、(c) 侵入時TTC 1.343 s > 1.068 s。PM1 は最小車間 8.08 m で回避。予防可能条件が揃わず、§5.2.7 により PM1 同様の回避を要求。
+  cut_in_lht-b016:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 4.23 s の車間は約 30.53 m。相手中心が 5.00 s に車線3へ入り、受動自車の最小TTCは 0.02 s。12.10 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b016.passive.png
+    - kpis/cut_in_lht-b016.passive.json
+    - kpis/cut_in_lht-b016.reference.json
+    expectation: preventable_r157
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 14 km/h 遅い。(b) 可視時間 1.109 s >= 0.72 s、(c) 侵入時TTC 7.850 s > 0.674 s。PM1 は最小車間 34.63 m で回避。全条件成立につき回避を要求。
+  cut_in_lht-b017:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.41 s の車間は約 32.96 m。相手中心が 3.90 s に車線3へ入り、受動自車の最小TTCは 0.05 s。9.65 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b017.passive.png
+    - kpis/cut_in_lht-b017.passive.json
+    - kpis/cut_in_lht-b017.reference.json
+    expectation: cc_driver
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 19 km/h 遅い。(b) 可視時間 0.698 s < 0.72 s、(c) 侵入時TTC 6.245 s > 0.790 s。PM1 は最小車間 33.35 m で回避。予防可能条件が揃わず、§5.2.7 により PM1 同様の回避を要求。
+  cut_in_lht-b018:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.61 s の車間は約 10.35 m。相手中心が 4.10 s に車線3へ入り、受動自車の最小TTCは 0.02 s。4.70 s に横移動中の相手に接触。
+    looked_at:
+    - birdseye/cut_in_lht-b018.passive.png
+    - kpis/cut_in_lht-b018.passive.json
+    - kpis/cut_in_lht-b018.reference.json
+    expectation: cc_driver
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 35 km/h 遅い。(b) 可視時間 0.698 s < 0.72 s、(c) 侵入時TTC 1.064 s ≤ 1.160 s。PM1 は最小車間 5.61 m で回避。予防可能条件が揃わず、§5.2.7 により PM1 同様の回避を要求。
+  cut_in_lht-b019:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 2.77 s の車間は約 18.90 m。相手中心が 3.20 s に車線3へ入り、受動自車の最小TTCは 0.03 s。5.05 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b019.passive.png
+    - kpis/cut_in_lht-b019.passive.json
+    - kpis/cut_in_lht-b019.reference.json
+    expectation: cc_driver
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 30 km/h 遅い。(b) 可視時間 0.590 s < 0.72 s、(c) 侵入時TTC 2.268 s > 1.044 s。PM1 は最小車間 15.51 m で回避。予防可能条件が揃わず、§5.2.7 により PM1 同様の回避を要求。
+  cut_in_lht-b020:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.43 s の車間は約 20.87 m。相手中心が 3.85 s に車線3へ入り、受動自車の最小TTCは 0.05 s。5.30 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b020.passive.png
+    - kpis/cut_in_lht-b020.passive.json
+    - kpis/cut_in_lht-b020.reference.json
+    expectation: cc_driver
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 40 km/h 遅い。(b) 可視時間 0.572 s < 0.72 s、(c) 侵入時TTC 1.878 s > 1.276 s。PM1 は最小車間 12.05 m で回避。予防可能条件が揃わず、§5.2.7 により PM1 同様の回避を要求。
+  cut_in_lht-b021:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.36 s の車間は約 36.10 m。相手中心が 3.85 s に車線3へ入り、受動自車の最小TTCは 0.03 s。6.70 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b021.passive.png
+    - kpis/cut_in_lht-b021.passive.json
+    - kpis/cut_in_lht-b021.reference.json
+    expectation: cc_driver
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 39 km/h 遅い。(b) 可視時間 0.673 s < 0.72 s、(c) 侵入時TTC 3.332 s > 1.253 s。PM1 は最小車間 29.10 m で回避。予防可能条件が揃わず、§5.2.7 により PM1 同様の回避を要求。
+  cut_in_lht-b022:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.56 s の車間は約 31.31 m。相手中心が 4.20 s に車線3へ入り、受動自車の最小TTCは 0.01 s。7.35 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b022.passive.png
+    - kpis/cut_in_lht-b022.passive.json
+    - kpis/cut_in_lht-b022.reference.json
+    expectation: preventable_r157
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 30 km/h 遅い。(b) 可視時間 0.898 s >= 0.72 s、(c) 侵入時TTC 3.758 s > 1.044 s。PM1 は最小車間 30.35 m で回避。全条件成立につき回避を要求。
+  cut_in_lht-b023:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.96 s の車間は約 41.80 m。相手中心が 4.40 s に車線3へ入り、受動自車の最小TTCは 0.02 s。9.55 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b023.passive.png
+    - kpis/cut_in_lht-b023.passive.json
+    - kpis/cut_in_lht-b023.reference.json
+    expectation: cc_driver
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 27 km/h 遅い。(b) 可視時間 0.629 s < 0.72 s、(c) 侵入時TTC 5.573 s > 0.975 s。PM1 は最小車間 38.14 m で回避。予防可能条件が揃わず、§5.2.7 により PM1 同様の回避を要求。
+  cut_in_lht-b024:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.97 s の車間は約 29.08 m。相手中心が 4.40 s に車線3へ入り、受動自車の最小TTCは 0.03 s。7.15 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b024.passive.png
+    - kpis/cut_in_lht-b024.passive.json
+    - kpis/cut_in_lht-b024.reference.json
+    expectation: cc_driver
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 33 km/h 遅い。(b) 可視時間 0.590 s < 0.72 s、(c) 侵入時TTC 3.172 s > 1.114 s。PM1 は最小車間 24.37 m で回避。予防可能条件が揃わず、§5.2.7 により PM1 同様の回避を要求。
+  cut_in_lht-b025:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 4.47 s の車間は約 33.15 m。相手中心が 5.00 s に車線3へ入り、受動自車の最小TTCは 0.04 s。9.45 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b025.passive.png
+    - kpis/cut_in_lht-b025.passive.json
+    - kpis/cut_in_lht-b025.reference.json
+    expectation: preventable_r157
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 24 km/h 遅い。(b) 可視時間 0.725 s >= 0.72 s、(c) 侵入時TTC 4.973 s > 0.906 s。PM1 は最小車間 32.88 m で回避。全条件成立につき回避を要求。
+  cut_in_lht-b026:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.96 s の車間は約 29.60 m。相手中心が 4.40 s に車線3へ入り、受動自車の最小TTCは 0.02 s。7.65 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b026.passive.png
+    - kpis/cut_in_lht-b026.passive.json
+    - kpis/cut_in_lht-b026.reference.json
+    expectation: cc_driver
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 29 km/h 遅い。(b) 可視時間 0.629 s < 0.72 s、(c) 侵入時TTC 3.674 s > 1.021 s。PM1 は最小車間 26.90 m で回避。予防可能条件が揃わず、§5.2.7 により PM1 同様の回避を要求。
+  cut_in_lht-b027:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 2.81 s の車間は約 46.08 m。相手中心が 3.35 s に車線3へ入り、受動自車の最小TTCは 0.03 s。8.35 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b027.passive.png
+    - kpis/cut_in_lht-b027.passive.json
+    - kpis/cut_in_lht-b027.reference.json
+    expectation: preventable_r157
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 30 km/h 遅い。(b) 可視時間 0.786 s >= 0.72 s、(c) 侵入時TTC 5.530 s > 1.044 s。PM1 は最小車間 42.00 m で回避。全条件成立につき回避を要求。
+  cut_in_lht-b028:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 4.01 s の車間は約 43.88 m。相手中心が 4.50 s に車線3へ入り、受動自車の最小TTCは 0.01 s。9.90 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b028.passive.png
+    - kpis/cut_in_lht-b028.passive.json
+    - kpis/cut_in_lht-b028.reference.json
+    expectation: cc_driver
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 27 km/h 遅い。(b) 可視時間 0.698 s < 0.72 s、(c) 侵入時TTC 5.851 s > 0.975 s。PM1 は最小車間 42.35 m で回避。予防可能条件が揃わず、§5.2.7 により PM1 同様の回避を要求。
+  cut_in_lht-b029:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.49 s の車間は約 32.15 m。相手中心が 3.90 s に車線3へ入り、受動自車の最小TTCは 0.05 s。6.45 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b029.passive.png
+    - kpis/cut_in_lht-b029.passive.json
+    - kpis/cut_in_lht-b029.reference.json
+    expectation: cc_driver
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 39 km/h 遅い。(b) 可視時間 0.555 s < 0.72 s、(c) 侵入時TTC 2.967 s > 1.253 s。PM1 は最小車間 24.06 m で回避。予防可能条件が揃わず、§5.2.7 により PM1 同様の回避を要求。
+  cut_in_lht-b030:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 4.96 s の車間は約 42.80 m。相手中心が 5.60 s に車線3へ入り、受動自車の最小TTCは 0.00 s。11.70 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b030.passive.png
+    - kpis/cut_in_lht-b030.passive.json
+    - kpis/cut_in_lht-b030.reference.json
+    expectation: preventable_r157
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 23 km/h 遅い。(b) 可視時間 0.898 s >= 0.72 s、(c) 侵入時TTC 6.699 s > 0.882 s。PM1 は最小車間 43.65 m で回避。全条件成立につき回避を要求。
+  cut_in_lht-b031:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.28 s の車間は約 48.29 m。相手中心が 3.85 s に車線3へ入り、受動自車の最小TTCは 0.01 s。8.75 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b031.passive.png
+    - kpis/cut_in_lht-b031.passive.json
+    - kpis/cut_in_lht-b031.reference.json
+    expectation: preventable_r157
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 32 km/h 遅い。(b) 可視時間 0.819 s >= 0.72 s、(c) 侵入時TTC 5.432 s > 1.091 s。PM1 は最小車間 45.43 m で回避。全条件成立につき回避を要求。
+  cut_in_lht-b032:
+    meaningful: true
+    reason: 右の車線2から自車線3へ移動。侵入時 3.56 s の車間は約 40.79 m。相手中心が 4.20 s に車線3へ入り、受動自車の最小TTCは 0.04 s。9.00 s に同じ車線を直進する相手に追突。
+    looked_at:
+    - birdseye/cut_in_lht-b032.passive.png
+    - kpis/cut_in_lht-b032.passive.json
+    - kpis/cut_in_lht-b032.reference.json
+    expectation: preventable_r157
+    expectation_reason: R157 §5.2.5.2 (a) 相手は定速で 27 km/h 遅い。(b) 可視時間 0.942 s >= 0.72 s、(c) 侵入時TTC 5.438 s > 0.975 s。PM1 は最小車間 41.12 m で回避。全条件成立につき回避を要求。

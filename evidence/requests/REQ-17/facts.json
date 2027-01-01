@@ -1,0 +1,2327 @@
+{
+  "approved": [],
+  "attempt": 1,
+  "cells": [
+    {
+      "excluded_by_constraint": 1,
+      "generated": 6,
+      "label": "initial_gap 20–40 m × ego_speed 80–100 kph",
+      "wanted": 3
+    },
+    {
+      "excluded_by_constraint": 0,
+      "generated": 6,
+      "label": "initial_gap 20–40 m × ego_speed 100–120 kph",
+      "wanted": 3
+    },
+    {
+      "excluded_by_constraint": 1,
+      "generated": 6,
+      "label": "initial_gap 40–60 m × ego_speed 80–100 kph",
+      "wanted": 3
+    },
+    {
+      "excluded_by_constraint": 2,
+      "generated": 2,
+      "label": "initial_gap 40–60 m × ego_speed 100–120 kph",
+      "wanted": 1
+    },
+    {
+      "excluded_by_constraint": 3,
+      "generated": 6,
+      "label": "initial_gap 60–80 m × ego_speed 80–100 kph",
+      "wanted": 3
+    },
+    {
+      "excluded_by_constraint": 11,
+      "generated": 6,
+      "label": "initial_gap 60–80 m × ego_speed 100–120 kph",
+      "wanted": 3
+    }
+  ],
+  "class": "new_family",
+  "classes": {
+    "cc_driver": {
+      "basis": "R157-01 §5.2.7 / Annex 3 PM1: 基準ドライバー（sut/reference.yaml）が回避する場面",
+      "expectation": "衝突しないこと（C&C ドライバー以上）",
+      "weight": 2.0
+    },
+    "preventable_r157": {
+      "basis": "R157-01 §5.2.5.2 (a)(b)(c) がすべて成立する場面",
+      "expectation": "衝突しないこと",
+      "weight": 1.0
+    },
+    "unpreventable": {
+      "basis": "R157-01 §5.2.5.4: 基準ドライバーも衝突する場面",
+      "expectation": "被害軽減（衝突速度 ≤ 基準ドライバー）・非作動にしない",
+      "weight": 3.0
+    }
+  },
+  "concretes": [
+    {
+      "cell": "initial_gap 20–40 m × ego_speed 80–100 kph",
+      "derived": {
+        "cut_in_speed": "54kph",
+        "lane_change_time": "5.236s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b001",
+      "params": {
+        "cut_in_start": "1s",
+        "ego_speed": "85kph",
+        "initial_gap": "22.5m",
+        "lateral_speed": "1.05mps",
+        "rel_speed": "31kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b001.passive.png",
+        "kpis": "kpis/cut_in_lht-b001.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 3.7,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 3.45,
+          "impact_speed_mps": 8.61,
+          "lead_entry_time_s": null,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": null,
+          "min_thw_s": null,
+          "min_ttc_s": null
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b001/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b001.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": null,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": null,
+          "min_thw_s": null,
+          "min_ttc_s": null
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b001/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 15.0,
+        "cut_in_start": 1.0,
+        "ego_speed": 23.61111111111111,
+        "initial_gap": 22.5,
+        "lane_change_time": 5.236,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.05,
+        "rel_speed": 8.61111111111111
+      }
+    },
+    {
+      "cell": "initial_gap 20–40 m × ego_speed 80–100 kph",
+      "derived": {
+        "cut_in_speed": "67kph",
+        "lane_change_time": "3.927s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b002",
+      "params": {
+        "cut_in_start": "1.8s",
+        "ego_speed": "91kph",
+        "initial_gap": "32m",
+        "lateral_speed": "1.4mps",
+        "rel_speed": "24kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b002.passive.png",
+        "kpis": "kpis/cut_in_lht-b002.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 3.85,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 4.8,
+          "impact_speed_mps": 6.67,
+          "lead_entry_time_s": 3.85,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.24,
+          "min_thw_s": 0.01,
+          "min_ttc_s": 0.04
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b002/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b002.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 3.85,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 8.87,
+          "min_thw_s": 0.45,
+          "min_ttc_s": 4.97
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b002/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 18.61111111111111,
+        "cut_in_start": 1.8,
+        "ego_speed": 25.27777777777778,
+        "initial_gap": 32.0,
+        "lane_change_time": 3.927,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.4,
+        "rel_speed": 6.666666666666667
+      }
+    },
+    {
+      "cell": "initial_gap 20–40 m × ego_speed 80–100 kph",
+      "derived": {
+        "cut_in_speed": "69kph",
+        "lane_change_time": "4.582s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b003",
+      "params": {
+        "cut_in_start": "2.3s",
+        "ego_speed": "96kph",
+        "initial_gap": "34.5m",
+        "lateral_speed": "1.2mps",
+        "rel_speed": "27kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b003.passive.png",
+        "kpis": "kpis/cut_in_lht-b003.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 4.65,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 4.6,
+          "impact_speed_mps": 7.5,
+          "lead_entry_time_s": null,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": null,
+          "min_thw_s": null,
+          "min_ttc_s": null
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b003/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b003.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 4.65,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 2.85,
+          "min_thw_s": 0.15,
+          "min_ttc_s": 1.6
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b003/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 19.166666666666668,
+        "cut_in_start": 2.3,
+        "ego_speed": 26.666666666666668,
+        "initial_gap": 34.5,
+        "lane_change_time": 4.5815,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.2,
+        "rel_speed": 7.5
+      }
+    },
+    {
+      "cell": "initial_gap 20–40 m × ego_speed 80–100 kph",
+      "derived": {
+        "cut_in_speed": "69kph",
+        "lane_change_time": "4.781s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b004",
+      "params": {
+        "cut_in_start": "2.9s",
+        "ego_speed": "89kph",
+        "initial_gap": "29.5m",
+        "lateral_speed": "1.15mps",
+        "rel_speed": "20kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b004.passive.png",
+        "kpis": "kpis/cut_in_lht-b004.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 5.35,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 5.35,
+          "impact_speed_mps": 5.55,
+          "lead_entry_time_s": null,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": null,
+          "min_thw_s": null,
+          "min_ttc_s": null
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b004/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b004.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 5.35,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 3.8,
+          "min_thw_s": 0.2,
+          "min_ttc_s": null
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b004/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 19.16666666666667,
+        "cut_in_start": 2.9,
+        "ego_speed": 24.722222222222225,
+        "initial_gap": 29.5,
+        "lane_change_time": 4.780695652173914,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.15,
+        "rel_speed": 5.555555555555555
+      }
+    },
+    {
+      "cell": "initial_gap 20–40 m × ego_speed 80–100 kph",
+      "derived": {
+        "cut_in_speed": "86kph",
+        "lane_change_time": "4.229s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b005",
+      "params": {
+        "cut_in_start": "2.2s",
+        "ego_speed": "98kph",
+        "initial_gap": "28.5m",
+        "lateral_speed": "1.3mps",
+        "rel_speed": "12kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b005.passive.png",
+        "kpis": "kpis/cut_in_lht-b005.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 4.4,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 8.55,
+          "impact_speed_mps": 3.33,
+          "lead_entry_time_s": 4.4,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.09,
+          "min_thw_s": 0.0,
+          "min_ttc_s": 0.03
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b005/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b005.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 4.4,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 17.3,
+          "min_thw_s": 0.79,
+          "min_ttc_s": null
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b005/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 23.888888888888893,
+        "cut_in_start": 2.2,
+        "ego_speed": 27.222222222222225,
+        "initial_gap": 28.5,
+        "lane_change_time": 4.2290769230769225,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.3,
+        "rel_speed": 3.3333333333333335
+      }
+    },
+    {
+      "cell": "initial_gap 20–40 m × ego_speed 80–100 kph",
+      "derived": {
+        "cut_in_speed": "84kph",
+        "lane_change_time": "6.109s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b006",
+      "params": {
+        "cut_in_start": "2.3s",
+        "ego_speed": "94kph",
+        "initial_gap": "29.5m",
+        "lateral_speed": "0.9mps",
+        "rel_speed": "10kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b006.passive.png",
+        "kpis": "kpis/cut_in_lht-b006.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 5.45,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 10.65,
+          "impact_speed_mps": 2.78,
+          "lead_entry_time_s": 5.45,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.0,
+          "min_thw_s": 0.0,
+          "min_ttc_s": 0.0
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b006/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b006.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 5.45,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 21.36,
+          "min_thw_s": 1.14,
+          "min_ttc_s": null
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b006/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 23.333333333333332,
+        "cut_in_start": 2.3,
+        "ego_speed": 26.11111111111111,
+        "initial_gap": 29.5,
+        "lane_change_time": 6.108666666666666,
+        "lane_offset": 3.5,
+        "lateral_speed": 0.9,
+        "rel_speed": 2.7777777777777777
+      }
+    },
+    {
+      "cell": "initial_gap 20–40 m × ego_speed 100–120 kph",
+      "derived": {
+        "cut_in_speed": "70kph",
+        "lane_change_time": "3.142s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b007",
+      "params": {
+        "cut_in_start": "1.8s",
+        "ego_speed": "100kph",
+        "initial_gap": "33m",
+        "lateral_speed": "1.75mps",
+        "rel_speed": "30kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b007.passive.png",
+        "kpis": "kpis/cut_in_lht-b007.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 3.45,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 3.95,
+          "impact_speed_mps": 8.33,
+          "lead_entry_time_s": 3.45,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.41,
+          "min_thw_s": 0.01,
+          "min_ttc_s": 0.05
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b007/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b007.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 3.45,
+          "max_decel_mps2": 7.6,
+          "min_gap_m": 4.01,
+          "min_thw_s": 0.2,
+          "min_ttc_s": 1.34
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b007/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 19.444444444444443,
+        "cut_in_start": 1.8,
+        "ego_speed": 27.77777777777778,
+        "initial_gap": 33.0,
+        "lane_change_time": 3.1416,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.75,
+        "rel_speed": 8.333333333333334
+      }
+    },
+    {
+      "cell": "initial_gap 20–40 m × ego_speed 100–120 kph",
+      "derived": {
+        "cut_in_speed": "93kph",
+        "lane_change_time": "3.436s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b008",
+      "params": {
+        "cut_in_start": "1.8s",
+        "ego_speed": "120kph",
+        "initial_gap": "34m",
+        "lateral_speed": "1.6mps",
+        "rel_speed": "27kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b008.passive.png",
+        "kpis": "kpis/cut_in_lht-b008.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 3.6,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 4.55,
+          "impact_speed_mps": 7.5,
+          "lead_entry_time_s": 3.6,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.17,
+          "min_thw_s": 0.01,
+          "min_ttc_s": 0.02
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b008/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b008.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 3.6,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 7.95,
+          "min_thw_s": 0.3,
+          "min_ttc_s": 2.81
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b008/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 25.833333333333336,
+        "cut_in_start": 1.8,
+        "ego_speed": 33.333333333333336,
+        "initial_gap": 34.0,
+        "lane_change_time": 3.4361249999999997,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.6,
+        "rel_speed": 7.5
+      }
+    },
+    {
+      "cell": "initial_gap 20–40 m × ego_speed 100–120 kph",
+      "derived": {
+        "cut_in_speed": "90kph",
+        "lane_change_time": "6.109s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b009",
+      "params": {
+        "cut_in_start": "1.1s",
+        "ego_speed": "112kph",
+        "initial_gap": "32.5m",
+        "lateral_speed": "0.9mps",
+        "rel_speed": "22kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b009.passive.png",
+        "kpis": "kpis/cut_in_lht-b009.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 4.25,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 5.35,
+          "impact_speed_mps": 6.11,
+          "lead_entry_time_s": 4.25,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.07,
+          "min_thw_s": 0.0,
+          "min_ttc_s": 0.01
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b009/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b009.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 4.25,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 13.53,
+          "min_thw_s": 0.57,
+          "min_ttc_s": null
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b009/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 25.000000000000004,
+        "cut_in_start": 1.1,
+        "ego_speed": 31.111111111111114,
+        "initial_gap": 32.5,
+        "lane_change_time": 6.108666666666666,
+        "lane_offset": 3.5,
+        "lateral_speed": 0.9,
+        "rel_speed": 6.111111111111112
+      }
+    },
+    {
+      "cell": "initial_gap 20–40 m × ego_speed 100–120 kph",
+      "derived": {
+        "cut_in_speed": "83kph",
+        "lane_change_time": "4.582s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b010",
+      "params": {
+        "cut_in_start": "2.3s",
+        "ego_speed": "111kph",
+        "initial_gap": "28.5m",
+        "lateral_speed": "1.2mps",
+        "rel_speed": "28kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b010.passive.png",
+        "kpis": "kpis/cut_in_lht-b010.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 4.65,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 4.45,
+          "impact_speed_mps": 7.78,
+          "lead_entry_time_s": null,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": null,
+          "min_thw_s": null,
+          "min_ttc_s": null
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b010/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b010.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": null,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": null,
+          "min_thw_s": null,
+          "min_ttc_s": null
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b010/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 23.055555555555557,
+        "cut_in_start": 2.3,
+        "ego_speed": 30.833333333333336,
+        "initial_gap": 28.5,
+        "lane_change_time": 4.5815,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.2,
+        "rel_speed": 7.777777777777779
+      }
+    },
+    {
+      "cell": "initial_gap 20–40 m × ego_speed 100–120 kph",
+      "derived": {
+        "cut_in_speed": "76kph",
+        "lane_change_time": "3.332s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b011",
+      "params": {
+        "cut_in_start": "1.8s",
+        "ego_speed": "114kph",
+        "initial_gap": "33.5m",
+        "lateral_speed": "1.65mps",
+        "rel_speed": "38kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b011.passive.png",
+        "kpis": "kpis/cut_in_lht-b011.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 3.55,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 3.4,
+          "impact_speed_mps": 10.56,
+          "lead_entry_time_s": null,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": null,
+          "min_thw_s": null,
+          "min_ttc_s": null
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b011/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b011.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": null,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": null,
+          "min_thw_s": null,
+          "min_ttc_s": null
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b011/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 21.111111111111114,
+        "cut_in_start": 1.8,
+        "ego_speed": 31.666666666666668,
+        "initial_gap": 33.5,
+        "lane_change_time": 3.332,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.65,
+        "rel_speed": 10.555555555555555
+      }
+    },
+    {
+      "cell": "initial_gap 20–40 m × ego_speed 100–120 kph",
+      "derived": {
+        "cut_in_speed": "73kph",
+        "lane_change_time": "5.236s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b012",
+      "params": {
+        "cut_in_start": "1s",
+        "ego_speed": "105kph",
+        "initial_gap": "37.5m",
+        "lateral_speed": "1.05mps",
+        "rel_speed": "32kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b012.passive.png",
+        "kpis": "kpis/cut_in_lht-b012.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 3.7,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 4.25,
+          "impact_speed_mps": 8.89,
+          "lead_entry_time_s": 3.7,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.12,
+          "min_thw_s": 0.0,
+          "min_ttc_s": 0.01
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b012/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b012.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 3.7,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 8.68,
+          "min_thw_s": 0.41,
+          "min_ttc_s": 3.55
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b012/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 20.27777777777778,
+        "cut_in_start": 1.0,
+        "ego_speed": 29.166666666666668,
+        "initial_gap": 37.5,
+        "lane_change_time": 5.236,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.05,
+        "rel_speed": 8.88888888888889
+      }
+    },
+    {
+      "cell": "initial_gap 40–60 m × ego_speed 80–100 kph",
+      "derived": {
+        "cut_in_speed": "63kph",
+        "lane_change_time": "3.792s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b013",
+      "params": {
+        "cut_in_start": "2.1s",
+        "ego_speed": "84kph",
+        "initial_gap": "44m",
+        "lateral_speed": "1.45mps",
+        "rel_speed": "21kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b013.passive.png",
+        "kpis": "kpis/cut_in_lht-b013.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 4.05,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 7.55,
+          "impact_speed_mps": 5.83,
+          "lead_entry_time_s": 4.05,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.14,
+          "min_thw_s": 0.01,
+          "min_ttc_s": 0.02
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b013/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b013.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 4.05,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 22.61,
+          "min_thw_s": 1.21,
+          "min_ttc_s": 15.94
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b013/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 17.5,
+        "cut_in_start": 2.1,
+        "ego_speed": 23.333333333333336,
+        "initial_gap": 44.0,
+        "lane_change_time": 3.7915862068965516,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.45,
+        "rel_speed": 5.833333333333334
+      }
+    },
+    {
+      "cell": "initial_gap 40–60 m × ego_speed 80–100 kph",
+      "derived": {
+        "cut_in_speed": "70kph",
+        "lane_change_time": "4.072s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b014",
+      "params": {
+        "cut_in_start": "2.3s",
+        "ego_speed": "92kph",
+        "initial_gap": "44.5m",
+        "lateral_speed": "1.35mps",
+        "rel_speed": "22kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b014.passive.png",
+        "kpis": "kpis/cut_in_lht-b014.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 4.4,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 7.3,
+          "impact_speed_mps": 6.11,
+          "lead_entry_time_s": 4.4,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.1,
+          "min_thw_s": 0.0,
+          "min_ttc_s": 0.02
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b014/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b014.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 4.4,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 20.37,
+          "min_thw_s": 0.99,
+          "min_ttc_s": 15.67
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b014/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 19.444444444444446,
+        "cut_in_start": 2.3,
+        "ego_speed": 25.555555555555557,
+        "initial_gap": 44.5,
+        "lane_change_time": 4.072444444444444,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.35,
+        "rel_speed": 6.111111111111112
+      }
+    },
+    {
+      "cell": "initial_gap 40–60 m × ego_speed 80–100 kph",
+      "derived": {
+        "cut_in_speed": "67kph",
+        "lane_change_time": "3.792s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b015",
+      "params": {
+        "cut_in_start": "2.2s",
+        "ego_speed": "98kph",
+        "initial_gap": "43.5m",
+        "lateral_speed": "1.45mps",
+        "rel_speed": "31kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b015.passive.png",
+        "kpis": "kpis/cut_in_lht-b015.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 4.15,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 5.05,
+          "impact_speed_mps": 8.61,
+          "lead_entry_time_s": 4.15,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.35,
+          "min_thw_s": 0.01,
+          "min_ttc_s": 0.04
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b015/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b015.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 4.15,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 8.08,
+          "min_thw_s": 0.41,
+          "min_ttc_s": 2.43
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b015/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 18.611111111111114,
+        "cut_in_start": 2.2,
+        "ego_speed": 27.222222222222225,
+        "initial_gap": 43.5,
+        "lane_change_time": 3.7915862068965516,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.45,
+        "rel_speed": 8.61111111111111
+      }
+    },
+    {
+      "cell": "initial_gap 40–60 m × ego_speed 80–100 kph",
+      "derived": {
+        "cut_in_speed": "77kph",
+        "lane_change_time": "6.468s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b016",
+      "params": {
+        "cut_in_start": "1.7s",
+        "ego_speed": "91kph",
+        "initial_gap": "47m",
+        "lateral_speed": "0.85mps",
+        "rel_speed": "14kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b016.passive.png",
+        "kpis": "kpis/cut_in_lht-b016.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 5.0,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 12.1,
+          "impact_speed_mps": 3.89,
+          "lead_entry_time_s": 5.0,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.08,
+          "min_thw_s": 0.0,
+          "min_ttc_s": 0.02
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b016/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b016.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 5.0,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 34.63,
+          "min_thw_s": 1.82,
+          "min_ttc_s": null
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b016/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 21.38888888888889,
+        "cut_in_start": 1.7,
+        "ego_speed": 25.27777777777778,
+        "initial_gap": 47.0,
+        "lane_change_time": 6.468,
+        "lane_offset": 3.5,
+        "lateral_speed": 0.85,
+        "rel_speed": 3.8888888888888893
+      }
+    },
+    {
+      "cell": "initial_gap 40–60 m × ego_speed 80–100 kph",
+      "derived": {
+        "cut_in_speed": "70kph",
+        "lane_change_time": "4.072s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b017",
+      "params": {
+        "cut_in_start": "1.8s",
+        "ego_speed": "89kph",
+        "initial_gap": "51m",
+        "lateral_speed": "1.35mps",
+        "rel_speed": "19kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b017.passive.png",
+        "kpis": "kpis/cut_in_lht-b017.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 3.9,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 9.65,
+          "impact_speed_mps": 5.28,
+          "lead_entry_time_s": 3.9,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.24,
+          "min_thw_s": 0.01,
+          "min_ttc_s": 0.05
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b017/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b017.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 3.9,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 33.35,
+          "min_thw_s": 1.67,
+          "min_ttc_s": 69.81
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b017/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 19.444444444444446,
+        "cut_in_start": 1.8,
+        "ego_speed": 24.722222222222225,
+        "initial_gap": 51.0,
+        "lane_change_time": 4.072444444444444,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.35,
+        "rel_speed": 5.277777777777778
+      }
+    },
+    {
+      "cell": "initial_gap 40–60 m × ego_speed 80–100 kph",
+      "derived": {
+        "cut_in_speed": "53kph",
+        "lane_change_time": "4.072s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b018",
+      "params": {
+        "cut_in_start": "2s",
+        "ego_speed": "88kph",
+        "initial_gap": "45.5m",
+        "lateral_speed": "1.35mps",
+        "rel_speed": "35kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b018.passive.png",
+        "kpis": "kpis/cut_in_lht-b018.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 4.1,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 4.7,
+          "impact_speed_mps": 9.72,
+          "lead_entry_time_s": 4.1,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.2,
+          "min_thw_s": 0.01,
+          "min_ttc_s": 0.02
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b018/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b018.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 4.1,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 5.61,
+          "min_thw_s": 0.36,
+          "min_ttc_s": 1.74
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b018/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 14.722222222222223,
+        "cut_in_start": 2.0,
+        "ego_speed": 24.444444444444446,
+        "initial_gap": 45.5,
+        "lane_change_time": 4.072444444444444,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.35,
+        "rel_speed": 9.722222222222223
+      }
+    },
+    {
+      "cell": "initial_gap 40–60 m × ego_speed 100–120 kph",
+      "derived": {
+        "cut_in_speed": "76kph",
+        "lane_change_time": "3.436s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b019",
+      "params": {
+        "cut_in_start": "1.4s",
+        "ego_speed": "106kph",
+        "initial_gap": "42m",
+        "lateral_speed": "1.6mps",
+        "rel_speed": "30kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b019.passive.png",
+        "kpis": "kpis/cut_in_lht-b019.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 3.2,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 5.05,
+          "impact_speed_mps": 8.33,
+          "lead_entry_time_s": 3.2,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.23,
+          "min_thw_s": 0.01,
+          "min_ttc_s": 0.03
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b019/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b019.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 3.2,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 15.51,
+          "min_thw_s": 0.69,
+          "min_ttc_s": 4.26
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b019/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 21.111111111111114,
+        "cut_in_start": 1.4,
+        "ego_speed": 29.444444444444446,
+        "initial_gap": 42.0,
+        "lane_change_time": 3.4361249999999997,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.6,
+        "rel_speed": 8.333333333333334
+      }
+    },
+    {
+      "cell": "initial_gap 40–60 m × ego_speed 100–120 kph",
+      "derived": {
+        "cut_in_speed": "62kph",
+        "lane_change_time": "3.332s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b020",
+      "params": {
+        "cut_in_start": "2.1s",
+        "ego_speed": "102kph",
+        "initial_gap": "59m",
+        "lateral_speed": "1.65mps",
+        "rel_speed": "40kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b020.passive.png",
+        "kpis": "kpis/cut_in_lht-b020.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 3.85,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 5.3,
+          "impact_speed_mps": 11.11,
+          "lead_entry_time_s": 3.85,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.54,
+          "min_thw_s": 0.02,
+          "min_ttc_s": 0.05
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b020/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b020.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 3.85,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 12.05,
+          "min_thw_s": 0.65,
+          "min_ttc_s": 2.57
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b020/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 17.222222222222225,
+        "cut_in_start": 2.1,
+        "ego_speed": 28.333333333333336,
+        "initial_gap": 59.0,
+        "lane_change_time": 3.332,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.65,
+        "rel_speed": 11.11111111111111
+      }
+    },
+    {
+      "cell": "initial_gap 60–80 m × ego_speed 80–100 kph",
+      "derived": {
+        "cut_in_speed": "50kph",
+        "lane_change_time": "3.927s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b021",
+      "params": {
+        "cut_in_start": "1.8s",
+        "ego_speed": "89kph",
+        "initial_gap": "72.5m",
+        "lateral_speed": "1.4mps",
+        "rel_speed": "39kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b021.passive.png",
+        "kpis": "kpis/cut_in_lht-b021.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 3.85,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 6.7,
+          "impact_speed_mps": 10.83,
+          "lead_entry_time_s": 3.85,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.32,
+          "min_thw_s": 0.01,
+          "min_ttc_s": 0.03
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b021/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b021.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 3.85,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 29.1,
+          "min_thw_s": 1.69,
+          "min_ttc_s": 5.59
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b021/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 13.888888888888891,
+        "cut_in_start": 1.8,
+        "ego_speed": 24.722222222222225,
+        "initial_gap": 72.5,
+        "lane_change_time": 3.927,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.4,
+        "rel_speed": 10.833333333333334
+      }
+    },
+    {
+      "cell": "initial_gap 60–80 m × ego_speed 80–100 kph",
+      "derived": {
+        "cut_in_speed": "54kph",
+        "lane_change_time": "5.236s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b022",
+      "params": {
+        "cut_in_start": "1.5s",
+        "ego_speed": "84kph",
+        "initial_gap": "61m",
+        "lateral_speed": "1.05mps",
+        "rel_speed": "30kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b022.passive.png",
+        "kpis": "kpis/cut_in_lht-b022.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 4.2,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 7.35,
+          "impact_speed_mps": 8.33,
+          "lead_entry_time_s": 4.2,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.07,
+          "min_thw_s": 0.0,
+          "min_ttc_s": 0.01
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b022/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b022.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 4.2,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 30.35,
+          "min_thw_s": 1.8,
+          "min_ttc_s": 14.49
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b022/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 15.000000000000002,
+        "cut_in_start": 1.5,
+        "ego_speed": 23.333333333333336,
+        "initial_gap": 61.0,
+        "lane_change_time": 5.236,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.05,
+        "rel_speed": 8.333333333333334
+      }
+    },
+    {
+      "cell": "initial_gap 60–80 m × ego_speed 80–100 kph",
+      "derived": {
+        "cut_in_speed": "66kph",
+        "lane_change_time": "3.665s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b023",
+      "params": {
+        "cut_in_start": "2.5s",
+        "ego_speed": "93kph",
+        "initial_gap": "71.5m",
+        "lateral_speed": "1.5mps",
+        "rel_speed": "27kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b023.passive.png",
+        "kpis": "kpis/cut_in_lht-b023.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 4.4,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 9.55,
+          "impact_speed_mps": 7.5,
+          "lead_entry_time_s": 4.4,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.14,
+          "min_thw_s": 0.01,
+          "min_ttc_s": 0.02
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b023/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b023.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 4.4,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 38.14,
+          "min_thw_s": 1.91,
+          "min_ttc_s": 13.22
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b023/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 18.333333333333336,
+        "cut_in_start": 2.5,
+        "ego_speed": 25.833333333333336,
+        "initial_gap": 71.5,
+        "lane_change_time": 3.6652,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.5,
+        "rel_speed": 7.5
+      }
+    },
+    {
+      "cell": "initial_gap 60–80 m × ego_speed 80–100 kph",
+      "derived": {
+        "cut_in_speed": "54kph",
+        "lane_change_time": "3.436s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b024",
+      "params": {
+        "cut_in_start": "2.6s",
+        "ego_speed": "87kph",
+        "initial_gap": "65.5m",
+        "lateral_speed": "1.6mps",
+        "rel_speed": "33kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b024.passive.png",
+        "kpis": "kpis/cut_in_lht-b024.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 4.4,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 7.15,
+          "impact_speed_mps": 9.17,
+          "lead_entry_time_s": 4.4,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.27,
+          "min_thw_s": 0.01,
+          "min_ttc_s": 0.03
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b024/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b024.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 4.4,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 24.37,
+          "min_thw_s": 1.37,
+          "min_ttc_s": 5.52
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b024/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 15.0,
+        "cut_in_start": 2.6,
+        "ego_speed": 24.166666666666668,
+        "initial_gap": 65.5,
+        "lane_change_time": 3.4361249999999997,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.6,
+        "rel_speed": 9.166666666666668
+      }
+    },
+    {
+      "cell": "initial_gap 60–80 m × ego_speed 80–100 kph",
+      "derived": {
+        "cut_in_speed": "70kph",
+        "lane_change_time": "4.229s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b025",
+      "params": {
+        "cut_in_start": "2.8s",
+        "ego_speed": "94kph",
+        "initial_gap": "63m",
+        "lateral_speed": "1.3mps",
+        "rel_speed": "24kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b025.passive.png",
+        "kpis": "kpis/cut_in_lht-b025.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 5.0,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 9.45,
+          "impact_speed_mps": 6.67,
+          "lead_entry_time_s": 5.0,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.24,
+          "min_thw_s": 0.01,
+          "min_ttc_s": 0.04
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b025/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b025.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 5.0,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 32.88,
+          "min_thw_s": 1.58,
+          "min_ttc_s": 22.58
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b025/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 19.444444444444443,
+        "cut_in_start": 2.8,
+        "ego_speed": 26.11111111111111,
+        "initial_gap": 63.0,
+        "lane_change_time": 4.2290769230769225,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.3,
+        "rel_speed": 6.666666666666667
+      }
+    },
+    {
+      "cell": "initial_gap 60–80 m × ego_speed 80–100 kph",
+      "derived": {
+        "cut_in_speed": "65kph",
+        "lane_change_time": "3.665s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b026",
+      "params": {
+        "cut_in_start": "2.5s",
+        "ego_speed": "94kph",
+        "initial_gap": "61.5m",
+        "lateral_speed": "1.5mps",
+        "rel_speed": "29kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b026.passive.png",
+        "kpis": "kpis/cut_in_lht-b026.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 4.4,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 7.65,
+          "impact_speed_mps": 8.05,
+          "lead_entry_time_s": 4.4,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.16,
+          "min_thw_s": 0.01,
+          "min_ttc_s": 0.02
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b026/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b026.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 4.4,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 26.9,
+          "min_thw_s": 1.31,
+          "min_ttc_s": 7.81
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b026/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 18.055555555555557,
+        "cut_in_start": 2.5,
+        "ego_speed": 26.11111111111111,
+        "initial_gap": 61.5,
+        "lane_change_time": 3.6652,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.5,
+        "rel_speed": 8.055555555555555
+      }
+    },
+    {
+      "cell": "initial_gap 60–80 m × ego_speed 100–120 kph",
+      "derived": {
+        "cut_in_speed": "73kph",
+        "lane_change_time": "4.582s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b027",
+      "params": {
+        "cut_in_start": "1s",
+        "ego_speed": "103kph",
+        "initial_gap": "69.5m",
+        "lateral_speed": "1.2mps",
+        "rel_speed": "30kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b027.passive.png",
+        "kpis": "kpis/cut_in_lht-b027.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 3.35,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 8.35,
+          "impact_speed_mps": 8.33,
+          "lead_entry_time_s": 3.35,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.25,
+          "min_thw_s": 0.01,
+          "min_ttc_s": 0.03
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b027/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b027.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 3.35,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 42.0,
+          "min_thw_s": 1.95,
+          "min_ttc_s": 15.45
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b027/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 20.27777777777778,
+        "cut_in_start": 1.0,
+        "ego_speed": 28.61111111111111,
+        "initial_gap": 69.5,
+        "lane_change_time": 4.5815,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.2,
+        "rel_speed": 8.333333333333334
+      }
+    },
+    {
+      "cell": "initial_gap 60–80 m × ego_speed 100–120 kph",
+      "derived": {
+        "cut_in_speed": "92kph",
+        "lane_change_time": "4.072s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b028",
+      "params": {
+        "cut_in_start": "2.4s",
+        "ego_speed": "119kph",
+        "initial_gap": "74m",
+        "lateral_speed": "1.35mps",
+        "rel_speed": "27kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b028.passive.png",
+        "kpis": "kpis/cut_in_lht-b028.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 4.5,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 9.9,
+          "impact_speed_mps": 7.5,
+          "lead_entry_time_s": 4.5,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.05,
+          "min_thw_s": 0.0,
+          "min_ttc_s": 0.01
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b028/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b028.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 4.5,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 42.35,
+          "min_thw_s": 1.53,
+          "min_ttc_s": 16.01
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b028/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 25.555555555555557,
+        "cut_in_start": 2.4,
+        "ego_speed": 33.05555555555556,
+        "initial_gap": 74.0,
+        "lane_change_time": 4.072444444444444,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.35,
+        "rel_speed": 7.5
+      }
+    },
+    {
+      "cell": "initial_gap 60–80 m × ego_speed 100–120 kph",
+      "derived": {
+        "cut_in_speed": "67kph",
+        "lane_change_time": "3.234s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b029",
+      "params": {
+        "cut_in_start": "2.2s",
+        "ego_speed": "106kph",
+        "initial_gap": "70m",
+        "lateral_speed": "1.7mps",
+        "rel_speed": "39kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b029.passive.png",
+        "kpis": "kpis/cut_in_lht-b029.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 3.9,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 6.45,
+          "impact_speed_mps": 10.83,
+          "lead_entry_time_s": 3.9,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.54,
+          "min_thw_s": 0.02,
+          "min_ttc_s": 0.05
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b029/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b029.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 3.9,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 24.06,
+          "min_thw_s": 1.15,
+          "min_ttc_s": 4.36
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b029/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 18.611111111111114,
+        "cut_in_start": 2.2,
+        "ego_speed": 29.444444444444446,
+        "initial_gap": 70.0,
+        "lane_change_time": 3.234,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.7,
+        "rel_speed": 10.833333333333334
+      }
+    },
+    {
+      "cell": "initial_gap 60–80 m × ego_speed 100–120 kph",
+      "derived": {
+        "cut_in_speed": "91kph",
+        "lane_change_time": "5.236s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b030",
+      "params": {
+        "cut_in_start": "2.9s",
+        "ego_speed": "114kph",
+        "initial_gap": "74.5m",
+        "lateral_speed": "1.05mps",
+        "rel_speed": "23kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b030.passive.png",
+        "kpis": "kpis/cut_in_lht-b030.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 5.6,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 11.7,
+          "impact_speed_mps": 6.39,
+          "lead_entry_time_s": 5.6,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.01,
+          "min_thw_s": 0.0,
+          "min_ttc_s": 0.0
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b030/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b030.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 5.6,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 43.65,
+          "min_thw_s": 1.71,
+          "min_ttc_s": 230.97
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b030/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 25.27777777777778,
+        "cut_in_start": 2.9,
+        "ego_speed": 31.666666666666668,
+        "initial_gap": 74.5,
+        "lane_change_time": 5.236,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.05,
+        "rel_speed": 6.388888888888889
+      }
+    },
+    {
+      "cell": "initial_gap 60–80 m × ego_speed 100–120 kph",
+      "derived": {
+        "cut_in_speed": "80kph",
+        "lane_change_time": "4.781s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b031",
+      "params": {
+        "cut_in_start": "1.4s",
+        "ego_speed": "112kph",
+        "initial_gap": "77.5m",
+        "lateral_speed": "1.15mps",
+        "rel_speed": "32kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b031.passive.png",
+        "kpis": "kpis/cut_in_lht-b031.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 3.85,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 8.75,
+          "impact_speed_mps": 8.89,
+          "lead_entry_time_s": 3.85,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.1,
+          "min_thw_s": 0.0,
+          "min_ttc_s": 0.01
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b031/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b031.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 3.85,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 45.43,
+          "min_thw_s": 1.85,
+          "min_ttc_s": 14.38
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b031/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 22.222222222222225,
+        "cut_in_start": 1.4,
+        "ego_speed": 31.111111111111114,
+        "initial_gap": 77.5,
+        "lane_change_time": 4.780695652173914,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.15,
+        "rel_speed": 8.88888888888889
+      }
+    },
+    {
+      "cell": "initial_gap 60–80 m × ego_speed 100–120 kph",
+      "derived": {
+        "cut_in_speed": "84kph",
+        "lane_change_time": "5.498s",
+        "lane_offset": "3.5m"
+      },
+      "healthy": true,
+      "id": "cut_in_lht-b032",
+      "params": {
+        "cut_in_start": "1.4s",
+        "ego_speed": "111kph",
+        "initial_gap": "67.5m",
+        "lateral_speed": "1mps",
+        "rel_speed": "27kph"
+      },
+      "passive": {
+        "birdseye": "birdseye/cut_in_lht-b032.passive.png",
+        "kpis": "kpis/cut_in_lht-b032.passive.json",
+        "lane_events": {
+          "Ego": [],
+          "Target": [
+            {
+              "from": 2,
+              "t": 4.2,
+              "to": 3
+            }
+          ]
+        },
+        "summary": {
+          "aeb": false,
+          "collision": true,
+          "contact_time_s": 9.0,
+          "impact_speed_mps": 7.5,
+          "lead_entry_time_s": 4.2,
+          "max_decel_mps2": 0.0,
+          "min_gap_m": 0.32,
+          "min_thw_s": 0.01,
+          "min_ttc_s": 0.04
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b032/passive/sim.csv"
+      },
+      "problems": [],
+      "reference": {
+        "kpis": "kpis/cut_in_lht-b032.reference.json",
+        "summary": {
+          "aeb": false,
+          "collision": false,
+          "contact_time_s": null,
+          "impact_speed_mps": null,
+          "lead_entry_time_s": 4.2,
+          "max_decel_mps2": 4.0,
+          "min_gap_m": 41.12,
+          "min_thw_s": 1.69,
+          "min_ttc_s": 37.5
+        },
+        "trajectory": ".cache/runs/REQ-17/cut_in_lht-b032/reference/sim.csv"
+      },
+      "source": "generated",
+      "values": {
+        "cut_in_speed": 23.333333333333336,
+        "cut_in_start": 1.4,
+        "ego_speed": 30.833333333333336,
+        "initial_gap": 67.5,
+        "lane_change_time": 5.4978,
+        "lane_offset": 3.5,
+        "lateral_speed": 1.0,
+        "rel_speed": 7.5
+      }
+    }
+  ],
+  "diff": [],
+  "esmini_version": "v3.13.0",
+  "exit_code": 0,
+  "family": "highway/cut_in_lht",
+  "filters": {},
+  "gate_failures": [],
+  "id": "REQ-17",
+  "kind": "new_family",
+  "next": "validity.yaml を書いてから `python -m src evaluate`",
+  "policy_violations": [],
+  "requested": [
+    "initial_gap 20–40 m × ego_speed 80–100 kph",
+    "initial_gap 20–40 m × ego_speed 100–120 kph",
+    "initial_gap 40–60 m × ego_speed 80–100 kph",
+    "initial_gap 40–60 m × ego_speed 100–120 kph",
+    "initial_gap 60–80 m × ego_speed 80–100 kph",
+    "initial_gap 60–80 m × ego_speed 100–120 kph"
+  ],
+  "seed": 170933498410018,
+  "status": "awaiting_validity",
+  "suts": {
+    "baseline": "v3.3",
+    "candidate": "v3.4",
+    "reference": "reference"
+  }
+}
