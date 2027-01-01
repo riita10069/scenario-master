@@ -29,9 +29,10 @@ BASE_BRANCH = "main"
 DEFAULT_REPO = "riita10069/scenario-master"
 CHANGED_LIST = "changed_files.txt"
 SAFETY_APPROVER = "@riita10069"  # demo stand-in for @a-sha/safety (see .github/CODEOWNERS)
-# needs_human / disagreement are published as draft PRs so humans can judge with the evidence.
-PUBLISHABLE = ("ok", "needs_human", "disagreement")
-STATUS_JA = {"ok": "合格", "needs_human": "要人間判断（ポリシー）", "disagreement": "要人間判断（L3/L5 不一致）"}
+# ai_escalated (the AI asked for a human) is published as a draft PR so humans can judge with the evidence.
+PUBLISHABLE = ("ok", "ai_escalated")
+CLASSES = ("in_range", "out_of_range", "new_family")
+STATUS_JA = {"ok": "合格", "ai_escalated": "要人間判断（AI が自信なし）"}
 VERDICT_JA = {"REGRESSION_SUSPECTED": "回帰の疑いあり", "NO_REGRESSION": "回帰なし", "INSUFFICIENT": "データ不足で判断保留"}
 
 
@@ -120,56 +121,54 @@ class GitHub:
 
 
 def labels(report: dict) -> list[str]:
-    out = ["in-range"] if report["class"] == "in_range" else ["out-of-range", "needs-safety-approval"]
+    out = {"in_range": ["in-range"], "out_of_range": ["out-of-range", "needs-safety-approval"],
+           "new_family": ["new-family", "needs-safety-approval"]}[report["class"]]
     return out + ([] if report["status"] == "ok" else ["needs-human"])
 
 
 def _counts(report: dict) -> str:
-    n = report.get("counts") or {}
-    if not n:
-        return "—"
-    return (f"生成 {n['generated']} / 制約で事前除外 {n['excluded_by_constraint']} / シミュレーション前に棄却 "
-            f"{n['discarded_pre_sim']} / シミュレーション {n['simulated']} / 棄却 {n['rejected']} / 有効 {n['valid']}")
+    n = report["counts"]
+    return (f"生成 {n['generated']} / 汎用ゲートで除外 {n['discarded_by_gates']} / AI が意味なしと判定 {n['meaningless']} / "
+            f"SUT 評価 {n['evaluated']} / ライブラリ追加 {n['valid']}")
 
 
 def _fail_delta(reg: dict) -> str:
-    measured = [c for c in reg.get("cells", []) if "baseline" in c]
-    if not measured:
+    if not reg["cells"]:
         return "—"
-    return f"{sum(c['baseline']['fail'] for c in measured)} → {sum(c['candidate']['fail'] for c in measured)} 件"
+    return (f"{reg['baseline']} {sum(c['baseline']['fail'] for c in reg['cells'])} 件 → "
+            f"{reg['candidate']} {sum(c['candidate']['fail'] for c in reg['cells'])} 件")
 
 
 def _coverage_delta(cov: dict) -> str:
-    before = {c["label"]: c["hits"] for c in cov.get("before", [])}
-    after = {c["label"]: c for c in cov.get("after", [])}
-    req = [after[label] for label in cov.get("requested", []) if label in after]
+    before = {c["label"]: c["hits"] for c in cov["before"]}
+    after = {c["label"]: c for c in cov["after"]}
+    req = [after[label] for label in cov["requested"] if label in after]
     parts = []
     if req:
         reached = sum(c["hits"] >= c["target"] for c in req)
         parts.append(f"要求 {len(req)} セル: 有効 {sum(before.get(c['label'], 0) for c in req)} → "
                      f"{sum(c['hits'] for c in req)} 件（目標到達 {reached}/{len(req)}）")
-    if "weighted_before" in cov and "weighted_after" in cov:
-        parts.append(f"重み付きカバレッジ {cov['weighted_before']:.3f} → {cov['weighted_after']:.3f}")
-    return "、".join(parts) or "—"
+    parts.append(f"重み付きカバレッジ {cov['weighted_before']:.3f} → {cov['weighted_after']:.3f}")
+    return "、".join(parts)
 
 
 def summary_block(report: dict) -> str:
-    reg = report.get("regression") or {}
-    verdict = report.get("verdict")
-    label_note = (f"`out-of-range` `needs-safety-approval`: 承認済み論理空間の変更を含むため、安全承認者 "
-                  f"{SAFETY_APPROVER} の承認が必須" if report["class"] == "out_of_range"
-                  else "`in-range`: 承認済み論理空間の範囲内（concrete の追加のみ）。通常レビュー 1 名でマージ可")
+    reg, ai = report["regression"], report["ai"]
+    label_note = {"out_of_range": f"`out-of-range` `needs-safety-approval`: 承認済み論理空間の変更を含むため、安全承認者 "
+                                  f"{SAFETY_APPROVER} の承認が必須",
+                  "new_family": f"`new-family` `needs-safety-approval`: 新しいファミリーのベースライン。安全承認者 "
+                                f"{SAFETY_APPROVER} の承認が必須",
+                  "in_range": "`in-range`: 承認済み論理空間の範囲内（concrete の追加のみ）。通常レビュー 1 名でマージ可"}[report["class"]]
     if report["status"] != "ok":
-        label_note += "／`needs-human`: ファクトリーが自動修正を止めました。人間の判断が必要です（draft PR）"
+        label_note += "／`needs-human`: AI が自分の判定に自信がないため、人の判断を求めています（draft PR）"
     rows = [
-        ("結果", f"{STATUS_JA[report['status']]}（exit {report.get('exit_code', '—')}）"),
-        ("回帰判定", f"**{verdict}**（{VERDICT_JA[verdict]}）{reg['baseline']} → {reg['candidate']}"
-                    if verdict else "—（回帰比較なし）"),
+        ("結果", f"{STATUS_JA[report['status']]}（exit {report['exit_code']}）"),
+        ("回帰判定（AI）", f"**{reg['verdict']}**（{VERDICT_JA[reg['verdict']]}）{reg['baseline']} → {reg['candidate']}"),
+        ("AI の確信度", {"high": "高", "medium": "中", "low": "低"}[ai["confidence"]]),
         ("分類", f"`{report['class']}`"),
         ("件数", _counts(report)),
-        ("FAIL（期待値違反）", _fail_delta(reg)),
-        ("カバレッジ", _coverage_delta(report.get("coverage") or {})),
-        ("L5（画像による AI 監査）", f"`{(report.get('l5') or {}).get('status', '—')}`"),
+        ("SUT が期待に反した件数（AI 判定）", _fail_delta(reg)),
+        ("カバレッジ", _coverage_delta(report["coverage"])),
         ("ラベル", label_note),
     ]
     return "| 項目 | 内容 |\n|---|---|\n" + "\n".join(f"| {k} | {v} |" for k, v in rows)
@@ -178,12 +177,19 @@ def summary_block(report: dict) -> str:
 def pr_body(req_id: str, report: dict, req_dir: Path, repo: str, commit_sha: str) -> str:
     rationale = _read(req_dir / "rationale.md").strip()
     report_md = _read(req_dir / "report.md").strip()
-    images = "\n\n".join(
-        f"![{p.stem}](https://raw.githubusercontent.com/{repo}/{commit_sha}/{p.as_posix()})"
-        for p in sorted((req_dir / "birdseye").glob("*.png")))
+    raw = f"https://raw.githubusercontent.com/{repo}/{commit_sha}/{req_dir.as_posix()}"
+    reg = report["regression"]
+    shots = []
+    for c in report["concretes"]:
+        pics = " ".join(f"![{c['id']} {v}]({raw}/birdseye/{c['id']}.{v}.png)"
+                        for v in ("passive", reg["baseline"], reg["candidate"]) if (req_dir / "birdseye" / f"{c['id']}.{v}.png").exists())
+        shots.append(f"**{c['id']}**（{c['cell']}、期待 `{c['class']}`）\n\n{pics}")
     parts = [f"## 要約 {req_id}", summary_block(report),
-             "合否は CI の `gate` が決定的に判定します（LLM は判定しません）。",
-             "## エビデンス（俯瞰図）", images or "（なし）",
+             "意味のある試験かどうかと SUT の合否は、エージェントが esmini の実行結果（鳥瞰図・KPI）を見て判断しました"
+             "（`validity.yaml`、`verdict.yaml`）。機械が確認したのはファミリーによらない汎用ゲート（L0–L4）と再現性です。"
+             "最終判断は承認者が行います。",
+             "## 鳥瞰図（受動の自車 / 基準 SUT / 候補 SUT）",
+             f"<details><summary>{len(shots)} 件を表示</summary>\n\n" + "\n\n".join(shots) + "\n\n</details>" if shots else "（なし）",
              "## 判断根拠（rationale.md）", rationale or "（なし）",
              "## ファクトリー報告（report.md）",
              f"<details><summary>report.md を表示</summary>\n\n{report_md}\n\n</details>",
@@ -195,21 +201,17 @@ def pr_body(req_id: str, report: dict, req_dir: Path, repo: str, commit_sha: str
 
 
 def issue_comment(report: dict, pr_url: str) -> str:
-    reg = report.get("regression") or {}
-    cells = reg.get("cells", [])
-    lines = []
+    reg = report["regression"]
+    lines = [f"{reg['candidate']} で悪化したか（{reg['baseline']} 比、エージェントの判定）: **{VERDICT_JA[reg['verdict']]}**"
+             "（※ SUT はデモ用のモックで、実車の結果ではありません）。", reg["reason"]]
+    cells = [c for c in reg["cells"] if c["ai"]]
     if cells:
-        worse = sum(c["verdict"] == "REGRESSION_SUSPECTED" for c in cells)
-        lines.append(f"{reg['candidate']} で悪化したか（{reg['baseline']} 比）: 依頼の {len(cells)} 条件中 {worse} 条件で"
-                     "悪化の疑いあり（※ SUT はデモ用のモックで、実車の結果ではありません）。")
-        lines.append("／".join(f"{c['cell']}: {VERDICT_JA[c['verdict']]}" for c in cells))
-    else:
-        lines.append("今回の依頼では SUT バージョン間の比較は行っていません。")
+        lines.append("／".join(f"{c['cell']}: {VERDICT_JA[c['ai']['verdict']]}" for c in cells))
     lines.append(f"詳細と根拠: {pr_url}")
     if report["status"] != "ok":
-        lines.append(f"ファクトリーの結果が `{report['status']}` のため、人間の判断が必要です（needs-human、draft PR）。")
-    elif report["class"] == "out_of_range":
-        lines.append("論理空間の変更を含むため、安全担当の承認待ちです。")
+        lines.append("エージェントが判定に自信がないため、人の判断が必要です（needs-human、draft PR）。")
+    elif report["class"] != "in_range":
+        lines.append("論理空間の変更（または新しいファミリー）を含むため、安全担当の承認待ちです。")
     else:
         lines.append("承認済みの範囲内なので、gate 通過後に通常レビューで承認・マージされる見込みです。")
     return "\n".join(lines)
@@ -228,10 +230,10 @@ def _fail(req_id: str, message: str) -> int:
 def publish(req_id: str, dry_run: bool = False) -> int:
     req_dir = Path("evidence/requests") / req_id
     if not (req_dir / "request.yaml").is_file() or not (req_dir / "report.json").is_file():
-        return _fail(req_id, f"{req_dir}: request.yaml and report.json are required (run `python -m src run` first)")
+        return _fail(req_id, f"{req_dir}: request.yaml and report.json are required (run and finalize first)")
     request = yamlio.load(req_dir / "request.yaml")
     report = json.loads(_read(req_dir / "report.json"))
-    if report.get("status") not in PUBLISHABLE or report.get("class") not in ("in_range", "out_of_range"):
+    if report.get("status") not in PUBLISHABLE or report.get("class") not in CLASSES:
         return _fail(req_id, f"report.json status `{report.get('status')}` is not publishable {PUBLISHABLE}")
 
     paths = changed_files(req_dir, request["family"])

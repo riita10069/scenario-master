@@ -19,14 +19,16 @@ def _git(cwd: Path, *args: str) -> None:
 
 def _report(status: str = "ok", cls: str = "in_range") -> dict:
     return {"id": REQ, "class": cls, "status": status, "exit_code": 0, "verdict": "NO_REGRESSION",
-            "counts": {"generated": 4, "excluded_by_constraint": 0, "discarded_pre_sim": 1, "simulated": 3,
-                       "rejected": 1, "valid": 2},
-            "regression": {"baseline": "v3.3", "candidate": "v3.4", "verdict": "NO_REGRESSION",
-                           "cells": [{"cell": "initial_gap 10–20 m", "n": 2, "verdict": "NO_REGRESSION"}]},
+            "counts": {"generated": 4, "excluded_by_constraint": 0, "discarded_by_gates": 1, "healthy": 3,
+                       "meaningless": 1, "evaluated": 2, "valid": 2},
+            "concretes": [{"id": "REQ-41-c001", "cell": "c1", "class": "cc_driver"}],
+            "regression": {"baseline": "v3.3", "candidate": "v3.4", "verdict": "NO_REGRESSION", "reason": "差なし",
+                           "cells": [{"cell": "c1", "n": 2, "baseline": {"fail": 0}, "candidate": {"fail": 0},
+                                      "ai": {"verdict": "NO_REGRESSION", "reason": "差なし"}}]},
+            "ai": {"confidence": "high", "needs_human": False},
             "coverage": {"before": [{"label": "c1", "hits": 0, "target": 2}],
                          "after": [{"label": "c1", "hits": 2, "target": 2}], "requested": ["c1"],
-                         "weighted_before": 0.1, "weighted_after": 0.25},
-            "l5": {"status": "done"}}
+                         "weighted_before": 0.1, "weighted_after": 0.25}}
 
 
 @pytest.fixture
@@ -51,7 +53,7 @@ def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     (req / "report.json").write_text(json.dumps(_report()), encoding="utf-8")
     (req / "report.md").write_text("# レポート\n", encoding="utf-8")
     (req / "rationale.md").write_text("根拠\n", encoding="utf-8")
-    (req / "birdseye/REQ-41-c001.png").write_bytes(PNG)
+    (req / "birdseye/REQ-41-c001.passive.png").write_bytes(PNG)
     (fam / "concrete/REQ-41-c001.osc").write_text("new\n", encoding="utf-8")
     (fam / "concrete/OLD.osc").unlink()
     (tmp_path / "library/other/x.osc").write_text("changed outside the family\n", encoding="utf-8")
@@ -69,7 +71,7 @@ def test_changed_files_scope_includes_deletions_and_excludes_other_families(repo
     assert paths == sorted(paths)
     assert "library/highway/cut_in_lht/concrete/OLD.osc" in paths          # deletion
     assert "library/highway/cut_in_lht/concrete/REQ-41-c001.osc" in paths
-    assert f"evidence/requests/{REQ}/birdseye/REQ-41-c001.png" in paths
+    assert f"evidence/requests/{REQ}/birdseye/REQ-41-c001.passive.png" in paths
     assert "coverage/SUMMARY.md" in paths
     assert "library/other/x.osc" not in paths
 
@@ -93,7 +95,7 @@ def test_stale_token_exits_5_mirrors_outputs_and_writes_nothing(repo: Path, tmp_
     listed = (out / github.CHANGED_LIST).read_text(encoding="utf-8").split()
     assert "library/highway/cut_in_lht/concrete/OLD.osc" in listed
     assert not (out / "library/highway/cut_in_lht/concrete/OLD.osc").exists()
-    assert (out / f"evidence/requests/{REQ}/birdseye/REQ-41-c001.png").read_bytes() == PNG
+    assert (out / f"evidence/requests/{REQ}/birdseye/REQ-41-c001.passive.png").read_bytes() == PNG
 
 
 def test_dry_run_flow_and_body(repo: Path, capsys: pytest.CaptureFixture) -> None:
@@ -104,7 +106,7 @@ def test_dry_run_flow_and_body(repo: Path, capsys: pytest.CaptureFixture) -> Non
     assert "PUT /repos/riita10069/scenario-master/issues/0/labels" in out
     assert json.loads(out.strip().splitlines()[-1])["labels"] == ["in-range"]
     body = github.pr_body(REQ, _report(), Path("evidence/requests") / REQ, "o/r", "abc")
-    assert f"https://raw.githubusercontent.com/o/r/abc/evidence/requests/{REQ}/birdseye/REQ-41-c001.png" in body
+    assert f"https://raw.githubusercontent.com/o/r/abc/evidence/requests/{REQ}/birdseye/REQ-41-c001.passive.png" in body
     assert "<details>" in body
     assert "POST /repos/riita10069/scenario-master/issues/41/comments" in out
 
@@ -121,7 +123,8 @@ def test_baseline_request_without_issue_skips_issue_comment(repo: Path, capsys: 
 @pytest.mark.parametrize("status,cls,expected", [
     ("ok", "in_range", ["in-range"]),
     ("ok", "out_of_range", ["out-of-range", "needs-safety-approval"]),
-    ("disagreement", "in_range", ["in-range", "needs-human"]),
+    ("ai_escalated", "in_range", ["in-range", "needs-human"]),
+    ("ok", "new_family", ["new-family", "needs-safety-approval"]),
 ])
 def test_labels(status: str, cls: str, expected: list[str]) -> None:
     assert github.labels(_report(status, cls)) == expected
@@ -129,5 +132,5 @@ def test_labels(status: str, cls: str, expected: list[str]) -> None:
 
 def test_gate_rejected_is_not_publishable(repo: Path) -> None:
     path = Path("evidence/requests") / REQ / "report.json"
-    path.write_text(json.dumps(_report(status="gate_rejected")), encoding="utf-8")
+    path.write_text(json.dumps(_report(status="rejected")), encoding="utf-8")
     assert github.publish(REQ, dry_run=True) == INPUT_ERROR

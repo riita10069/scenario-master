@@ -16,7 +16,10 @@ label source:freshness         c5def5 "依頼元: 鮮度点検（定期実行）
 label in-range                 0e8a16 "承認済み論理空間の範囲内（concrete 追加のみ）"
 label out-of-range             d93f0b "論理空間の変更を含む"
 label needs-safety-approval    b60205 "安全承認者のレビューが必須"
-label needs-human              fbca04 "ファクトリーが自動修正を停止。人間の判断が必要"
+label needs-human              fbca04 "人間の判断が必要（ポリシー違反、または AI が自信なし）"
+label new-family               5319e7 "新しいファミリーのベースライン"
+label ai-review:pass           0e8a16 "独立 AI 審査（Agents API outcome）: 合格"
+label ai-review:needs-revision e99695 "独立 AI 審査（Agents API outcome）: 要修正のまま"
 
 existing=$(gh api "repos/$REPO/rulesets" --jq '.[] | select(.name=="main-protection") | .id')
 method=POST; path="repos/$REPO/rulesets"

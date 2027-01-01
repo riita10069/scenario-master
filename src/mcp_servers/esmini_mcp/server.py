@@ -48,8 +48,9 @@ def run_counterfactual(ir_json_path: str, out_dir: str, intervention: str = "no_
 @server.tool()
 @_reported
 def extract_kpis(trajectory_csv: str, testcase_path: str, xodr_path: str) -> dict[str, Any]:
-    """KPIs of a run: min_ttc_s, min_gap_m, min_thw_s, max_decel_mps2, collision, cut_in_time_s,
-    final_lane_error_m, road_end_reached, speed_jump (+ impact_speed_mps, aeb, artefact, criteria, recorded)."""
+    """Family-independent KPIs of a run: min_ttc_s, min_gap_m, min_thw_s, max_decel_mps2, aeb, collision,
+    impact_speed_mps, lead_entry_time_s, lane_events, duration_s, health facts (overlap_at_start, off_road,
+    road_end_reached, speed_jump, artefact), the testcase criteria and the recorded() values."""
     return kpis.extract_kpis(runner.resolve_path(trajectory_csv), runner.resolve_path(testcase_path),
                              runner.resolve_path(xodr_path))
 
@@ -59,6 +60,16 @@ def extract_kpis(trajectory_csv: str, testcase_path: str, xodr_path: str) -> dic
 def render_birdseye_png(trajectory_csv: str, xodr_path: str, out_png: str, title: str) -> dict[str, Any]:
     """Deterministic bird's-eye PNG (road from odrplot, footprints at key frames). Returns {png, sha256}."""
     return birdseye.render_birdseye_png(trajectory_csv, xodr_path, out_png, title)
+
+
+@server.tool()
+@_reported
+def sample_trajectory(trajectory_csv: str, times_s: list[float]) -> dict[str, Any]:
+    """Numbers behind the picture: lane, s, lateral offset and speed of every actor at the frames nearest to
+    `times_s`, plus the Ego-Target bumper gap (positive when the Target is ahead) and whether they share a lane."""
+    csv_path = runner.resolve_path(trajectory_csv)
+    return {"samples": kpis.sample(kpis.load_trajectory(csv_path), kpis.geometry(csv_path.parent / kpis.SCENARIO_FILE),
+                                   times_s)}
 
 
 def main() -> None:

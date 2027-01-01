@@ -31,7 +31,7 @@
         "command": "/workspace/venv/bin/python",
         "args": ["-m", "src.mcp_servers.esmini_mcp"],
         "cwd": "/workspace/repo",
-        "env_vars": ["SF_OPENAI_KEY", "ESMINI_BIN"]
+        "env_vars": ["ESMINI_BIN"]
       },
       "required": true
     },

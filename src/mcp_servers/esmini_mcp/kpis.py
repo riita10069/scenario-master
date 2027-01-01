@@ -1,8 +1,9 @@
-"""Trajectory measures of one esmini run (ported from demo-baseline factory/esmini.py + gate.py post checks).
+"""Trajectory measures of one esmini run: family-independent KPIs and simulator-health facts.
 
-Pure functions over the dat2csv --extended trajectory; importable by the gates (L3) without running
-the simulator. Bumper gaps use the vehicle boxes of the scenario that produced the trajectory
+Pure functions over the dat2csv --extended trajectory; importable by the factory without running the
+simulator. Bumper gaps use the vehicle boxes of the scenario that produced the trajectory
 (<csv dir>/scenario.xosc, written by runner.run_scenario). Thresholds come from profile/gates.yaml `kpi.*`.
+Nothing here decides whether a run is a meaningful test; the AI reads these facts and the birdseye image.
 """
 from __future__ import annotations
 
@@ -88,10 +89,9 @@ def artefact(rows: Rows, g: dict) -> dict[str, Any] | None:
     return None
 
 
-def road_end_reached(rows: Rows, xodr_path: Path | str, g: dict) -> bool:
-    """Any actor ends within the margin of the end of a road that has no successor (old post-sim F7)."""
+def road_end_reached(rows: Rows, roads: dict, g: dict) -> bool:
+    """Any actor ends within the margin of the end of a road that has no successor."""
     margin = yamlio.gate(g, "kpi.road_end_margin_m")
-    roads = xodr.load(xodr_path).roads
     for traj in rows.values():
         road = roads[traj[-1]["road"]]
         if not road.has_successor and traj[-1]["s"] >= road.length - margin:
@@ -99,15 +99,47 @@ def road_end_reached(rows: Rows, xodr_path: Path | str, g: dict) -> bool:
     return False
 
 
-def measures(geo: Geometry, rows: Rows, xodr_path: Path | str, g: dict) -> dict[str, Any]:
-    """KPI dict of one run (old esmini.measures plus the L3 intent facts)."""
+def off_road(rows: Rows, roads: dict) -> str | None:
+    """First frame of any actor outside the driving lanes of its road, or None."""
+    for name, traj in sorted(rows.items()):
+        bad = next((p for p in traj if p["lane"] not in roads[p["road"]].driving_lanes), None)
+        if bad:
+            return f"{name} t={bad['t']:.2f}s lane {bad['lane']}"
+    return None
+
+
+def lane_events(rows: Rows) -> dict[str, list[dict[str, Any]]]:
+    """Lane changes per actor as reported by esmini: [{t, from, to}]."""
+    return {name: [{"t": round(b["t"], 3), "from": a["lane"], "to": b["lane"]}
+                   for a, b in zip(traj, traj[1:]) if a["lane"] != b["lane"]]
+            for name, traj in sorted(rows.items())}
+
+
+def sample(rows: Rows, geo: Geometry, times: list[float]) -> list[dict[str, Any]]:
+    """State of every actor at the frames nearest to `times` plus the Ego-Target bumper gap (Target ahead > 0)."""
     ego, tgt = rows["Ego"], rows["Target"]
-    frames = conflict(geo, ego, tgt)
+    out = []
+    for t in times:
+        i = min(range(len(ego)), key=lambda k: abs(ego[k]["t"] - t))
+        e, g = ego[i], tgt[i]
+        out.append({"t": round(e["t"], 3), "gap_m": round(bumper_gap(geo, e, g), 2), "same_lane": e["lane"] == g["lane"],
+                    **{name: {k: round(r[i][k], 3) if isinstance(r[i][k], float) else r[i][k]
+                              for k in ("lane", "s", "lat", "v")} for name, r in sorted(rows.items())}})
+    return out
+
+
+def measures(geo: Geometry, rows: Rows, xodr_path: Path | str, g: dict) -> dict[str, Any]:
+    """KPI dict of one run: conflict measures (before the first contact), collision, lane events and the
+    simulator-health facts."""
+    ego, tgt = rows["Ego"], rows["Target"]
+    roads = xodr.load(xodr_path).roads
+    contact = first_contact(geo, ego, tgt)
+    t_contact = contact[0]["t"] if contact else None
+    frames = [f for f in conflict(geo, ego, tgt) if t_contact is None or f[0] < t_contact]
     ttcs = [gap / c for _, gap, c, _ in frames if c > yamlio.gate(g, "kpi.min_closing_speed_mps")]
     thws = [gap / v for _, gap, _, v in frames if v > yamlio.gate(g, "kpi.min_ego_speed_for_thw_mps")]
     decel = max(((a["v"] - b["v"]) / (b["t"] - a["t"]) for a, b in zip(ego, ego[1:]) if b["t"] > a["t"]),
                 default=0.0)
-    contact = first_contact(geo, ego, tgt)
     art = artefact(rows, g)
     return {
         "min_ttc_s": round(min(ttcs), 2) if ttcs else None,   # None: Ego never closed in on a lead in its lane
@@ -116,10 +148,14 @@ def measures(geo: Geometry, rows: Rows, xodr_path: Path | str, g: dict) -> dict[
         "max_decel_mps2": round(decel, 2),
         "aeb": decel >= yamlio.gate(g, "kpi.aeb_decel_mps2"),
         "collision": contact is not None,
+        "contact_time_s": round(t_contact, 3) if contact else None,
         "impact_speed_mps": round(max(contact[0]["v"] - contact[1]["v"], 0.0), 2) if contact else None,
-        "cut_in_time_s": round(frames[0][0], 3) if frames else None,
-        "final_lane_error_m": round(abs(tgt[-1]["lat"] - ego[0]["lat"]), 3),
-        "road_end_reached": road_end_reached(rows, xodr_path, g),
+        "lead_entry_time_s": round(frames[0][0], 3) if frames else None,  # Target first ahead in Ego's lane
+        "lane_events": lane_events(rows),
+        "duration_s": round(ego[-1]["t"], 3),
+        "overlap_at_start": first_contact(geo, ego[:1], tgt[:1]) is not None,
+        "off_road": off_road(rows, roads),
+        "road_end_reached": road_end_reached(rows, roads, g),
         "speed_jump": art is not None,
         "artefact": art and f"{art['actor']} t={art['t']:.2f}s {art['what']}",
     }

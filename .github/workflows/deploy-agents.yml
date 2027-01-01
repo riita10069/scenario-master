@@ -39,5 +39,4 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          SF_OPENAI_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python agent/deploy.py apply

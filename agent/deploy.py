@@ -12,7 +12,7 @@ Rotation (Day-0 facts): static_bearer (GitHub MCP) updates reach running session
 updates (GITHUB_TOKEN) reach only sandboxes created afterwards — publish exits 5 and the runner publishes.
 
 Env: OPENAI_API_KEY (or ~/.config/openai/key locally); credential values from the env vars named by
-`secret_env` in agents.yaml (GITHUB_TOKEN = GitHub App installation token, SF_OPENAI_KEY).
+`secret_env` in agents.yaml (GITHUB_TOKEN = GitHub App installation token).
 """
 from __future__ import annotations
 

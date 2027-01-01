@@ -1,10 +1,10 @@
 """Coverage of a family: primary cover cells (the safety team's cross cover with `target:`), hits of committed
-(gate-valid) concretes, weighted coverage, freshness and holes.
+(AI-judged meaningful, human-approved) concretes, weighted coverage, freshness and holes.
 
 Weighted coverage: cell weight = exposure weight (manifest.yaml `exposure`, synthetic 【仮定】) x criticality
-weight (mean of gates.yaml coverage.class_weights over the R157 classes of the cell's concretes; the largest
-class weight for a cell without concretes, i.e. an unknown cell counts as critical). Weighted coverage =
-sum(w * min(hits / target, 1)) / sum(w) over the cells inside the logical space.
+weight (mean of the gates.yaml coverage.classes weights over the expectation classes the AI gave the cell's
+concretes; the largest class weight for a cell without concretes, i.e. an unknown cell counts as critical).
+Weighted coverage = sum(w * min(hits / target, 1)) / sum(w) over the cells inside the logical space.
 """
 import json
 from pathlib import Path
@@ -184,7 +184,8 @@ def family_coverage(family: str, gates: dict, extra_classes: dict[str, str] | No
     classes.update(extra_classes or {})
     tab = table(g, concretes, sc)
     manifest = load(manifest_path(family))
-    tab["summary"] = weighted(tab["cells"], manifest["exposure"], classes, gate(gates, "coverage.class_weights"))
+    weights = {k: v["weight"] for k, v in gate(gates, "coverage.classes").items()}
+    tab["summary"] = weighted(tab["cells"], manifest["exposure"], classes, weights)
     tab["exposure_assumption"] = manifest["exposure"]["assumption"]
     return tab
 
