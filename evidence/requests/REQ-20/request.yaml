@@ -1,0 +1,24 @@
+# baseline で生成後、過去の重複・関連依頼を追記
+duplicates_of: [REQ-17, REQ-5, REQ-9]
+family: highway/cut_in_lht
+id: REQ-20
+issue: 20
+kind: new_family
+logical_changes: []
+regression_check:
+  baseline: v3.3
+  candidate: v3.4
+requested_cells:
+- ego_speed:
+  - 80.0
+  - 120.0
+  initial_gap:
+  - 20.0
+  - 80.0
+safety_case:
+- S-HW-03
+- S-HW-11
+- S-HW-19
+- S-HW-26
+source_type: safety_analysis
+summary: 自専道本線・隣接車線（追越車線）からのカットイン（左側通行） のベースライン（各主セル目標 3 件、意図的な穴を含む）
