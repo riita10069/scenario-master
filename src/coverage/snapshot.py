@@ -26,7 +26,7 @@ def family_snapshot(family: str, gates: dict, as_of: date | None = None) -> dict
 
 def _summary_md(snaps: list[dict]) -> str:
     out = ["# カバレッジ サマリー", "",
-           "有効（ゲート合格）な具体シナリオのみ計上。重み = 暴露重み（manifest.yaml exposure、【仮定】の合成値）"
+           "有効な具体シナリオ（AI が試験として意味ありと判定し、人が承認したもの）のみ計上。重み = 暴露重み（manifest.yaml exposure、【仮定】の合成値）"
            "× 危険度重み（AI が付けた期待クラスの構成、gates.yaml coverage.classes、【仮定】）。", ""]
     for s in snaps:
         sm = s["summary"]

@@ -4,10 +4,10 @@
 # DELETE_RELEASES=1 (new requests get new REQ numbers, so tags never collide; past releases stay linkable).
 # Used before re-recording the demo. The ruleset blocks direct pushes, so it is disabled for the push
 # and re-enabled right after (also on failure).
-#   scripts/reset_demo.sh [owner/repo]     env BASELINE_TAG (default sf-baseline), DELETE_RELEASES (default 0)
+#   scripts/reset_demo.sh [owner/repo]     env BASELINE_TAG (default sf-baseline-v2), DELETE_RELEASES (default 0)
 set -euo pipefail
 REPO="${1:-riita10069/scenario-master}"
-TAG="${BASELINE_TAG:-sf-baseline}"
+TAG="${BASELINE_TAG:-sf-baseline-v2}"
 DATA=(library coverage evidence)
 cd "$(dirname "$0")/.."
 
