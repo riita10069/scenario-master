@@ -1,18 +1,21 @@
 # Scenario Factory アーキテクチャ
 
-A社向けの決定的なシナリオ V&V ファクトリーです。正本（source of truth）は ASAM OpenSCENARIO DSL 2.2
+A社向けのシナリオ V&V ファクトリーです。正本（source of truth）は ASAM OpenSCENARIO DSL 2.2
 （A社プロファイル v0、`profile/PROFILE.md`）で、OpenAI Agents API と GitHub だけで自律的に動きます。
 
-## 1. AI–機械–人間のサンドイッチ
-役割を 3 層に分け、層の間は必ずファイルと終了コードでつなぎます。
+## 1. AI–機械–人間のサンドイッチ（v2）
+役割を 4 つに分け、間は必ずファイルと終了コードでつなぎます。v2（2027-01-01）で、ファミリー固有の判定を機械から AI に移しました。
 
-| 層 | 担当 | やること | やらないこと |
-|---|---|---|---|
-| AI（Steward / RegWatch） | LLM | 曖昧な入力の構造化、影響分析、DSL・request.yaml・rationale.md の起草、MCP 経由の監査と自己修正 | XML・concrete・カバレッジ・エビデンスを書く、合否を決める |
-| 機械（`python -m src`） | 100 % 決定的なコード | パース（L0）、グラウンディング（L1）、具体化、変換と XSD 検証（L2）、シミュレーション判定（L3/L4）、ライブラリ整合（L6）、SUT 評価、回帰、カバレッジ、エビデンス、PR 作成 | 判断の解釈、承認 |
-| 人間 | 安全部門・シナリオ担当 | 論理空間の変更と needs_human の承認・却下 | 生成物の手編集 |
+| 担い手 | やること | やらないこと |
+|---|---|---|
+| AI（Steward） | 依頼の構造化、影響分析、DSL・request.yaml・rationale.md の起草。**esmini を走らせて鳥瞰図・KPI・軌跡を見て、試験として意味があるか（`validity.yaml`）と SUT の合否・回帰（`verdict.yaml`）を判断**。足りなければ DSL を直す | XML・concrete・カバレッジ・証拠を書く。SUT の結果を見た後に有効性を変える |
+| AI（独立審査） | Agents API outcome の評価モデルが、会話を見ずに証拠ファイルだけで Steward の判断を審査（pass / needs_revision） | 判定ファイルを書く |
+| 機械（`python -m src`） | **ファミリーによらない汎用部だけ**: L0 構文、L1 空間（地図への配置・到達可能性・重複）、具体化、L2 XML＋XSD、esmini 実行、L3 シミュレーションの健全性、L4 ライブラリ整合、カバレッジ、証拠、PR 作成、レビュー動画 | 意味や合否の判断 |
+| 人間 | 鳥瞰図と esmini の実行動画を見て PR を承認・却下、needs_human の判断 | 生成物の手編集 |
 
 GitHub の権限（CODEOWNERS、ルールセット、App の権限）が人間の承認を強制します。LLM は XML を一切書きません。
+v1（2026-12-31）では、割り込みの意図（L3）・反事実（L4）・画像監査（L5）・R157 の期待クラス・SUT の合否と回帰をコードで
+判定していましたが、ファミリーごとに専門知識をコードに書く必要がありスケールしないため、v2 で AI の判断に置き換えました。
 
 ```mermaid
 flowchart LR
@@ -34,16 +37,16 @@ flowchart LR
     V[(Vault)]
   end
   subgraph Machine["決定的ファクトリー python -m src"]
-    C[classify / run<br/>L0–L6, SUT, 回帰, カバレッジ]
+    C[run / evaluate / finalize<br/>L0–L4・esmini・証拠]
     MCP[esmini_mcp<br/>stdio MCP]
     P[publish<br/>Git Data API]
   end
   I --> IN --> ST
   RW -->|Issue 起票| I
   FR -->|Issue 起票| I
-  ST -->|DSL / request.yaml| C
+  ST -->|DSL / request.yaml / validity / verdict| C
   C --> MCP
-  ST -->|監査| MCP
+  ST -->|実行・画像・軌跡| MCP
   C --> P --> R
   R -->|changes requested| RV --> ST
   R -->|merge| PC --> ST
@@ -56,31 +59,35 @@ flowchart LR
 | Phase | 層 | 内容 | 実体 |
 |---|---|---|---|
 | 0 受付・構造化 | AI | Issue（フォーム／RegWatch／鮮度点検）を読み、意図・範囲・SUT を構造化 | `intake.yml` → `agent/launch.py issue` → Steward（`agent/steward.md`） |
-| 1 影響分析・起草 | AI | 承認済み空間の内外判定、重複・統合検出（GitHub MCP 検索＋library）、request.yaml・rationale.md・DSL（新ファミリーは functional.md・manifest も）の起草 | Steward |
-| 2 決定的検証 | 機械 | classify → run（L0–L6、SUT、回帰、カバレッジ、エビデンス、report） | `src/` |
-| 3 AI 監査・自己修正 | AI＋機械 | exit 1 は DSL の制約・パラメータ調整だけで修正（上限は `gates.yaml`）。esmini_mcp で再シミュレーション・KPI・反実仮想・俯瞰図を調べる。L5 は俯瞰図を Responses API で構造化監査し、L3 と食い違えば exit 4 | Steward、`src/gates/l5_visual.py` |
-| 4 人間承認 | 人間 | PR の `gate` チェック、CODEOWNERS（論理空間・テストケース・安全ケースは安全部門）、1 承認、古い承認の破棄 | `.github/CODEOWNERS`、`scripts/setup_repo.sh` |
-| 5 マージ後 | 機械＋AI | カバレッジスナップショットの再確認、配布物（全 concrete × 登録アダプタ＋manifest）の Release、同じセッションでのクローズ処理 | `pr-closed.yml`、`agent/launch.py merged` |
+| 1 影響分析・起草 | AI | 承認済み空間の内外判定、重複・統合検出（GitHub MCP 検索＋library）、request.yaml・rationale.md・DSL の起草 | Steward |
+| 2 生成と実行 | 機械 | `run`: 具体化 → L0–L3 → 受動の自車と基準ドライバーを esmini で実行 → 鳥瞰図 → `facts.json` | `src/` |
+| 3 試験の意味の判断 | AI | 鳥瞰図・KPI・`sample_trajectory`・反事実で各具体シナリオを判断し `validity.yaml`。`evaluate` が意味のある具体シナリオだけ SUT で実行（ここで validity を凍結）。足りなければ DSL に実現可能性の制約を足して run から（最大 3 回） | Steward、esmini_mcp |
+| 4 合否と回帰の判断 | AI＋機械 | SUT の鳥瞰図・KPI を見て `verdict.yaml` → `finalize`（L4、ライブラリ、カバレッジ、証拠）→ `videos`（esmini のビューアを録画）→ `publish` | Steward、`src/` |
+| 5 独立審査 | AI | outcome の評価モデルが証拠だけで審査。needs_revision なら Steward が直す（最大 2 回の評価）。結果を PR にコメントし `ai-review:*` ラベル | `agent/launch.py` |
+| 6 人間承認 | 人間 | PR の `gate`（base の src で head のデータを再実行）、CODEOWNERS、1 承認、古い承認の破棄 | `.github/CODEOWNERS`、`scripts/setup_repo.sh` |
+| 7 マージ後 | 機械＋AI | カバレッジスナップショットの再確認、配布物の Release、同じセッションでのクローズ処理 | `pr-closed.yml`、`agent/launch.py merged` |
 | 常時 | AI | 規制監視（週次）、鮮度点検（日次） | `agent/agents.yaml` の automations |
 
-終了コード: 0 ok / 1 ゲート棄却（AI が自己修正）/ 2 ポリシー違反（needs_human）/ 3 入力エラー（試行に数えない）/
-4 L3・L5 不一致（人間へ）/ 5 credential_stale（publish のみ）。
+終了コード: 0 ok / 1 汎用ゲート不合格・意味のある具体シナリオが不足（AI が DSL を修正）/ 2 ポリシー違反（needs_human）/
+3 入力エラー（AI ファイルの不足を含む。試行に数えない）/ 4 AI が人の判断を求めた / 5 credential_stale（publish のみ）。
 
 ## 3. Day-0 検証済みの事実（2026-12-31）
 - OpenAI-hosted `large` コンテナ＋ network `enabled` が動く。
 - `mcp==2.4.1`（`MCPServer`）の stdio MCP が動き、`transport.env_vars` で vault のプレースホルダが MCP プロセスに渡る。
-- サンドボックスから `SF_OPENAI_KEY` プレースホルダ経由で Responses API（`detail:"original"`）が使える。
+- （v1 で L5 に使った）サンドボックスから vault のプレースホルダ経由で Responses API が呼べる。v2 は L5 を廃止し、この資格情報も外した。
 - GitHub remote MCP（`https://api.githubcopilot.com/mcp/`）が GitHub App のインストールトークンを受け付ける。
 - `sessions.list(metadata={"request_id": …})` でセッションを見つけられる。
 - **環境変数型の資格情報はサンドボックス作成時にスナップショットされ、ローテーションは生きているサンドボックスに届かない。
   static_bearer の MCP 資格情報はライブでローテーションされる。**
+- （2027-01-01）Steward も outcome の評価モデルもサンドボックス内の PNG を画像として見られる（`view_image`）。outcome は
+  needs_revision のとき自動で修正ターンを起こし、`max_iterations` で打ち切られる（2 で 1 回の修正）。
+- （2027-01-01）ホスト型サンドボックスで esmini のビューア（xvfb＋mesa のソフトウェア描画）を録画できる（230 フレーム）。
 
 ## 4. 資格情報の設計と限界
 | 資格情報 | 型 | 使う場所 | ローテーション |
 |---|---|---|---|
 | `github-mcp` | `static_bearer`（`mcp_server_url` に束縛） | Steward／RegWatch の GitHub MCP（Issue/PR の読み取り、コメント、ラベル、起票・クローズ） | 30 分ごと、ライブで反映 |
 | `GITHUB_TOKEN` | `environment_variable`（allowed_hosts `api.github.com`） | サンドボックス内の `python -m src publish`（Git Data API） | 30 分ごと、**新しいサンドボックスにだけ**反映 |
-| `SF_OPENAI_KEY` | `environment_variable`（allowed_hosts `api.openai.com`） | esmini_mcp 内の L5（Responses API） | なし |
 
 - 元のトークンは GitHub App のインストールトークン（有効 1 時間）。`rotate-credentials.yml` が 30 分ごとに発行し、
   `agent/deploy.py rotate` で全 vault のローテーション対象（Steward の `GITHUB_TOKEN` と `github-mcp`、RegWatch の `github-mcp`）を同じ値に更新します。
@@ -115,6 +122,8 @@ flowchart LR
   （GitHub Actions, integration 15368）、バイパスなし。安全部門（デモでは @riita10069 が @a-sha/safety の代役）が
   `profile/`、論理シナリオ、manifest、テストケース、`safety_case/`、`src/`、`agent/`、`sut/`、`.github/` を所有します。
 - **ポリシー検査**: 範囲の縮小、主 cover の変更、試行上限、gates.yaml／テストケースの変更はファクトリーが exit 2 にします。
+- **判断の後出し防止**: `evaluate` が `validity.yaml` の sha256 を `sut_facts.json` に記録し、`finalize` は一致しなければ拒否します。
+  SUT の結果を見た後で、都合の悪い試験を「意味なし」に変えることはできません。
 - **仮名化**: Agents API に送る Issue・レビュー本文は `agent/launch.py` の `PSEUDONYMS` で SUT・製品名を置換します。
 - **予算**: セッションごとに `spend_control.limit`（`agent/agents.yaml`）。
 - **冪等性**: セッションは `metadata.request_id = "<repo>#issue-<n>"` で全ページ検索して再利用（`failed` で終わった
@@ -123,12 +132,16 @@ flowchart LR
   `deploy.py` は名前・メタデータで照合して更新します。
 
 ## 6. 決定性の保証
-- LLM は XML・concrete を書きません。`concrete/*.osc`、`maps/*.xodr`、`coverage/*`、`evidence/**`（`request.yaml`
-  と `rationale.md` を除く）は `src` が生成し、CI がバイト列とハッシュを再生成して比較します。
+- LLM は XML・concrete を書きません。`concrete/*.osc`、`maps/*.xodr`、`coverage/*`、`evidence/**`（AI が書く
+  `request.yaml`・`rationale.md`・`validity.yaml`・`verdict.yaml` と、レビュー用の `video/` を除く）は `src` が生成し、
+  CI がバイト列とハッシュを再生成して比較します（`verify` は機械の全段階を、コミット済みの AI ファイルで再実行）。
 - シードは `int(sha256(f"{family}:{request_id}:{salt}")[:12], 16)`。ハッシュ対象に時刻を入れず、キーとリストはソートします。
 - 日付は `evidence/index.jsonl` の `recorded_at` だけ（内容ハッシュからは除外、チェーンハッシュには含む）。
 - XSD は `scripts/bootstrap.sh` が sha256 固定で取得、esmini は v3.13.0 固定。
-- L5（AI 監査）は判定を上書きしません。L3 の決定的判定との一致を確認するだけで、不一致は人間へ（exit 4）。
+- AI の判断は再現しません（LLM）。再現するのは判断の材料（facts・KPI・鳥瞰図）と判断後の計算で、判断そのものは
+  manifest の inputs にハッシュで記録し、改変を検出します。レビュー動画は GPU 描画のため証拠に含めません。
+- 接触判定は向き付きの箱（分離軸定理）で行い、esmini 自身の衝突ログと一致します（v1 の軸平行の判定は車線変更中の接触を
+  見落とし、独立審査が REQ-17 で矛盾として指摘した）。
 
 ## 7. 拡張経路（CarMaker / CARLA / Foretify / Applied）
 デモの実装は **esmini だけ**です。CarMaker・Foretify・Applied は商用のためデモの対象外で、提案書では A社が現在使っている
@@ -142,14 +155,16 @@ flowchart LR
    - Foretify / Applied: OpenSCENARIO DSL（ヘッダを各ツールの版に書き換え。DSL 2.2 の名前空間対応は【未検証】）
    登録すれば `python -m src dist build` が全 concrete × 全アダプタの出力を配布物に含めます。
 2. **MCP クライアント**（`src/mcp_clients/: CLIENTS`、抽象 `SimulatorClient`）: ゲートはシミュレータを直接呼ばず、
-   `run_scenario`／`run_counterfactual`／`extract_kpis`／`render_birdseye_png` を持つクライアント越しに呼びます。
+   `run_scenario`／`run_counterfactual`／`extract_kpis`／`render_birdseye_png`／`record_video` を持つクライアント越しに呼びます。
    ベンダーの MCP サーバ（例: CARLA 1.0 の CARLA MCP サーバ、Foretellix、CarMaker）を、
    汎用 stdio／HTTP MCP クライアントの上で `SimulatorClient` として包めば、同じゲート・同じエビデンスで判定できます
    （「MCP があるので繋げられる」）。CARLA MCP は CARLA 1.0 リリース（2026-11-17）で公開済み。Foretellix・CarMaker の
    MCP の仕様は【未検証】です。
    GPU やライセンスが必要なツールは OpenAI-hosted sandbox では動かないため、self-hosted 環境か各ベンダーのクラウドで動かします。
 
-## 8. GitHub 上の E2E（2026-12-31）
+## 8. GitHub 上の E2E
+v1（2026-12-31、判定をコードで書いた版）の記録です。v2 の記録は README の「実行結果」を参照してください。
+
 - Issue #7（合成の AI エンジニアの文面＋評価ログ CSV）→ intake → Steward セッション（sandbox `large`）が 298.8 秒で
   PR #8 を作成（作成者 `app/scenario-factory-agent`、ラベル `out-of-range`・`needs-safety-approval`、承認まで BLOCKED）。
   - 試行 1: exit 1（L1 の F1 が 6 件中 5 件を棄却）。
