@@ -84,15 +84,18 @@ flowchart LR
 
 - 元のトークンは GitHub App のインストールトークン（有効 1 時間）。`rotate-credentials.yml` が 30 分ごとに発行し、
   `agent/deploy.py rotate` で全 vault のローテーション対象（Steward の `GITHUB_TOKEN` と `github-mcp`、RegWatch の `github-mcp`）を同じ値に更新します。
-  `actions/create-github-app-token` は既定でジョブの終わりにトークンを失効させるため、vault に入れるトークンを発行する
-  `rotate-credentials.yml` と `deploy-agents.yml` は `skip-token-revoke: true` にしています（§8）。
+  GitHub の定期実行は遅延・間引きされる（実測: 12-31 の 16 時間で 3 回）ため、`intake`・`review`・`pr-closed` もターンを送る直前に
+  同じ `rotate` を実行します。`actions/create-github-app-token` は既定でジョブの終わりにトークンを失効させるため、vault に入れる
+  トークンを発行するこれらのワークフローと `deploy-agents.yml` は `skip-token-revoke: true` にしています（§8）。
 - 長く生きるセッション（レビュー往復）では `GITHUB_TOKEN` が古くなります。そこで publish は最初に
   `GET /installation/repositories` でトークンを確かめ、401 なら**何も書かずに** exit 5（credential_stale）で終わります。
   変更一式は `/workspace/outputs/REQ-n/`（`changed_files.txt` 付き）にあり、Actions 上の `agent/launch.py` が
   その artifact を取得 → `python -m src verify REQ-n` → 新しい App トークンで `python -m src publish REQ-n`（ランナーフォールバック）。
-- automation が起動するセッションは毎回新しいサンドボックスなので、トークンは高々約 30 分前のものです。
+- Actions 起点のターンは直前に更新したトークンを使います。automation が起動するセッションは毎回新しいサンドボックスで、
+  トークンは最後の `rotate` 時点のものです。
 - 限界:
-  - GitHub の cron は遅延することがあり、30 分間隔は保証されません。遅延が 30 分を超えると MCP の書き込みも一時的に 401 になり得ます。
+  - GitHub の cron は遅延・間引きされ、30 分間隔は保証されません。automation 起点のセッション（RegWatch、鮮度点検）は
+    最後の `rotate` から 1 時間を超えると MCP の書き込みが 401 になり得ます（Actions 起点のターンは直前に更新するため影響なし）。
   - プレースホルダは HTTPS ヘッダでしか置換されないため、サンドボックス内で署名などの計算には使えません。
   - GitHub MCP の `issue_write` はメソッド単位で制限できないため、「起票だけ」「ラベルだけ」は指示書と App の権限
     （Issues: write、Pull requests: write、Contents: write、Workflows なし）で担保しています。

@@ -33,6 +33,15 @@ jobs:
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: ${{ github.event.repository.name }}
+          # Handed to the vault below and must outlive this job; it expires on its own after 1 h.
+          skip-token-revoke: true
+      # Scheduled rotation is best-effort (GitHub delays or drops */30 schedules), so every event refreshes
+      # the vault before the turn: a new sandbox snapshots a valid GITHUB_TOKEN and the GitHub MCP bearer is fresh.
+      - name: Refresh vault credentials
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python agent/deploy.py rotate
       - name: Steward session (resolve or create) -> turn -> runner fallback publish
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
